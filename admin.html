@@ -2881,6 +2881,7 @@
 
       const activePane = document.getElementById('tab-' + tabName);
       if (activePane) activePane.classList.add('is-active');
+      if (tabName === 'dishes' && typeof renderDishes === 'function') renderDishes();
 
       document.querySelectorAll(`[data-tab="${tabName}"]`).forEach(el => el.classList.add('is-active'));
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -4591,6 +4592,7 @@
       renderOrders();
       renderTours();
       renderLocations();
+      renderDishes();
       renderFleet();
       renderTransfers();
       renderClients();
