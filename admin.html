@@ -126,6 +126,10 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
         <span data-i18n="admin_nav_locations">Локации</span>
       </button>
+      <button type="button" class="amaras-admin-mobile-tab" data-tab="dishes" onclick="switchAdminTab('dishes')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+        <span>Блюда</span>
+      </button>
       <button type="button" class="amaras-admin-mobile-tab" data-tab="fleet" onclick="switchAdminTab('fleet')">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
         <span data-i18n="admin_nav_fleet">Автопарк</span>
@@ -169,6 +173,12 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
           <span data-i18n="admin_nav_locations">Локации и фото</span>
           <span class="amaras-admin-nav-badge" id="sidebarLocationsBadge">0</span>
+        </button>
+
+        <button type="button" class="amaras-admin-nav-item" data-tab="dishes" onclick="switchAdminTab('dishes')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+          <span>Блюда</span>
+          <span class="amaras-admin-nav-badge" id="sidebarDishesBadge">0</span>
         </button>
 
         <button type="button" class="amaras-admin-nav-item" data-tab="fleet" onclick="switchAdminTab('fleet')">
@@ -441,6 +451,33 @@
         </section>
 
         <!-- ===============================================================
+             TAB: ARMENIAN DISHES MANAGEMENT
+             =============================================================== -->
+        <section id="tab-dishes" class="amaras-admin-tab-pane">
+          <div class="amaras-admin-pane-header">
+            <div>
+              <h2 class="amaras-admin-pane-title">Армянские блюда</h2>
+              <p class="amaras-admin-pane-subtitle">Управление разделом «Армения -> Блюда»: названия, фото, регионы и описания</p>
+            </div>
+            <button type="button" class="amaras-admin-btn-lime" onclick="openAddDishModal()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              <span>Добавить блюдо</span>
+            </button>
+          </div>
+
+          <div class="amaras-admin-toolbar">
+            <div class="amaras-admin-search-wrapper">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="dishSearchInput" class="amaras-admin-search-input" placeholder="Поиск блюда по названию или региону..." oninput="filterDishes()" />
+            </div>
+          </div>
+
+          <div id="dishesCardsGrid" class="amaras-admin-cards-grid">
+            <!-- Dynamically rendered -->
+          </div>
+        </section>
+
+        <!-- ===============================================================
              TAB 4: FLEET MANAGEMENT
              =============================================================== -->
         <section id="tab-fleet" class="amaras-admin-tab-pane">
@@ -692,7 +729,92 @@
   </div>
 
   <!-- Modal: Add Tour -->
-    <!-- Modal: Add / Edit Location -->
+    <!-- Modal: Add / Edit Dish -->
+  <div id="modalDish" class="amaras-admin-modal-overlay">
+    <div class="amaras-admin-modal" style="max-width: 640px;">
+      <div class="amaras-admin-modal-header">
+        <h3 class="amaras-admin-modal-title" id="modalDishTitle">Добавить блюдо</h3>
+        <button type="button" class="amaras-admin-modal-close" onclick="closeModal('modalDish')" aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <form id="formDish" onsubmit="handleDishFormSubmit(event)">
+        <input type="hidden" id="dishFormId" value="">
+
+        <div class="amaras-admin-modal-body" style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="amaras-admin-form-group" style="margin: 0;">
+            <label class="amaras-admin-form-label">Название блюда (RU) *</label>
+            <input type="text" id="dishName" class="amaras-admin-form-input" required placeholder="Армянский хоровац" />
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="amaras-admin-form-group" style="margin: 0;">
+              <label class="amaras-admin-form-label">Название (ENG)</label>
+              <input type="text" id="dishNameEn" class="amaras-admin-form-input" placeholder="Armenian Khorovats" />
+            </div>
+            <div class="amaras-admin-form-group" style="margin: 0;">
+              <label class="amaras-admin-form-label">Название (HY)</label>
+              <input type="text" id="dishNameHy" class="amaras-admin-form-input" placeholder="Հայկական խորոված" />
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="amaras-admin-form-group" style="margin: 0;">
+              <label class="amaras-admin-form-label">Категория / Тег</label>
+              <input type="text" id="dishTag" class="amaras-admin-form-input" placeholder="Горячее блюдо" />
+            </div>
+            <div class="amaras-admin-form-group" style="margin: 0;">
+              <label class="amaras-admin-form-label">Регион / Происхождение</label>
+              <input type="text" id="dishRegion" class="amaras-admin-form-input" placeholder="По всей Армении" />
+            </div>
+          </div>
+
+          <div class="amaras-admin-form-group" style="margin: 0;">
+            <label class="amaras-admin-form-label">Описание *</label>
+            <textarea id="dishDesc" class="amaras-admin-form-input" rows="3" required placeholder="Краткое описание блюда..."></textarea>
+          </div>
+
+          <div class="amaras-admin-form-group" style="margin: 0;">
+            <label class="amaras-admin-form-label">Ключевая особенность</label>
+            <input type="text" id="dishFeature" class="amaras-admin-form-input" placeholder="Готовится на углях, подаётся с лавашом..." />
+          </div>
+
+          <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <label class="amaras-admin-form-label" style="margin: 0;">Фотографии блюда</label>
+              <span id="dishPhotosCount" style="color: #C7FF32; font-weight: 700; font-size: 12px;">0 фото</span>
+            </div>
+
+            <div id="dishPhotosList" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; min-height: 45px;"></div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
+              <input type="text" id="newDishPhotoUrl" class="amaras-admin-form-input" placeholder="URL фото или assets/armenia/..." style="flex: 1; min-width: 180px;">
+              <button type="button" class="amaras-admin-btn-outline" onclick="addDishPhotoFromUrl()" style="padding: 7px 12px;">+ Добавить URL</button>
+              <label class="amaras-admin-btn-outline" style="cursor: pointer; padding: 7px 12px; margin: 0; display: inline-flex; align-items: center; gap: 6px;">
+                <span>Загрузить фото</span>
+                <input type="file" id="dishPhotoFileInput" accept="image/*" multiple onchange="handleDishPhotoUpload(event)" style="display: none;">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="amaras-admin-modal-footer" style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <button type="button" id="btnDeleteDish" class="amaras-admin-btn-outline" onclick="handleDeleteCurrentDish()" style="display: none; color: #FF5C5C; border-color: rgba(255, 92, 92, 0.4); background: rgba(255, 92, 92, 0.08); gap: 6px;">
+              <span>Удалить блюдо</span>
+            </button>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="amaras-admin-btn-outline" onclick="closeModal('modalDish')" data-i18n="admin_cancel">Отмена</button>
+            <button type="submit" class="amaras-admin-btn-lime" data-i18n="admin_save">Сохранить</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Location -->
   <div id="modalLocation" class="amaras-admin-modal-overlay">
     <div class="amaras-admin-modal" style="max-width: 620px;">
       <div class="amaras-admin-modal-header">
@@ -1919,6 +2041,474 @@
       renderQuickLocationChips();
     }
 
+    const DEFAULT_ADMIN_DISHES = [
+      {
+            "id": "dish-khorovats",
+            "name": "Армянский хоровац (Шашлык)",
+            "nameEn": "Authentic Armenian Khorovats",
+            "nameHy": "Իսկական հայկական խորոված",
+            "tag": "Горячее блюдо",
+            "tagEn": "Main Dish",
+            "tagHy": "Տաք ուտեստ",
+            "region": "По всей Армении",
+            "regionEn": "Across Armenia",
+            "regionHy": "Ամբողջ Հայաստանով",
+            "feature": "Готовится на углях из виноградной лозы, подаётся с лавашом и печёными овощами",
+            "featureEn": "Grilled over grapevine embers, served with lavash and roasted vegetables",
+            "featureHy": "Պատրաստվում է խաղողի որթի կրակի վրա, մատուցվում է լավաշով և խորոված բանջարեղենով",
+            "description": "Главный гастрономический символ армянского застолья — сочное мясо на мангале в маринаде из лука, базилика и специй.",
+            "descriptionEn": "The centerpiece of Armenian hospitality: juicy charcoal-grilled meat marinated with onion, basil, and aromatic herbs.",
+            "descriptionHy": "Հայկական խնջույքի գլխավոր խորհրդանիշը՝ սոխով, ռեհանով և համեմունքներով մարինացված հյութալի միս։",
+            "images": [
+                  "assets/armenia/dish-khorovats.jpg"
+            ],
+            "active": true
+      },
+      {
+            "id": "dish-dolma",
+            "name": "Толма в виноградных листьях",
+            "nameEn": "Traditional Grape Leaf Dolma",
+            "nameHy": "Ավանդական տոլմա խաղողի տերևով",
+            "tag": "Классика",
+            "tagEn": "Classic",
+            "tagHy": "Դասական",
+            "region": "Араратская долина",
+            "regionEn": "Ararat Valley",
+            "regionHy": "Արարատյան դաշտ",
+            "feature": "Нежные листья молодого винограда, фарш с травами и соус из мацуна с чесноком",
+            "featureEn": "Tender young grape leaves, herbed minced meat, and garlic matsun sauce",
+            "featureHy": "Խաղողի մատղաշ տերևներ, կանաչիներով լցոն և սխտորով մածուն",
+            "description": "Одно из древнейших блюд армянской кухни, которое подают тёплым с прохладным кисломолочным соусом из мацуна.",
+            "descriptionEn": "One of the oldest Armenian culinary treasures, served warm alongside a refreshing garlic matsun yogurt sauce.",
+            "descriptionHy": "Հայկական խոհանոցի հնագույն ուտեստներից մեկը, որը մատուցվում է տաք՝ սխտորով մածունի սոուսով։",
+            "images": [
+                  "assets/armenia/dish-dolma.jpg"
+            ],
+            "active": true
+      },
+      {
+            "id": "dish-lavash",
+            "name": "Армянский лаваш из тонира",
+            "nameEn": "Tonir-Baked Armenian Lavash",
+            "nameHy": "Թոնրի հայկական լավաշ",
+            "tag": "Наследие ЮНЕСКО",
+            "tagEn": "UNESCO Heritage",
+            "tagHy": "ՅՈՒՆԵՍԿՕ-ի ժառանգություն",
+            "region": "Гарни и регионы",
+            "regionEn": "Garni & Regions",
+            "regionHy": "Գառնի և մարզեր",
+            "feature": "Тончайший хлеб, выпекаемый на стенах подземной глиняной печи тонир",
+            "featureEn": "Paper-thin flatbread baked on the hot walls of an underground clay tonir oven",
+            "featureHy": "Բարակ հաց, որը թխվում է գետնափոր կավե թոնրի տաք պատերին",
+            "description": "Включённый в список нематериального наследия ЮНЕСКО традиционный хлеб, без которого не обходится ни один стол в Армении.",
+            "descriptionEn": "Recognized by UNESCO as Intangible Cultural Heritage, lavash is the soul of every Armenian meal.",
+            "descriptionHy": "ՅՈՒՆԵՍԿՕ-ի մշակութային ժառանգության ցանկում ընդգրկված ավանդական հացը հայկական սեղանի անբաժան մասն է։",
+            "images": [
+                  "assets/armenia/dish-lavash.jpg"
+            ],
+            "active": true
+      },
+      {
+            "id": "dish-gata",
+            "name": "Традиционная армянская гата",
+            "nameEn": "Traditional Armenian Gata",
+            "nameHy": "Ավանդական հայկական գաթա",
+            "tag": "Выпечка",
+            "tagEn": "Pastry",
+            "tagHy": "Թխվածք",
+            "region": "Гарни и Гегард",
+            "regionEn": "Garni & Geghard",
+            "regionHy": "Գառնի և Գեղարդ",
+            "feature": "Слоёное тесто с ароматной сливочно-сахарной начинкой хориз",
+            "featureEn": "Flaky golden pastry filled with rich caramelized butter-sugar khoriz",
+            "featureHy": "Շերտավոր խմոր՝ կարագով և շաքարավազով անուշաբույր խորիզով",
+            "description": "Знаменитая праздничная сладкая выпечка, особенно популярная в сёлах у храма Гарни и монастыря Гегард.",
+            "descriptionEn": "Famous festive sweet pastry, especially renowned in the villages near Garni Temple and Geghard Monastery.",
+            "descriptionHy": "Հայտնի տոնական քաղցր թխվածք, որն առանձնահատուկ համբավ ունի Գառնիում և Գեղարդում։",
+            "images": [
+                  "assets/armenia/dish-gata.jpg"
+            ],
+            "active": true
+      },
+      {
+            "id": "dish-ishkhan",
+            "name": "Севанский ишхан (Форель)",
+            "nameEn": "Lake Sevan Ishkhan (Trout)",
+            "nameHy": "Սևանի իշխան ձուկ",
+            "tag": "Рыбное блюдо",
+            "tagEn": "Fish Specialty",
+            "tagHy": "Ձկնային ուտեստ",
+            "region": "Озеро Севан",
+            "regionEn": "Lake Sevan",
+            "regionHy": "Սևանա լիճ",
+            "feature": "Запекается с тархуном, лимоном и горными травами на берегу озера",
+            "featureEn": "Baked with fresh tarragon, lemon, and mountain herbs right by the lake",
+            "featureHy": "Թխվում է թարմ թարխունով, կիտրոնով և լեռնային խոտաբույսերով լճի ափին",
+            "description": "Эндемичная «княжеская рыба» высокогорного озера Севан с невероятно нежным вкусом.",
+            "descriptionEn": "Endemic \"prince fish\" from high-altitude Lake Sevan, prized for its delicate flavor and aroma.",
+            "descriptionHy": "Բարձրլեռնային Սևանա լճի էնդեմիկ ձկնատեսակը, որը հայտնի է իր նուրբ համով։",
+            "images": [
+                  "assets/armenia/dish-ishkhan.jpg"
+            ],
+            "active": true
+      },
+      {
+            "id": "dish-kufta",
+            "name": "Эчмиадзинская кюфта",
+            "nameEn": "Ejmiatsin Kufta",
+            "nameHy": "Էջմիածնի քյուֆթա",
+            "tag": "Деликатес",
+            "tagEn": "Delicacy",
+            "tagHy": "Նրբախորտիկ",
+            "region": "Вагаршапат (Эчмиадзин)",
+            "regionEn": "Vagharshapat (Ejmiatsin)",
+            "regionHy": "Վաղարշապատ (Էջմիածին)",
+            "feature": "Нежное взбитое до суфле мясо со сливочным маслом и специями",
+            "featureEn": "Silky hand-beaten beef mousse poached and served with melted butter",
+            "featureHy": "Մինչև սուֆլեի նրբության ծեծված տավարի միս՝ հալած կարագով",
+            "description": "Уникальное по текстуре блюдо из отборной говядины, отбитой вручную и поданной с топлёным маслом.",
+            "descriptionEn": "A signature delicacy made from hand-beaten lean beef, creating an airy texture served with golden butter.",
+            "descriptionHy": "Հատուկ տեխնոլոգիայով պատրաստված նուրբ մսային ուտեստ՝ մատուցված հալած կարագով։",
+            "images": [
+                  "assets/armenia/dish-kufta.jpg"
+            ],
+            "active": true
+      },
+      {
+            "id": "dish-khashlama",
+            "name": "Армянская хашлама",
+            "nameEn": "Armenian Khashlama",
+            "nameHy": "Հայկական խաշլամա",
+            "tag": "Горячее блюдо",
+            "tagEn": "Main Dish",
+            "tagHy": "Տաք ուտեստ",
+            "region": "По всей Армении",
+            "regionEn": "Across Armenia",
+            "regionHy": "Ամբողջ Հայաստանով",
+            "feature": "Томлёная говядина или баранина с овощами, зеленью и ароматным бульоном",
+            "featureEn": "Slow-braised beef or lamb simmered with potatoes, peppers, tomatoes, and herbs",
+            "featureHy": "Դանդաղ շոգեխաշած տավարի կամ գառան միս՝ բանջարեղենով և թարմ կանաչիով",
+            "description": "Насыщенное блюдо, в котором мясо томится на медленном огне в собственном соку со свежими овощами и тархуном.",
+            "descriptionEn": "A hearty, aromatic stew where tender meat simmers slowly in its own juices with sweet peppers and fresh herbs.",
+            "descriptionHy": "Հարուստ համով ավանդական ուտեստ, որտեղ միսը եփվում է իր հյութի մեջ՝ թարմ բանջարեղենի հետ։",
+            "images": [
+                  "assets/armenia/dish-khashlama.jpg"
+            ],
+            "active": true
+      },
+      {
+            "id": "dish-spas",
+            "name": "Спас (Танапур)",
+            "nameEn": "Spas (Tanapur Soup)",
+            "nameHy": "Սպաս (Թանապուր)",
+            "tag": "Традиционный суп",
+            "tagEn": "Traditional Soup",
+            "tagHy": "Ավանդական ապուր",
+            "region": "По всей Армении",
+            "regionEn": "Across Armenia",
+            "regionHy": "Ամբողջ Հայաստանով",
+            "feature": "Нежный суп на основе мацуна и цельной пшеницы дзавар с кинзой и мятой",
+            "featureEn": "Velvety yogurt soup with hulled wheat berries, fresh cilantro, and mint",
+            "featureHy": "Մածունով և ձավարով նուրբ ապուր՝ համեմված թարմ համեմով և անանուխով",
+            "description": "Знаменитый армянский кисломолочный суп, который согревает зимой и прекрасно освежает летом.",
+            "descriptionEn": "Armenia’s beloved yogurt-and-wheat soup—comforting when served warm in winter and refreshing chilled in summer.",
+            "descriptionHy": "Հայկական սիրված կաթնաթթվային ապուր, որը հավասարապես համեղ է թե տաք, թե սառը վիճակում։",
+            "images": [
+                  "assets/armenia/dish-spas.jpg"
+            ],
+            "active": true
+      },
+      {
+            "id": "dish-ghapama",
+            "name": "Хапама (Тыква с рисом и фруктами)",
+            "nameEn": "Ghapama (Stuffed Pumpkin)",
+            "nameHy": "Ղափամա",
+            "tag": "Праздничное блюдо",
+            "tagEn": "Festive Dish",
+            "tagHy": "Տոնական ուտեստ",
+            "region": "По всей Армении",
+            "regionEn": "Across Armenia",
+            "regionHy": "Ամբողջ Հայաստանով",
+            "feature": "Запечённая целиком тыква с рисом, мёдом, грецкими орехами и сухофруктами",
+            "featureEn": "Whole baked pumpkin stuffed with fragrant rice, honey, walnuts, and dried fruits",
+            "featureHy": "Բրնձով, մեղրով, ընկույզով և չրերով լցոնված և թխված ամբողջական դդում",
+            "description": "Осенне-зимний кулинарный символ радости и изобилия, о котором даже сложена народная песня «Эй, джан хапама».",
+            "descriptionEn": "A joyful festive centerpiece celebrated in traditional Armenian folk songs, combining sweet pumpkin, honey, and nuts.",
+            "descriptionHy": "Հայկական տոնական սեղանի զարդը՝ գովերգված նույնիսկ հայտնի ժողովրդական երգում։",
+            "images": [
+                  "assets/armenia/dish-ghapama.jpg"
+            ],
+            "active": true
+      },
+      {
+            "id": "dish-harissa",
+            "name": "Ариса",
+            "nameEn": "Armenian Harissa",
+            "nameHy": "Հարիսա",
+            "tag": "Древний рецепт",
+            "tagEn": "Ancient Recipe",
+            "tagHy": "Հնագույն բաղադրատոմս",
+            "region": "Арарат и Муса-Даг",
+            "regionEn": "Ararat & Musa Dagh",
+            "regionHy": "Արարատ և Մուսա լեռ",
+            "feature": "Томлёная всю ночь пшеница коркот с курицей и топлёным сливочным маслом",
+            "featureEn": "Slow-cooked cracked wheat and tender chicken porridge topped with melted butter",
+            "featureHy": "Երկար եփված կորկոտ և հավի միս՝ մատուցված հալած կարագով",
+            "description": "Сытное ритуальное и домашнее блюдо с многовековой историей, которое варят на медленном огне до кремовой текстуры.",
+            "descriptionEn": "A deeply comforting heritage dish slow-simmered for hours into a rich, velvety texture with golden butter.",
+            "descriptionHy": "Դարավոր պատմություն ունեցող հագեցնող ավանդական կերակուր՝ յուրահատուկ նուրբ կառուցվածքով։",
+            "images": [
+                  "assets/armenia/dish-harissa.jpg"
+            ],
+            "active": true
+      },
+      {
+            "id": "dish-zhengyalov",
+            "name": "Женгялов хац",
+            "nameEn": "Zhengyalov Hats",
+            "nameHy": "Ժենգյալով հաց",
+            "tag": "Стритфуд и традиция",
+            "tagEn": "Artisan Flatbread",
+            "tagHy": "Ավանդական հաց",
+            "region": "Сюник и Нагорный край",
+            "regionEn": "Syunik & Highlands",
+            "regionHy": "Սյունիք և Լեռնային շրջաններ",
+            "feature": "Тонкая лепёшка на садже с начинкой из 15–20 видов диких и садовых трав",
+            "featureEn": "Thin griddle-baked flatbread packed with 15–20 finely chopped wild and garden herbs",
+            "featureHy": "Սաջի վրա թխված բարակ հաց՝ լցոնված 15–20 տեսակի կանաչիներով",
+            "description": "Ароматный витаминный хит армянской кухни, который выпекают на раскалённой выпуклой сковороде садж.",
+            "descriptionEn": "A vibrant, fragrant flatbread baked on a convex iron griddle, bursting with fresh wild greens.",
+            "descriptionHy": "Անուշաբույր և օգտակար ավանդական կանաչեղենով հաց, որը թխվում է տաք սաջի վրա։",
+            "images": [
+                  "assets/armenia/dish-zhengyalov.jpg"
+            ],
+            "active": true
+      },
+      {
+            "id": "dish-meze",
+            "name": "Армянские закуски: бастурма, суджух и сыры",
+            "nameEn": "Armenian Appetizers: Basturma, Sujukh & Cheeses",
+            "nameHy": "Հայկական նախուտեստներ՝ բաստուրմա, սուջուխ և պանիրներ",
+            "tag": "Закуски",
+            "tagEn": "Appetizers",
+            "tagHy": "Նախուտեստներ",
+            "region": "По всей Армении",
+            "regionEn": "Across Armenia",
+            "regionHy": "Ամբողջ Հայաստանով",
+            "feature": "Вяленая говядина в чамане, пряный суджух, сыр чанах, лори и зелень",
+            "featureEn": "Cured spiced beef basturma, sujukh, aged chanakh and lori cheeses with fresh herbs",
+            "featureHy": "Չամանով համեմված բաստուրմա, սուջուխ, չանախ ու լոռի պանիրներ և թարմ կանաչի",
+            "description": "Традиционное начало любого армянского застолья, идеально сочетающееся с лавашом и местными винами Арени.",
+            "descriptionEn": "The classic opening spread of an Armenian feast, pairing cured delicacies and mountain cheeses with fresh lavash and wine.",
+            "descriptionHy": "Հայկական սեղանի ավանդական մեկնարկը, որը կատարելապես համադրվում է լավաշի և հայկական գինու հետ։",
+            "images": [
+                  "assets/armenia/card-dishes.jpg"
+            ],
+            "active": true
+      }
+];
+
+    function getAdminDishes() {
+      try {
+        const raw = localStorage.getItem('amaras_admin_dishes');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+        localStorage.setItem('amaras_admin_dishes', JSON.stringify(DEFAULT_ADMIN_DISHES));
+        return DEFAULT_ADMIN_DISHES;
+      } catch (e) {
+        return DEFAULT_ADMIN_DISHES;
+      }
+    }
+
+    function saveAdminDishes(dishes) {
+      localStorage.setItem('amaras_admin_dishes', JSON.stringify(dishes));
+      renderDishes();
+    }
+
+    let currentDishPhotos = [];
+
+    function renderDishes(list) {
+      const grid = document.getElementById('dishesCardsGrid');
+      const badge = document.getElementById('sidebarDishesBadge');
+      const all = getAdminDishes();
+      if (badge) badge.textContent = all.length;
+      if (!grid) return;
+
+      const items = Array.isArray(list) ? list : all;
+      if (items.length === 0) {
+        grid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 36px; color: #8E8A8A;">Блюда не найдены</div>';
+        return;
+      }
+
+      grid.innerHTML = items.map(d => {
+        const img = (d.images && d.images[0]) ? d.images[0] : 'assets/armenia/card-dishes.jpg';
+        const isActive = d.active !== false;
+        return `
+          <div class="amaras-admin-card" style="opacity: ${isActive ? '1' : '0.55'};">
+            <div style="position: relative; height: 150px; border-radius: 10px; overflow: hidden; margin-bottom: 12px; background: #1C1A1A;">
+              <img src="${img}" alt="${d.name}" style="width: 100%; height: 100%; object-fit: cover;">
+              <span style="position: absolute; top: 8px; left: 8px; background: rgba(28, 26, 26, 0.85); color: #C7FF32; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 6px;">${d.tag || 'Блюдо'}</span>
+            </div>
+            <h4 style="margin: 0 0 6px; font-size: 15px; font-weight: 700; color: #ECE8E1;">${d.name}</h4>
+            <p style="margin: 0 0 8px; font-size: 12.5px; color: #A8A39B; line-height: 1.45;">${d.description || ''}</p>
+            <div style="font-size: 11.5px; color: #8E8A8A; margin-bottom: 12px;">Регион: ${d.region || 'Армения'}</div>
+            <div style="display: flex; gap: 8px; align-items: center; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 10px;">
+              <button type="button" class="amaras-admin-btn-outline" onclick="openEditDishModal('${d.id}')" style="padding: 6px 10px; font-size: 12px;">Редактировать</button>
+              <button type="button" class="amaras-admin-btn-outline" onclick="toggleDishActive('${d.id}')" style="padding: 6px 10px; font-size: 12px; color: ${isActive ? '#C7FF32' : '#8E8A8A'};">${isActive ? 'Активно' : 'Скрыто'}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterDishes() {
+      const q = (document.getElementById('dishSearchInput')?.value || '').trim().toLowerCase();
+      const dishes = getAdminDishes();
+      const filtered = dishes.filter(d =>
+        !q ||
+        (d.name && d.name.toLowerCase().includes(q)) ||
+        (d.region && d.region.toLowerCase().includes(q)) ||
+        (d.tag && d.tag.toLowerCase().includes(q))
+      );
+      renderDishes(filtered);
+    }
+
+    function renderDishPhotosList() {
+      const container = document.getElementById('dishPhotosList');
+      const countEl = document.getElementById('dishPhotosCount');
+      if (!container) return;
+      if (countEl) countEl.textContent = `${currentDishPhotos.length} фото`;
+      if (currentDishPhotos.length === 0) {
+        container.innerHTML = '<div style="font-size: 12px; color: #8E8A8A; padding: 6px 0;">Фотографии пока не добавлены</div>';
+        return;
+      }
+      container.innerHTML = currentDishPhotos.map((url, idx) => `
+        <div style="position: relative; width: 70px; height: 70px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,0.15); background: #1C1A1A;">
+          <img src="${url}" alt="Фото ${idx + 1}" style="width: 100%; height: 100%; object-fit: cover;">
+          <button type="button" onclick="removeDishPhoto(${idx})" title="Удалить фото" style="position: absolute; top: 2px; right: 2px; width: 18px; height: 18px; border-radius: 50%; background: rgba(0,0,0,0.85); color: #FF5C5C; border: 1px solid #FF5C5C; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 11px; line-height: 1; padding: 0;">&times;</button>
+        </div>
+      `).join('');
+    }
+
+    function addDishPhotoFromUrl() {
+      const inp = document.getElementById('newDishPhotoUrl');
+      if (!inp) return;
+      const url = inp.value.trim();
+      if (!url) return;
+      currentDishPhotos.push(url);
+      inp.value = '';
+      renderDishPhotosList();
+    }
+
+    function handleDishPhotoUpload(e) {
+      const files = Array.from(e.target.files || []);
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          if (evt.target.result) {
+            currentDishPhotos.push(evt.target.result);
+            renderDishPhotosList();
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = '';
+    }
+
+    function removeDishPhoto(idx) {
+      currentDishPhotos.splice(idx, 1);
+      renderDishPhotosList();
+    }
+
+    function openAddDishModal() {
+      const form = document.getElementById('formDish');
+      if (form) form.reset();
+      document.getElementById('dishFormId').value = '';
+      document.getElementById('modalDishTitle').textContent = 'Добавить армянское блюдо';
+      const delBtn = document.getElementById('btnDeleteDish');
+      if (delBtn) delBtn.style.display = 'none';
+      currentDishPhotos = [];
+      renderDishPhotosList();
+      openModal('modalDish');
+    }
+
+    function openEditDishModal(dishId) {
+      const d = getAdminDishes().find(x => x.id === dishId);
+      if (!d) return;
+      document.getElementById('dishFormId').value = d.id;
+      document.getElementById('modalDishTitle').textContent = `Редактировать блюдо: ${d.name}`;
+      document.getElementById('dishName').value = d.name || '';
+      document.getElementById('dishNameEn').value = d.nameEn || '';
+      document.getElementById('dishNameHy').value = d.nameHy || '';
+      document.getElementById('dishTag').value = d.tag || '';
+      document.getElementById('dishRegion').value = d.region || '';
+      document.getElementById('dishDesc').value = d.description || '';
+      document.getElementById('dishFeature').value = d.feature || '';
+      const delBtn = document.getElementById('btnDeleteDish');
+      if (delBtn) delBtn.style.display = 'inline-flex';
+      currentDishPhotos = Array.isArray(d.images) ? [...d.images] : [];
+      renderDishPhotosList();
+      openModal('modalDish');
+    }
+
+    function handleDishFormSubmit(e) {
+      e.preventDefault();
+      const dishes = getAdminDishes();
+      const dishId = document.getElementById('dishFormId').value;
+      const dishData = {
+        name: document.getElementById('dishName').value.trim(),
+        nameEn: document.getElementById('dishNameEn').value.trim(),
+        nameHy: document.getElementById('dishNameHy').value.trim(),
+        tag: document.getElementById('dishTag').value.trim() || 'Блюдо',
+        region: document.getElementById('dishRegion').value.trim() || 'Армения',
+        description: document.getElementById('dishDesc').value.trim(),
+        feature: document.getElementById('dishFeature').value.trim(),
+        images: [...currentDishPhotos],
+        active: true
+      };
+
+      if (dishId) {
+        const idx = dishes.findIndex(x => x.id === dishId);
+        if (idx !== -1) {
+          dishes[idx] = { ...dishes[idx], ...dishData };
+          saveAdminDishes(dishes);
+          showAdminToast('Блюдо обновлено', 'success');
+        }
+      } else {
+        dishes.push({ id: 'dish-' + Date.now(), ...dishData });
+        saveAdminDishes(dishes);
+        showAdminToast('Блюдо добавлено', 'success');
+      }
+      closeModal('modalDish');
+    }
+
+    function toggleDishActive(dishId) {
+      const dishes = getAdminDishes();
+      const idx = dishes.findIndex(x => x.id === dishId);
+      if (idx === -1) return;
+      dishes[idx].active = dishes[idx].active === false ? true : false;
+      saveAdminDishes(dishes);
+    }
+
+    function deleteDish(dishId) {
+      const dishes = getAdminDishes();
+      const target = dishes.find(x => x.id === dishId);
+      if (!target) return;
+      if (confirm(`Удалить блюдо «${target.name}»?`)) {
+        saveAdminDishes(dishes.filter(x => x.id !== dishId));
+        showAdminToast('Блюдо удалено', 'info');
+      }
+    }
+
+    function handleDeleteCurrentDish() {
+      const dishId = document.getElementById('dishFormId').value;
+      if (!dishId) return;
+      deleteDish(dishId);
+      closeModal('modalDish');
+    }
+
     function getAdminFleet() {
       try {
         const raw = localStorage.getItem('amaras_admin_fleet');
@@ -1956,6 +2546,7 @@
 
     function saveAdminFleet(fleet) {
       localStorage.setItem('amaras_admin_fleet', JSON.stringify(fleet));
+      renderDishes();
       renderFleet();
     }
 
@@ -3828,6 +4419,9 @@
       }
       if (!localStorage.getItem('amaras_admin_locations')) {
         localStorage.setItem('amaras_admin_locations', JSON.stringify(DEFAULT_ADMIN_LOCATIONS));
+      }
+      if (!localStorage.getItem('amaras_admin_dishes')) {
+        localStorage.setItem('amaras_admin_dishes', JSON.stringify(DEFAULT_ADMIN_DISHES));
       }
       if (!localStorage.getItem('amaras_admin_fleet')) {
         localStorage.setItem('amaras_admin_fleet', JSON.stringify(DEFAULT_ADMIN_FLEET));
