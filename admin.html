@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru" style="background-color: #1a1919 !important; background: #1a1919 !important; min-height: 100vh;">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
@@ -9,10 +10,13 @@
   <link rel="shortcut icon" href="assets/favicon.svg?v=2" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Noto+Sans+Armenian:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Noto+Sans+Armenian:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
   <link href="css/gyg-style.css?v=3" rel="stylesheet" type="text/css" />
   <link href="css/custom.css?v=96" rel="stylesheet" type="text/css" />
 </head>
+
 <body class="amaras-admin-body" data-lang="RU">
 
   <!-- =====================================================================
@@ -25,35 +29,50 @@
           <img src="assets/amaras-logo-navbar.svg" alt="Amaras" class="amaras-admin-login-logo" />
         </a>
         <h1 class="amaras-admin-login-title" data-i18n="admin_login_title">Вход в панель управления</h1>
-        <p class="amaras-admin-login-desc" data-i18n="admin_login_desc">Авторизуйтесь для управления заказами, турами и автопарком Amaras.</p>
+        <p class="amaras-admin-login-desc" data-i18n="admin_login_desc">Авторизуйтесь для управления заказами, турами и
+          автопарком Amaras.</p>
       </div>
 
       <form id="adminLoginForm" onsubmit="handleAdminLoginSubmit(event)" autocomplete="off">
         <!-- Trap to swallow browser autofill -->
-        <input type="text" name="trap_adm_u" style="display:none!important;position:absolute!important;left:-9999px!important;" tabindex="-1" autocomplete="off" />
-        <input type="password" name="trap_adm_p" style="display:none!important;position:absolute!important;left:-9999px!important;" tabindex="-1" autocomplete="off" />
+        <input type="text" name="trap_adm_u"
+          style="display:none!important;position:absolute!important;left:-9999px!important;" tabindex="-1"
+          autocomplete="off" />
+        <input type="password" name="trap_adm_p"
+          style="display:none!important;position:absolute!important;left:-9999px!important;" tabindex="-1"
+          autocomplete="off" />
 
         <div class="amaras-admin-form-group" style="margin-bottom: 14px;">
           <label class="amaras-admin-form-label" for="adminEmail" data-i18n="admin_login_email">Логин или Email</label>
-          <input type="text" id="adminEmail" name="amaras_adm_id_field" class="amaras-admin-form-input" placeholder="Логин или Email" required autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly');" />
+          <input type="text" id="adminEmail" name="amaras_adm_id_field" class="amaras-admin-form-input"
+            placeholder="Логин или Email" required autocomplete="new-password" readonly
+            onfocus="this.removeAttribute('readonly');" />
         </div>
 
         <div class="amaras-admin-form-group" style="margin-bottom: 20px;">
           <label class="amaras-admin-form-label" for="adminPassword" data-i18n="admin_login_password">Пароль</label>
-          <input type="text" id="adminPassword" name="amaras_adm_secret_field" class="amaras-admin-form-input" placeholder="••••••••" required autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly');" style="-webkit-text-security: disc; text-security: disc;" />
+          <input type="text" id="adminPassword" name="amaras_adm_secret_field" class="amaras-admin-form-input"
+            placeholder="••••••••" required autocomplete="new-password" readonly
+            onfocus="this.removeAttribute('readonly');" style="-webkit-text-security: disc; text-security: disc;" />
         </div>
 
-        <div id="adminLoginError" style="display: none; color: #FF5C5C; font-size: 13px; margin-bottom: 14px; text-align: center;" data-i18n="admin_login_invalid">
+        <div id="adminLoginError"
+          style="display: none; color: #FF5C5C; font-size: 13px; margin-bottom: 14px; text-align: center;"
+          data-i18n="admin_login_invalid">
           Неверный логин или пароль
         </div>
 
-        <button type="submit" class="amaras-admin-btn-primary" style="width: 100%; justify-content: center; padding: 12px;" data-i18n="admin_login_btn">
+        <button type="submit" class="amaras-admin-btn-primary"
+          style="width: 100%; justify-content: center; padding: 12px;" data-i18n="admin_login_btn">
           Войти в систему
         </button>
 
         <div style="text-align: center; margin-top: 20px;">
           <a href="index.html" class="amaras-admin-btn-site" style="font-size: 12.5px;">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
             <span data-i18n="admin_view_site">На сайт</span>
           </a>
         </div>
@@ -77,23 +96,36 @@
 
       <div class="amaras-admin-header-actions">
         <!-- Language Switcher -->
-        <div class="amaras-lang-switcher" style="display: inline-flex; gap: 4px; background: rgba(255,255,255,0.06); padding: 3px; border-radius: 8px;">
-          <button type="button" class="amaras-lang-btn is-active" data-lang="RU" onclick="setLang('RU')" style="padding: 4px 8px; font-size: 11px; font-weight: 700; border-radius: 6px; border: none; background: transparent; color: #FFF; cursor: pointer;">RU</button>
-          <button type="button" class="amaras-lang-btn" data-lang="ENG" onclick="setLang('ENG')" style="padding: 4px 8px; font-size: 11px; font-weight: 700; border-radius: 6px; border: none; background: transparent; color: #A39F9F; cursor: pointer;">EN</button>
-          <button type="button" class="amaras-lang-btn" data-lang="HY" onclick="setLang('HY')" style="padding: 4px 8px; font-size: 11px; font-weight: 700; border-radius: 6px; border: none; background: transparent; color: #A39F9F; cursor: pointer;">HY</button>
+        <div class="amaras-lang-switcher"
+          style="display: inline-flex; gap: 4px; background: rgba(255,255,255,0.06); padding: 3px; border-radius: 8px;">
+          <button type="button" class="amaras-lang-btn is-active" data-lang="RU" onclick="setLang('RU')"
+            style="padding: 4px 8px; font-size: 11px; font-weight: 700; border-radius: 6px; border: none; background: transparent; color: #FFF; cursor: pointer;">RU</button>
+          <button type="button" class="amaras-lang-btn" data-lang="ENG" onclick="setLang('ENG')"
+            style="padding: 4px 8px; font-size: 11px; font-weight: 700; border-radius: 6px; border: none; background: transparent; color: #A39F9F; cursor: pointer;">EN</button>
+          <button type="button" class="amaras-lang-btn" data-lang="HY" onclick="setLang('HY')"
+            style="padding: 4px 8px; font-size: 11px; font-weight: 700; border-radius: 6px; border: none; background: transparent; color: #A39F9F; cursor: pointer;">HY</button>
         </div>
 
         <!-- Currency Switcher -->
-        <div class="amaras-currency-switcher" style="display: inline-flex; gap: 4px; background: rgba(255,255,255,0.06); padding: 3px; border-radius: 8px;">
-          <button type="button" class="amaras-curr-btn is-active" data-curr="AMD" onclick="selectAdminCurrency('AMD')" style="padding: 4px 7px; font-size: 11px; font-weight: 700; border-radius: 6px; border: none; background: transparent; color: #C7FF32; cursor: pointer;">֏</button>
-          <button type="button" class="amaras-curr-btn" data-curr="USD" onclick="selectAdminCurrency('USD')" style="padding: 4px 7px; font-size: 11px; font-weight: 700; border-radius: 6px; border: none; background: transparent; color: #A39F9F; cursor: pointer;">$</button>
-          <button type="button" class="amaras-curr-btn" data-curr="RUB" onclick="selectAdminCurrency('RUB')" style="padding: 4px 7px; font-size: 11px; font-weight: 700; border-radius: 6px; border: none; background: transparent; color: #A39F9F; cursor: pointer;">₽</button>
-          <button type="button" class="amaras-curr-btn" data-curr="EUR" onclick="selectAdminCurrency('EUR')" style="padding: 4px 7px; font-size: 11px; font-weight: 700; border-radius: 6px; border: none; background: transparent; color: #A39F9F; cursor: pointer;">€</button>
+        <div class="amaras-currency-switcher"
+          style="display: inline-flex; gap: 4px; background: rgba(255,255,255,0.06); padding: 3px; border-radius: 8px;">
+          <button type="button" class="amaras-curr-btn is-active" data-curr="AMD" onclick="selectAdminCurrency('AMD')"
+            style="padding: 4px 7px; font-size: 11px; font-weight: 700; border-radius: 6px; border: none; background: transparent; color: #C7FF32; cursor: pointer;">֏</button>
+          <button type="button" class="amaras-curr-btn" data-curr="USD" onclick="selectAdminCurrency('USD')"
+            style="padding: 4px 7px; font-size: 11px; font-weight: 700; border-radius: 6px; border: none; background: transparent; color: #A39F9F; cursor: pointer;">$</button>
+          <button type="button" class="amaras-curr-btn" data-curr="RUB" onclick="selectAdminCurrency('RUB')"
+            style="padding: 4px 7px; font-size: 11px; font-weight: 700; border-radius: 6px; border: none; background: transparent; color: #A39F9F; cursor: pointer;">₽</button>
+          <button type="button" class="amaras-curr-btn" data-curr="EUR" onclick="selectAdminCurrency('EUR')"
+            style="padding: 4px 7px; font-size: 11px; font-weight: 700; border-radius: 6px; border: none; background: transparent; color: #A39F9F; cursor: pointer;">€</button>
         </div>
 
         <!-- View Website Link -->
         <a href="index.html" class="amaras-admin-btn-site" title="Перейти на сайт">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
           <span data-i18n="admin_view_site">На сайт</span>
         </a>
 
@@ -101,8 +133,13 @@
         <div class="amaras-admin-user-pill">
           <div class="amaras-admin-user-avatar">AA</div>
           <span class="amaras-admin-user-name">Администратор</span>
-          <button type="button" class="amaras-admin-btn-logout" onclick="adminLogout()" title="Выйти" aria-label="Выйти">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <button type="button" class="amaras-admin-btn-logout" onclick="adminLogout()" title="Выйти"
+            aria-label="Выйти">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
           </button>
         </div>
       </div>
@@ -110,40 +147,81 @@
 
     <!-- Mobile Horizontal Tabs (<992px) -->
     <nav class="amaras-admin-mobile-tabs" aria-label="Разделы панели управления">
-      <button type="button" class="amaras-admin-mobile-tab is-active" data-tab="overview" onclick="switchAdminTab('overview')">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+      <button type="button" class="amaras-admin-mobile-tab is-active" data-tab="overview"
+        onclick="switchAdminTab('overview')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
         <span data-i18n="admin_nav_dashboard">Обзор</span>
       </button>
       <button type="button" class="amaras-admin-mobile-tab" data-tab="orders" onclick="switchAdminTab('orders')">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+          <polyline points="10 9 9 9 8 9"></polyline>
+        </svg>
         <span data-i18n="admin_nav_orders">Заказы</span>
       </button>
       <button type="button" class="amaras-admin-mobile-tab" data-tab="tours" onclick="switchAdminTab('tours')">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
         <span data-i18n="admin_nav_tours">Туры</span>
       </button>
       <button type="button" class="amaras-admin-mobile-tab" data-tab="locations" onclick="switchAdminTab('locations')">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
         <span data-i18n="admin_nav_locations">Локации</span>
       </button>
       <button type="button" class="amaras-admin-mobile-tab" data-tab="dishes" onclick="switchAdminTab('dishes')">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+          <path d="M7 2v20" />
+          <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+        </svg>
         <span>Блюда</span>
       </button>
       <button type="button" class="amaras-admin-mobile-tab" data-tab="fleet" onclick="switchAdminTab('fleet')">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="1" y="3" width="15" height="13"></rect>
+          <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+          <circle cx="5.5" cy="18.5" r="2.5"></circle>
+          <circle cx="18.5" cy="18.5" r="2.5"></circle>
+        </svg>
         <span data-i18n="admin_nav_fleet">Автопарк</span>
       </button>
       <button type="button" class="amaras-admin-mobile-tab" data-tab="transfers" onclick="switchAdminTab('transfers')">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="12" x2="20" y2="12"></line><polyline points="14 6 20 12 14 18"></polyline></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <polyline points="14 6 20 12 14 18"></polyline>
+        </svg>
         <span data-i18n="admin_nav_transfers">Трансферы</span>
       </button>
       <button type="button" class="amaras-admin-mobile-tab" data-tab="clients" onclick="switchAdminTab('clients')">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
         <span data-i18n="admin_nav_clients">Клиенты</span>
       </button>
       <button type="button" class="amaras-admin-mobile-tab" data-tab="settings" onclick="switchAdminTab('settings')">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path
+            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+          </path>
+        </svg>
         <span data-i18n="admin_nav_settings">Настройки</span>
       </button>
     </nav>
@@ -153,57 +231,98 @@
 
       <!-- Desktop Sidebar -->
       <aside class="amaras-admin-sidebar">
-        <button type="button" class="amaras-admin-nav-item is-active" data-tab="overview" onclick="switchAdminTab('overview')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        <button type="button" class="amaras-admin-nav-item is-active" data-tab="overview"
+          onclick="switchAdminTab('overview')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
           <span data-i18n="admin_nav_dashboard">Обзор</span>
         </button>
 
         <button type="button" class="amaras-admin-nav-item" data-tab="orders" onclick="switchAdminTab('orders')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
           <span data-i18n="admin_nav_orders">Заказы</span>
           <span class="amaras-admin-nav-badge" id="sidebarOrdersBadge">0</span>
         </button>
 
         <button type="button" class="amaras-admin-nav-item" data-tab="tours" onclick="switchAdminTab('tours')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
           <span data-i18n="admin_nav_tours">Туры</span>
         </button>
 
         <button type="button" class="amaras-admin-nav-item" data-tab="locations" onclick="switchAdminTab('locations')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
           <span data-i18n="admin_nav_locations">Локации и фото</span>
           <span class="amaras-admin-nav-badge" id="sidebarLocationsBadge">0</span>
         </button>
 
         <button type="button" class="amaras-admin-nav-item" data-tab="dishes" onclick="switchAdminTab('dishes')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+            <path d="M7 2v20" />
+            <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+          </svg>
           <span>Блюда</span>
           <span class="amaras-admin-nav-badge" id="sidebarDishesBadge">0</span>
         </button>
 
         <button type="button" class="amaras-admin-nav-item" data-tab="fleet" onclick="switchAdminTab('fleet')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="1" y="3" width="15" height="13"></rect>
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+          </svg>
           <span data-i18n="admin_nav_fleet">Автопарк</span>
         </button>
 
         <button type="button" class="amaras-admin-nav-item" data-tab="transfers" onclick="switchAdminTab('transfers')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="12" x2="20" y2="12"></line><polyline points="14 6 20 12 14 18"></polyline></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <polyline points="14 6 20 12 14 18"></polyline>
+          </svg>
           <span data-i18n="admin_nav_transfers">Трансферы</span>
         </button>
 
         <button type="button" class="amaras-admin-nav-item" data-tab="clients" onclick="switchAdminTab('clients')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
           <span data-i18n="admin_nav_clients">Клиенты</span>
         </button>
 
         <button type="button" class="amaras-admin-nav-item" data-tab="settings" onclick="switchAdminTab('settings')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+            </path>
+          </svg>
           <span data-i18n="admin_nav_settings">Настройки</span>
         </button>
 
         <div class="amaras-admin-sidebar-bottom">
           <div style="font-size: 11px; color: #6E6A6A; line-height: 1.4;">
-            Amaras Portal v2.6<br/>
+            Amaras Portal v2.6<br />
             ARMENIA TRAVEL LLC
           </div>
         </div>
@@ -219,11 +338,15 @@
           <div class="amaras-admin-pane-header">
             <div>
               <h2 class="amaras-admin-pane-title" data-i18n="admin_portal_title">Панель управления Amaras</h2>
-              <p class="amaras-admin-pane-subtitle" data-i18n="admin_orders_subtitle">Все заявки, статусы оплаты и контакты гостей</p>
+              <p class="amaras-admin-pane-subtitle" data-i18n="admin_orders_subtitle">Все заявки, статусы оплаты и
+                контакты гостей</p>
             </div>
             <div style="display: flex; gap: 10px;">
               <button type="button" class="amaras-admin-btn-lime" onclick="openCreateOrderModal()">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
                 <span data-i18n="admin_btn_new_order">Новый заказ</span>
               </button>
             </div>
@@ -234,7 +357,9 @@
             <div class="amaras-admin-metric-card">
               <div class="amaras-admin-metric-card-top">
                 <span class="amaras-admin-metric-label" data-i18n="admin_metric_revenue">Выручка</span>
-                <select id="revenueMonthSelect" class="amaras-admin-select" style="padding: 2px 24px 2px 8px; font-size: 11px; height: 26px; border-radius: 6px; min-width: 120px;" onchange="renderOverview()">
+                <select id="revenueMonthSelect" class="amaras-admin-select"
+                  style="padding: 2px 24px 2px 8px; font-size: 11px; height: 26px; border-radius: 6px; min-width: 120px;"
+                  onchange="renderOverview()">
                   <option value="current">За текущий месяц</option>
                   <option value="2026-11">Ноябрь 2026</option>
                   <option value="2026-10">Октябрь 2026</option>
@@ -250,7 +375,10 @@
               <div class="amaras-admin-metric-card-top">
                 <span class="amaras-admin-metric-label" data-i18n="admin_metric_orders">Всего заказов</span>
                 <div class="amaras-admin-metric-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#586EFF" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#586EFF" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                  </svg>
                 </div>
               </div>
               <div class="amaras-admin-metric-value" id="metricTotalOrders">0</div>
@@ -261,7 +389,10 @@
               <div class="amaras-admin-metric-card-top">
                 <span class="amaras-admin-metric-label" data-i18n="admin_metric_tours">Активные туры</span>
                 <div class="amaras-admin-metric-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#586EFF" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline></svg>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#586EFF" stroke-width="2">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                  </svg>
                 </div>
               </div>
               <div class="amaras-admin-metric-value" id="metricActiveTours">30</div>
@@ -272,7 +403,12 @@
               <div class="amaras-admin-metric-card-top">
                 <span class="amaras-admin-metric-label" data-i18n="admin_metric_fleet">Автопарк</span>
                 <div class="amaras-admin-metric-icon is-lime">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C7FF32" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C7FF32" stroke-width="2">
+                    <rect x="1" y="3" width="15" height="13"></rect>
+                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                    <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                    <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                  </svg>
                 </div>
               </div>
               <div class="amaras-admin-metric-value" id="metricFleetCount">40</div>
@@ -282,8 +418,10 @@
 
           <!-- Recent Bookings Header -->
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
-            <h3 style="font-size: 17px; font-weight: 700; margin: 0; color: #FFFFFF;" data-i18n="admin_recent_orders">Последние бронирования</h3>
-            <button type="button" class="amaras-admin-btn-outline" onclick="switchAdminTab('orders')" style="font-size: 12px;">
+            <h3 style="font-size: 17px; font-weight: 700; margin: 0; color: #FFFFFF;" data-i18n="admin_recent_orders">
+              Последние бронирования</h3>
+            <button type="button" class="amaras-admin-btn-outline" onclick="switchAdminTab('orders')"
+              style="font-size: 12px;">
               <span data-i18n="admin_nav_orders">Все заказы</span> →
             </button>
           </div>
@@ -301,10 +439,14 @@
           <div class="amaras-admin-pane-header">
             <div>
               <h2 class="amaras-admin-pane-title" data-i18n="admin_orders_title">Управление бронированиями</h2>
-              <p class="amaras-admin-pane-subtitle" data-i18n="admin_orders_subtitle">Все заявки, статусы оплаты и контакты гостей</p>
+              <p class="amaras-admin-pane-subtitle" data-i18n="admin_orders_subtitle">Все заявки, статусы оплаты и
+                контакты гостей</p>
             </div>
             <button type="button" class="amaras-admin-btn-lime" onclick="openCreateOrderModal()">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
               <span data-i18n="admin_btn_new_order">Новый заказ</span>
             </button>
           </div>
@@ -312,8 +454,13 @@
           <!-- Orders Toolbar & Filters -->
           <div class="amaras-admin-toolbar">
             <div class="amaras-admin-search-wrapper">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-              <input type="text" id="orderSearchInput" class="amaras-admin-search-input" placeholder="Поиск по номеру, имени, телефону..." data-i18n-placeholder="admin_search_placeholder" oninput="filterOrders()" />
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="orderSearchInput" class="amaras-admin-search-input"
+                placeholder="Поиск по номеру, имени, телефону..." data-i18n-placeholder="admin_search_placeholder"
+                oninput="filterOrders()" />
             </div>
 
             <div class="amaras-admin-filter-group">
@@ -373,18 +520,26 @@
           <div class="amaras-admin-pane-header">
             <div>
               <h2 class="amaras-admin-pane-title" data-i18n="admin_tours_title">Каталог и цены туров</h2>
-              <p class="amaras-admin-pane-subtitle" data-i18n="admin_tours_subtitle">Управление видимостью и тарифами по 6 категориям</p>
+              <p class="amaras-admin-pane-subtitle" data-i18n="admin_tours_subtitle">Управление видимостью и тарифами по
+                6 категориям</p>
             </div>
             <button type="button" class="amaras-admin-btn-lime" onclick="openAddTourModal()">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
               <span data-i18n="admin_btn_add_tour">Добавить тур</span>
             </button>
           </div>
 
           <div class="amaras-admin-toolbar">
             <div class="amaras-admin-search-wrapper">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-              <input type="text" id="tourSearchInput" class="amaras-admin-search-input" placeholder="Поиск тура по названию..." oninput="filterTours()" />
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="tourSearchInput" class="amaras-admin-search-input"
+                placeholder="Поиск тура по названию..." oninput="filterTours()" />
             </div>
 
             <div class="amaras-admin-filter-group">
@@ -406,25 +561,34 @@
           </div>
         </section>
 
-                <!-- ===============================================================
+        <!-- ===============================================================
              TAB: LOCATIONS & ATTRACTIONS MANAGEMENT
              =============================================================== -->
         <section id="tab-locations" class="amaras-admin-tab-pane">
           <div class="amaras-admin-pane-header">
             <div>
-              <h2 class="amaras-admin-pane-title" data-i18n="admin_locations_title">База локаций и достопримечательностей</h2>
-              <p class="amaras-admin-pane-subtitle" data-i18n="admin_locations_subtitle">Фотографии, регионы и ключевые слова для авто-подбора фото в турах</p>
+              <h2 class="amaras-admin-pane-title" data-i18n="admin_locations_title">База локаций и
+                достопримечательностей</h2>
+              <p class="amaras-admin-pane-subtitle" data-i18n="admin_locations_subtitle">Фотографии, регионы и ключевые
+                слова для авто-подбора фото в турах</p>
             </div>
             <button type="button" class="amaras-admin-btn-lime" onclick="openAddLocationModal()">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
               <span data-i18n="admin_btn_add_location">Добавить локацию</span>
             </button>
           </div>
 
           <div class="amaras-admin-toolbar">
             <div class="amaras-admin-search-wrapper">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-              <input type="text" id="locationSearchInput" class="amaras-admin-search-input" placeholder="Поиск локации по названию или региону..." oninput="filterLocations()" />
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="locationSearchInput" class="amaras-admin-search-input"
+                placeholder="Поиск локации по названию или региону..." oninput="filterLocations()" />
             </div>
 
             <div class="amaras-admin-filter-group">
@@ -457,18 +621,26 @@
           <div class="amaras-admin-pane-header">
             <div>
               <h2 class="amaras-admin-pane-title">Армянские блюда</h2>
-              <p class="amaras-admin-pane-subtitle">Управление разделом «Армения -> Блюда»: названия, фото, регионы и описания</p>
+              <p class="amaras-admin-pane-subtitle">Управление разделом «Армения -> Блюда»: названия, фото, регионы и
+                описания</p>
             </div>
             <button type="button" class="amaras-admin-btn-lime" onclick="openAddDishModal()">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
               <span>Добавить блюдо</span>
             </button>
           </div>
 
           <div class="amaras-admin-toolbar">
             <div class="amaras-admin-search-wrapper">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-              <input type="text" id="dishSearchInput" class="amaras-admin-search-input" placeholder="Поиск блюда по названию или региону..." oninput="filterDishes()" />
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="dishSearchInput" class="amaras-admin-search-input"
+                placeholder="Поиск блюда по названию или региону..." oninput="filterDishes()" />
             </div>
           </div>
 
@@ -484,15 +656,22 @@
           <div class="amaras-admin-pane-header">
             <div>
               <h2 class="amaras-admin-pane-title" data-i18n="admin_fleet_title">Автопарк Amaras</h2>
-              <p class="amaras-admin-pane-subtitle" data-i18n="admin_fleet_subtitle">40 собственных автомобилей туристического класса</p>
+              <p class="amaras-admin-pane-subtitle" data-i18n="admin_fleet_subtitle">40 собственных автомобилей
+                туристического класса</p>
             </div>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-              <button type="button" class="amaras-admin-btn-secondary" onclick="openCategoriesModal()" style="display: inline-flex; align-items: center; gap: 7px; background: rgba(88, 110, 255, 0.15); color: #586EFF; border: 1px solid rgba(88, 110, 255, 0.3); border-radius: 10px; padding: 8px 14px; font-weight: 700; cursor: pointer;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h7"></path></svg>
+              <button type="button" class="amaras-admin-btn-secondary" onclick="openCategoriesModal()"
+                style="display: inline-flex; align-items: center; gap: 7px; background: rgba(88, 110, 255, 0.15); color: #586EFF; border: 1px solid rgba(88, 110, 255, 0.3); border-radius: 10px; padding: 8px 14px; font-weight: 700; cursor: pointer;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M4 6h16M4 12h16M4 18h7"></path>
+                </svg>
                 <span>Категории автопарка</span>
               </button>
               <button type="button" class="amaras-admin-btn-lime" onclick="openAddVehicleModal()">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
                 <span>Добавить автомобиль</span>
               </button>
             </div>
@@ -500,8 +679,12 @@
 
           <div class="amaras-admin-toolbar">
             <div class="amaras-admin-search-wrapper">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-              <input type="text" id="fleetSearchInput" class="amaras-admin-search-input" placeholder="Поиск по модели, госномеру или водителю..." oninput="renderFleet()" />
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="fleetSearchInput" class="amaras-admin-search-input"
+                placeholder="Поиск по модели, госномеру или водителю..." oninput="renderFleet()" />
             </div>
 
             <div class="amaras-admin-filter-group">
@@ -537,10 +720,14 @@
           <div class="amaras-admin-pane-header">
             <div>
               <h2 class="amaras-admin-pane-title" data-i18n="admin_transfers_title">Тарифы на трансферы</h2>
-              <p class="amaras-admin-pane-subtitle" data-i18n="admin_transfers_subtitle">Базовые маршруты и класс авто</p>
+              <p class="amaras-admin-pane-subtitle" data-i18n="admin_transfers_subtitle">Базовые маршруты и класс авто
+              </p>
             </div>
             <button type="button" class="amaras-admin-btn-lime" onclick="openAddTransferModal()">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
               <span>Добавить маршрут</span>
             </button>
           </div>
@@ -571,14 +758,19 @@
           <div class="amaras-admin-pane-header">
             <div>
               <h2 class="amaras-admin-pane-title" data-i18n="admin_clients_title">База клиентов</h2>
-              <p class="amaras-admin-pane-subtitle" data-i18n="admin_clients_subtitle">История путешествий и прямые контакты</p>
+              <p class="amaras-admin-pane-subtitle" data-i18n="admin_clients_subtitle">История путешествий и прямые
+                контакты</p>
             </div>
           </div>
 
           <div class="amaras-admin-toolbar">
             <div class="amaras-admin-search-wrapper">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-              <input type="text" id="clientSearchInput" class="amaras-admin-search-input" placeholder="Поиск клиента по имени или телефону..." oninput="renderClients()" />
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="clientSearchInput" class="amaras-admin-search-input"
+                placeholder="Поиск клиента по имени или телефону..." oninput="renderClients()" />
             </div>
           </div>
 
@@ -608,7 +800,8 @@
           <div class="amaras-admin-pane-header">
             <div>
               <h2 class="amaras-admin-pane-title" data-i18n="admin_settings_title">Настройки системы</h2>
-              <p class="amaras-admin-pane-subtitle" data-i18n="admin_settings_subtitle">Параметры агентства, контакты и управление данными</p>
+              <p class="amaras-admin-pane-subtitle" data-i18n="admin_settings_subtitle">Параметры агентства, контакты и
+                управление данными</p>
             </div>
           </div>
 
@@ -626,8 +819,13 @@
             <div class="amaras-admin-metric-card">
               <h3 style="font-size: 16px; margin: 0 0 14px 0; color: #FFFFFF;">Управление базой данных</h3>
               <div style="display: flex; flex-direction: column; gap: 12px;">
-                <button type="button" class="amaras-admin-btn-outline" onclick="exportOrdersJSON()" style="justify-content: center; padding: 10px;">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <button type="button" class="amaras-admin-btn-outline" onclick="exportOrdersJSON()"
+                  style="justify-content: center; padding: 10px;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
                   <span data-i18n="admin_settings_export">Экспорт заказов (JSON)</span>
                 </button>
 
@@ -649,20 +847,26 @@
     <div class="amaras-admin-modal">
       <div class="amaras-admin-modal-header">
         <h3 class="amaras-admin-modal-title" data-i18n="admin_modal_create_title">Создание нового заказа</h3>
-        <button type="button" class="amaras-admin-modal-close" onclick="closeModal('modalCreateOrder')" aria-label="Закрыть">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        <button type="button" class="amaras-admin-modal-close" onclick="closeModal('modalCreateOrder')"
+          aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
         </button>
       </div>
       <form id="formCreateOrder" onsubmit="handleCreateOrderSubmit(event)">
         <div class="amaras-admin-modal-body">
           <div class="amaras-admin-form-group">
             <label class="amaras-admin-form-label" data-i18n="admin_field_name">Имя клиента</label>
-            <input type="text" id="newOrderClientName" class="amaras-admin-form-input" required placeholder="Станислав Морозов" />
+            <input type="text" id="newOrderClientName" class="amaras-admin-form-input" required
+              placeholder="Станислав Морозов" />
           </div>
 
           <div class="amaras-admin-form-group">
             <label class="amaras-admin-form-label" data-i18n="admin_field_phone">Телефон</label>
-            <input type="tel" id="newOrderClientPhone" class="amaras-admin-form-input" required placeholder="+7 916 420-18-92" />
+            <input type="tel" id="newOrderClientPhone" class="amaras-admin-form-input" required
+              placeholder="+7 916 420-18-92" />
           </div>
 
           <div class="amaras-admin-form-group">
@@ -679,7 +883,8 @@
             </div>
             <div class="amaras-admin-form-group">
               <label class="amaras-admin-form-label" data-i18n="admin_field_guests">Количество гостей</label>
-              <input type="number" id="newOrderGuests" class="amaras-admin-form-input" min="1" max="50" value="2" required oninput="recalcOrderTotal()" />
+              <input type="number" id="newOrderGuests" class="amaras-admin-form-input" min="1" max="50" value="2"
+                required oninput="recalcOrderTotal()" />
             </div>
           </div>
 
@@ -699,11 +904,13 @@
 
           <div class="amaras-admin-form-group">
             <label class="amaras-admin-form-label" data-i18n="admin_field_notes">Примечания / пожелания</label>
-            <textarea id="newOrderNotes" class="amaras-admin-form-textarea" rows="2" placeholder="Особые пожелания гостя..."></textarea>
+            <textarea id="newOrderNotes" class="amaras-admin-form-textarea" rows="2"
+              placeholder="Особые пожелания гостя..."></textarea>
           </div>
         </div>
         <div class="amaras-admin-modal-footer">
-          <button type="button" class="amaras-admin-btn-outline" onclick="closeModal('modalCreateOrder')" data-i18n="admin_cancel">Отмена</button>
+          <button type="button" class="amaras-admin-btn-outline" onclick="closeModal('modalCreateOrder')"
+            data-i18n="admin_cancel">Отмена</button>
           <button type="submit" class="amaras-admin-btn-lime" data-i18n="admin_save">Сохранить</button>
         </div>
       </form>
@@ -715,27 +922,35 @@
     <div class="amaras-admin-modal">
       <div class="amaras-admin-modal-header">
         <h3 class="amaras-admin-modal-title" data-i18n="admin_modal_details_title">Детали заказа</h3>
-        <button type="button" class="amaras-admin-modal-close" onclick="closeModal('modalOrderDetails')" aria-label="Закрыть">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        <button type="button" class="amaras-admin-modal-close" onclick="closeModal('modalOrderDetails')"
+          aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
         </button>
       </div>
       <div class="amaras-admin-modal-body" id="orderDetailsModalBody">
         <!-- Dynamically rendered -->
       </div>
       <div class="amaras-admin-modal-footer">
-        <button type="button" class="amaras-admin-btn-outline" onclick="closeModal('modalOrderDetails')" data-i18n="admin_cancel">Закрыть</button>
+        <button type="button" class="amaras-admin-btn-outline" onclick="closeModal('modalOrderDetails')"
+          data-i18n="admin_cancel">Закрыть</button>
       </div>
     </div>
   </div>
 
   <!-- Modal: Add Tour -->
-    <!-- Modal: Add / Edit Dish -->
+  <!-- Modal: Add / Edit Dish -->
   <div id="modalDish" class="amaras-admin-modal-overlay">
     <div class="amaras-admin-modal" style="max-width: 640px;">
       <div class="amaras-admin-modal-header">
         <h3 class="amaras-admin-modal-title" id="modalDishTitle">Добавить блюдо</h3>
         <button type="button" class="amaras-admin-modal-close" onclick="closeModal('modalDish')" aria-label="Закрыть">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
         </button>
       </div>
 
@@ -772,41 +987,53 @@
 
           <div class="amaras-admin-form-group" style="margin: 0;">
             <label class="amaras-admin-form-label">Описание *</label>
-            <textarea id="dishDesc" class="amaras-admin-form-input" rows="3" required placeholder="Краткое описание блюда..."></textarea>
+            <textarea id="dishDesc" class="amaras-admin-form-input" rows="3" required
+              placeholder="Краткое описание блюда..."></textarea>
           </div>
 
           <div class="amaras-admin-form-group" style="margin: 0;">
             <label class="amaras-admin-form-label">Ключевая особенность</label>
-            <input type="text" id="dishFeature" class="amaras-admin-form-input" placeholder="Готовится на углях, подаётся с лавашом..." />
+            <input type="text" id="dishFeature" class="amaras-admin-form-input"
+              placeholder="Готовится на углях, подаётся с лавашом..." />
           </div>
 
-          <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 12px;">
+          <div
+            style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 12px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
               <label class="amaras-admin-form-label" style="margin: 0;">Фотографии блюда</label>
               <span id="dishPhotosCount" style="color: #C7FF32; font-weight: 700; font-size: 12px;">0 фото</span>
             </div>
 
-            <div id="dishPhotosList" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; min-height: 45px;"></div>
+            <div id="dishPhotosList"
+              style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; min-height: 45px;"></div>
 
             <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
-              <input type="text" id="newDishPhotoUrl" class="amaras-admin-form-input" placeholder="URL фото или assets/armenia/..." style="flex: 1; min-width: 180px;">
-              <button type="button" class="amaras-admin-btn-outline" onclick="addDishPhotoFromUrl()" style="padding: 7px 12px;">+ Добавить URL</button>
-              <label class="amaras-admin-btn-outline" style="cursor: pointer; padding: 7px 12px; margin: 0; display: inline-flex; align-items: center; gap: 6px;">
+              <input type="text" id="newDishPhotoUrl" class="amaras-admin-form-input"
+                placeholder="URL фото или assets/armenia/..." style="flex: 1; min-width: 180px;">
+              <button type="button" class="amaras-admin-btn-outline" onclick="addDishPhotoFromUrl()"
+                style="padding: 7px 12px;">+ Добавить URL</button>
+              <label class="amaras-admin-btn-outline"
+                style="cursor: pointer; padding: 7px 12px; margin: 0; display: inline-flex; align-items: center; gap: 6px;">
                 <span>Загрузить фото</span>
-                <input type="file" id="dishPhotoFileInput" accept="image/*" multiple onchange="handleDishPhotoUpload(event)" style="display: none;">
+                <input type="file" id="dishPhotoFileInput" accept="image/*" multiple
+                  onchange="handleDishPhotoUpload(event)" style="display: none;">
               </label>
             </div>
           </div>
         </div>
 
-        <div class="amaras-admin-modal-footer" style="display: flex; justify-content: space-between; align-items: center;">
+        <div class="amaras-admin-modal-footer"
+          style="display: flex; justify-content: space-between; align-items: center;">
           <div>
-            <button type="button" id="btnDeleteDish" class="amaras-admin-btn-outline" onclick="handleDeleteCurrentDish()" style="display: none; color: #FF5C5C; border-color: rgba(255, 92, 92, 0.4); background: rgba(255, 92, 92, 0.08); gap: 6px;">
+            <button type="button" id="btnDeleteDish" class="amaras-admin-btn-outline"
+              onclick="handleDeleteCurrentDish()"
+              style="display: none; color: #FF5C5C; border-color: rgba(255, 92, 92, 0.4); background: rgba(255, 92, 92, 0.08); gap: 6px;">
               <span>Удалить блюдо</span>
             </button>
           </div>
           <div style="display: flex; gap: 8px;">
-            <button type="button" class="amaras-admin-btn-outline" onclick="closeModal('modalDish')" data-i18n="admin_cancel">Отмена</button>
+            <button type="button" class="amaras-admin-btn-outline" onclick="closeModal('modalDish')"
+              data-i18n="admin_cancel">Отмена</button>
             <button type="submit" class="amaras-admin-btn-lime" data-i18n="admin_save">Сохранить</button>
           </div>
         </div>
@@ -819,8 +1046,12 @@
     <div class="amaras-admin-modal" style="max-width: 620px;">
       <div class="amaras-admin-modal-header">
         <h3 class="amaras-admin-modal-title" id="modalLocationTitle">Добавить локацию</h3>
-        <button type="button" class="amaras-admin-modal-close" onclick="closeModal('modalLocation')" aria-label="Закрыть">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        <button type="button" class="amaras-admin-modal-close" onclick="closeModal('modalLocation')"
+          aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
         </button>
       </div>
 
@@ -835,7 +1066,8 @@
 
           <div class="amaras-admin-form-group" style="margin: 0;">
             <label class="amaras-admin-form-label">Регион / Категория *</label>
-            <input type="text" id="locationRegion" class="amaras-admin-form-input" required placeholder="Котайк" list="regionsList" />
+            <input type="text" id="locationRegion" class="amaras-admin-form-input" required placeholder="Котайк"
+              list="regionsList" />
             <datalist id="regionsList">
               <option value="Котайк"></option>
               <option value="Гегаркуник"></option>
@@ -852,46 +1084,64 @@
 
           <div class="amaras-admin-form-group" style="margin: 0;">
             <label class="amaras-admin-form-label">Ключевые слова для авто-поиска (через запятую)</label>
-            <input type="text" id="locationKeywords" class="amaras-admin-form-input" placeholder="гарни, garni, храм гарни, языческий храм" />
+            <input type="text" id="locationKeywords" class="amaras-admin-form-input"
+              placeholder="гарни, garni, храм гарни, языческий храм" />
             <div style="font-size: 11.5px; color: #8E8A8A; margin-top: 4px;">
               Когда в маршруте тура встречается любое из этих слов, фото этой локации будут автоматически подставлены.
             </div>
           </div>
 
           <!-- Location Photos -->
-          <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 12px;">
+          <div
+            style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 12px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
               <label class="amaras-admin-form-label" style="margin: 0;">Фотографии локации</label>
               <span id="locationPhotosCount" style="color: #C7FF32; font-weight: 700; font-size: 12px;">0 фото</span>
             </div>
 
-            <div id="locationPhotosList" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; min-height: 45px;">
+            <div id="locationPhotosList"
+              style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; min-height: 45px;">
               <!-- Rendered dynamically -->
             </div>
 
             <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
-              <input type="text" id="newLocPhotoUrl" class="amaras-admin-form-input" placeholder="URL фото или assets/..." style="flex: 1; min-width: 180px;">
-              <button type="button" class="amaras-admin-btn-outline" onclick="addLocationPhotoFromUrl()" style="padding: 7px 12px;">
+              <input type="text" id="newLocPhotoUrl" class="amaras-admin-form-input"
+                placeholder="URL фото или assets/..." style="flex: 1; min-width: 180px;">
+              <button type="button" class="amaras-admin-btn-outline" onclick="addLocationPhotoFromUrl()"
+                style="padding: 7px 12px;">
                 + Добавить URL
               </button>
-              <label class="amaras-admin-btn-outline" style="cursor: pointer; padding: 7px 12px; margin: 0; display: inline-flex; align-items: center; gap: 6px;">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              <label class="amaras-admin-btn-outline"
+                style="cursor: pointer; padding: 7px 12px; margin: 0; display: inline-flex; align-items: center; gap: 6px;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
                 <span>Загрузить фото</span>
-                <input type="file" id="locPhotoFileInput" accept="image/*" multiple onchange="handleLocPhotoUpload(event)" style="display: none;">
+                <input type="file" id="locPhotoFileInput" accept="image/*" multiple
+                  onchange="handleLocPhotoUpload(event)" style="display: none;">
               </label>
             </div>
           </div>
         </div>
 
-        <div class="amaras-admin-modal-footer" style="display: flex; justify-content: space-between; align-items: center;">
+        <div class="amaras-admin-modal-footer"
+          style="display: flex; justify-content: space-between; align-items: center;">
           <div>
-            <button type="button" id="btnDeleteLocation" class="amaras-admin-btn-outline" onclick="handleDeleteCurrentLocation()" style="display: none; color: #FF5C5C; border-color: rgba(255, 92, 92, 0.4); background: rgba(255, 92, 92, 0.08); gap: 6px;">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            <button type="button" id="btnDeleteLocation" class="amaras-admin-btn-outline"
+              onclick="handleDeleteCurrentLocation()"
+              style="display: none; color: #FF5C5C; border-color: rgba(255, 92, 92, 0.4); background: rgba(255, 92, 92, 0.08); gap: 6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              </svg>
               <span>Удалить локацию</span>
             </button>
           </div>
           <div style="display: flex; gap: 8px;">
-            <button type="button" class="amaras-admin-btn-outline" onclick="closeModal('modalLocation')" data-i18n="admin_cancel">Отмена</button>
+            <button type="button" class="amaras-admin-btn-outline" onclick="closeModal('modalLocation')"
+              data-i18n="admin_cancel">Отмена</button>
             <button type="submit" class="amaras-admin-btn-lime" data-i18n="admin_save">Сохранить</button>
           </div>
         </div>
@@ -903,69 +1153,91 @@
   <div id="modalTour" class="amaras-admin-modal-overlay">
     <div class="amaras-admin-modal" style="max-width: 760px; max-height: 92vh; display: flex; flex-direction: column;">
       <div class="amaras-admin-modal-header" style="flex-shrink: 0;">
-        <h3 class="amaras-admin-modal-title" id="modalTourTitle" data-i18n="admin_modal_tour_title">Добавить новый тур</h3>
+        <h3 class="amaras-admin-modal-title" id="modalTourTitle" data-i18n="admin_modal_tour_title">Добавить новый тур
+        </h3>
         <button type="button" class="amaras-admin-modal-close" onclick="closeModal('modalTour')" aria-label="Закрыть">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
         </button>
       </div>
 
-      <form id="formTour" onsubmit="handleTourFormSubmit(event)" style="display: flex; flex-direction: column; overflow: hidden; flex: 1;">
+      <form id="formTour" onsubmit="handleTourFormSubmit(event)"
+        style="display: flex; flex-direction: column; overflow: hidden; flex: 1;">
         <input type="hidden" id="tourFormId" value="">
 
-        <div class="amaras-admin-modal-body" style="overflow-y: auto; padding-right: 14px; flex: 1; display: flex; flex-direction: column; gap: 16px;">
+        <div class="amaras-admin-modal-body"
+          style="overflow-y: auto; padding-right: 14px; flex: 1; display: flex; flex-direction: column; gap: 16px;">
 
           <!-- Row 1: Code & Title -->
           <div style="display: grid; grid-template-columns: 140px 1fr; gap: 12px;">
             <div class="amaras-admin-form-group" style="margin: 0;">
               <label class="amaras-admin-form-label" data-i18n="admin_field_tour_code">Код тура *</label>
-              <input type="text" id="tourCode" class="amaras-admin-form-input" required placeholder="AM-JP01" style="text-transform: uppercase; font-weight: 700; color: #C7FF32;">
+              <input type="text" id="tourCode" class="amaras-admin-form-input" required placeholder="AM-JP01"
+                style="text-transform: uppercase; font-weight: 700; color: #C7FF32;">
             </div>
             <div class="amaras-admin-form-group" style="margin: 0;">
               <label class="amaras-admin-form-label" data-i18n="admin_field_tour_title">Название тура *</label>
-              <input type="text" id="tourTitle" class="amaras-admin-form-input" required placeholder="Подъем на вулкан Аждаак">
+              <input type="text" id="tourTitle" class="amaras-admin-form-input" required
+                placeholder="Подъем на вулкан Аждаак">
             </div>
           </div>
 
           <!-- Row 2: Prices, Old Price & Discount Preview -->
-          <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 14px;">
+          <div
+            style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 14px;">
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
               <div class="amaras-admin-form-group" style="margin: 0;">
-                <label class="amaras-admin-form-label" data-i18n="admin_field_tour_price">Текущая цена (AMD на чел.) *</label>
-                <input type="number" id="tourPriceAmd" class="amaras-admin-form-input" required placeholder="85000" min="0" oninput="updateTourDiscountPreview()">
+                <label class="amaras-admin-form-label" data-i18n="admin_field_tour_price">Текущая цена (AMD на чел.)
+                  *</label>
+                <input type="number" id="tourPriceAmd" class="amaras-admin-form-input" required placeholder="85000"
+                  min="0" oninput="updateTourDiscountPreview()">
               </div>
               <div class="amaras-admin-form-group" style="margin: 0;">
-                <label class="amaras-admin-form-label" data-i18n="admin_field_tour_old_price">Старая цена (AMD, зачеркнутая)</label>
-                <input type="number" id="tourOldPriceAmd" class="amaras-admin-form-input" placeholder="100000" min="0" oninput="updateTourDiscountPreview()">
+                <label class="amaras-admin-form-label" data-i18n="admin_field_tour_old_price">Старая цена (AMD,
+                  зачеркнутая)</label>
+                <input type="number" id="tourOldPriceAmd" class="amaras-admin-form-input" placeholder="100000" min="0"
+                  oninput="updateTourDiscountPreview()">
               </div>
             </div>
-            <div id="tourDiscountPreview" style="margin-top: 8px; font-size: 13px; font-weight: 600; min-height: 18px;"></div>
+            <div id="tourDiscountPreview" style="margin-top: 8px; font-size: 13px; font-weight: 600; min-height: 18px;">
+            </div>
           </div>
 
           <!-- Row 3: Categories Selection (Multi-select) -->
           <div class="amaras-admin-form-group" style="margin: 0;">
-            <label class="amaras-admin-form-label" data-i18n="admin_field_tour_category">Выбор категорий (тур отобразится во всех выбранных) *</label>
-            <div id="tourCategoriesContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin-top: 6px;">
-              <label class="amaras-admin-checkbox-card" style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 8px 12px; border-radius: 8px; cursor: pointer;">
+            <label class="amaras-admin-form-label" data-i18n="admin_field_tour_category">Выбор категорий (тур
+              отобразится во всех выбранных) *</label>
+            <div id="tourCategoriesContainer"
+              style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin-top: 6px;">
+              <label class="amaras-admin-checkbox-card"
+                style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 8px 12px; border-radius: 8px; cursor: pointer;">
                 <input type="checkbox" name="tourCategories" value="Джип-туры" class="amaras-checkbox">
                 <span style="font-size: 13px; color: #E5E7EB;">Джип-туры</span>
               </label>
-              <label class="amaras-admin-checkbox-card" style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 8px 12px; border-radius: 8px; cursor: pointer;">
+              <label class="amaras-admin-checkbox-card"
+                style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 8px 12px; border-radius: 8px; cursor: pointer;">
                 <input type="checkbox" name="tourCategories" value="Гастрономические туры" class="amaras-checkbox">
                 <span style="font-size: 13px; color: #E5E7EB;">Гастрономические туры</span>
               </label>
-              <label class="amaras-admin-checkbox-card" style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 8px 12px; border-radius: 8px; cursor: pointer;">
+              <label class="amaras-admin-checkbox-card"
+                style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 8px 12px; border-radius: 8px; cursor: pointer;">
                 <input type="checkbox" name="tourCategories" value="Пакетные туры" class="amaras-checkbox">
                 <span style="font-size: 13px; color: #E5E7EB;">Пакетные туры</span>
               </label>
-              <label class="amaras-admin-checkbox-card" style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 8px 12px; border-radius: 8px; cursor: pointer;">
+              <label class="amaras-admin-checkbox-card"
+                style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 8px 12px; border-radius: 8px; cursor: pointer;">
                 <input type="checkbox" name="tourCategories" value="Групповые мини-туры" class="amaras-checkbox">
                 <span style="font-size: 13px; color: #E5E7EB;">Групповые мини-туры</span>
               </label>
-              <label class="amaras-admin-checkbox-card" style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 8px 12px; border-radius: 8px; cursor: pointer;">
+              <label class="amaras-admin-checkbox-card"
+                style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 8px 12px; border-radius: 8px; cursor: pointer;">
                 <input type="checkbox" name="tourCategories" value="Групповые стандарт" class="amaras-checkbox">
                 <span style="font-size: 13px; color: #E5E7EB;">Групповые стандарт</span>
               </label>
-              <label class="amaras-admin-checkbox-card" style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 8px 12px; border-radius: 8px; cursor: pointer;">
+              <label class="amaras-admin-checkbox-card"
+                style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 8px 12px; border-radius: 8px; cursor: pointer;">
                 <input type="checkbox" name="tourCategories" value="Индивидуальные туры" class="amaras-checkbox">
                 <span style="font-size: 13px; color: #E5E7EB;">Индивидуальные туры</span>
               </label>
@@ -973,10 +1245,13 @@
           </div>
 
           <!-- Row 4: Top-5 Toggle on Home Page -->
-          <div style="background: rgba(199,255,50,0.04); border: 1px solid rgba(199,255,50,0.25); border-radius: 10px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+          <div
+            style="background: rgba(199,255,50,0.04); border: 1px solid rgba(199,255,50,0.25); border-radius: 10px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
             <div>
-              <div style="font-weight: 700; color: #C7FF32; font-size: 13.5px;" data-i18n="admin_field_tour_top5">Показать в ТОП-5 туров на главной странице</div>
-              <div style="font-size: 12px; color: #A39F9F; margin-top: 2px;">Тур будет выделен специальным маркером и показан в приоритетном блоке ТОП-5 на главной</div>
+              <div style="font-weight: 700; color: #C7FF32; font-size: 13.5px;" data-i18n="admin_field_tour_top5">
+                Показать в ТОП-5 туров на главной странице</div>
+              <div style="font-size: 12px; color: #A39F9F; margin-top: 2px;">Тур будет выделен специальным маркером и
+                показан в приоритетном блоке ТОП-5 на главной</div>
             </div>
             <label class="amaras-switch">
               <input type="checkbox" id="tourIsTop5">
@@ -987,29 +1262,43 @@
           <!-- Row 5: Departure Time, Duration, Group Size -->
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
             <div class="amaras-admin-form-group" style="margin: 0;">
-              <label class="amaras-admin-form-label" data-i18n="admin_field_tour_departure">Время выезда (Departure Time)</label>
-              <input type="text" id="tourDepartureTime" class="amaras-admin-form-input" placeholder="08:30" value="09:00">
+              <label class="amaras-admin-form-label" data-i18n="admin_field_tour_departure">Время выезда (Departure
+                Time)</label>
+              <input type="text" id="tourDepartureTime" class="amaras-admin-form-input" placeholder="08:30"
+                value="09:00">
             </div>
             <div class="amaras-admin-form-group" style="margin: 0;">
               <label class="amaras-admin-form-label" data-i18n="admin_field_tour_duration">Сколько будет длиться</label>
-              <input type="text" id="tourDuration" class="amaras-admin-form-input" placeholder="8-9 часов" value="8 часов">
+              <input type="text" id="tourDuration" class="amaras-admin-form-input" placeholder="8-9 часов"
+                value="8 часов">
             </div>
             <div class="amaras-admin-form-group" style="margin: 0;">
-              <label class="amaras-admin-form-label" data-i18n="admin_field_tour_capacity">Сколько человек (вместимость)</label>
-              <input type="text" id="tourGroupSize" class="amaras-admin-form-input" placeholder="до 6 чел." value="до 6 чел.">
+              <label class="amaras-admin-form-label" data-i18n="admin_field_tour_capacity">Сколько человек
+                (вместимость)</label>
+              <input type="text" id="tourGroupSize" class="amaras-admin-form-input" placeholder="до 6 чел."
+                value="до 6 чел.">
             </div>
           </div>
 
           <!-- Row 6: Locations / Route -->
           <div class="amaras-admin-form-group" style="margin: 0;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-              <label class="amaras-admin-form-label" style="margin: 0;" data-i18n="admin_field_tour_locations">Локации / Маршрут *</label>
-              <button type="button" class="amaras-admin-btn-outline" onclick="autoMatchLocationPhotos(true)" style="padding: 4px 10px; font-size: 11.5px; color: #C7FF32; border-color: rgba(199,255,50,0.45); background: rgba(199,255,50,0.08); gap: 5px;" title="Автоматически подобрать фото по названиям локаций в маршруте">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <label class="amaras-admin-form-label" style="margin: 0;" data-i18n="admin_field_tour_locations">Локации /
+                Маршрут *</label>
+              <button type="button" class="amaras-admin-btn-outline" onclick="autoMatchLocationPhotos(true)"
+                style="padding: 4px 10px; font-size: 11.5px; color: #C7FF32; border-color: rgba(199,255,50,0.45); background: rgba(199,255,50,0.08); gap: 5px;"
+                title="Автоматически подобрать фото по названиям локаций в маршруте">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                  </polygon>
+                </svg>
                 <span>Авто-подбор фото по маршруту</span>
               </button>
             </div>
-            <input type="text" id="tourLocations" class="amaras-admin-form-input" required placeholder="Ереван → Гегамские горы → Озеро Ванк → Вулкан Аждаак" onblur="autoMatchLocationPhotos(false)">
+            <input type="text" id="tourLocations" class="amaras-admin-form-input" required
+              placeholder="Ереван → Гегамские горы → Озеро Ванк → Вулкан Аждаак"
+              onblur="autoMatchLocationPhotos(false)">
             <div style="font-size: 11px; color: #8E8A8A; margin-top: 3px;">
               Введите названия локаций — система автоматически найдет фото в базе и добавит их в галерею тура.
             </div>
@@ -1017,60 +1306,87 @@
 
           <!-- Row 7: Short Description -->
           <div class="amaras-admin-form-group" style="margin: 0;">
-            <label class="amaras-admin-form-label" data-i18n="admin_field_tour_short_desc">Краткое описание (Short description)</label>
-            <textarea id="tourShortDescription" class="amaras-admin-form-input" rows="2" placeholder="Краткое описание для карточек каталога (1-2 предложения)" style="resize: vertical;"></textarea>
+            <label class="amaras-admin-form-label" data-i18n="admin_field_tour_short_desc">Краткое описание (Short
+              description)</label>
+            <textarea id="tourShortDescription" class="amaras-admin-form-input" rows="2"
+              placeholder="Краткое описание для карточек каталога (1-2 предложения)"
+              style="resize: vertical;"></textarea>
           </div>
 
           <!-- Row 8: Full Description -->
           <div class="amaras-admin-form-group" style="margin: 0;">
-            <label class="amaras-admin-form-label" data-i18n="admin_field_tour_full_desc">Полное описание (Full description)</label>
-            <textarea id="tourFullDescription" class="amaras-admin-form-input" rows="4" placeholder="Подробная программа тура, достопримечательности, остановки, питание и детали маршрута..." style="resize: vertical;"></textarea>
+            <label class="amaras-admin-form-label" data-i18n="admin_field_tour_full_desc">Полное описание (Full
+              description)</label>
+            <textarea id="tourFullDescription" class="amaras-admin-form-input" rows="4"
+              placeholder="Подробная программа тура, достопримечательности, остановки, питание и детали маршрута..."
+              style="resize: vertical;"></textarea>
           </div>
 
           <!-- Row 9: What to Bring & What to Wear -->
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
             <div class="amaras-admin-form-group" style="margin: 0;">
               <label class="amaras-admin-form-label" data-i18n="admin_field_tour_bring">Что взять с собой</label>
-              <textarea id="tourWhatToBring" class="amaras-admin-form-input" rows="2" placeholder="Паспорт, солнцезащитный крем, очки, наличные драмы, вода" style="resize: vertical;"></textarea>
+              <textarea id="tourWhatToBring" class="amaras-admin-form-input" rows="2"
+                placeholder="Паспорт, солнцезащитный крем, очки, наличные драмы, вода"
+                style="resize: vertical;"></textarea>
             </div>
             <div class="amaras-admin-form-group" style="margin: 0;">
               <label class="amaras-admin-form-label" data-i18n="admin_field_tour_wear">Что одеть</label>
-              <textarea id="tourWhatToWear" class="amaras-admin-form-input" rows="2" placeholder="Удобная треккинговая обувь, теплая ветровка, головной убор" style="resize: vertical;"></textarea>
+              <textarea id="tourWhatToWear" class="amaras-admin-form-input" rows="2"
+                placeholder="Удобная треккинговая обувь, теплая ветровка, головной убор"
+                style="resize: vertical;"></textarea>
             </div>
           </div>
 
           <!-- Row 10: Multi-Photos Management -->
-          <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 14px;">
+          <div
+            style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 14px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-              <label class="amaras-admin-form-label" style="margin: 0;" data-i18n="admin_field_tour_photos">Фотографии всех локаций (столько, сколько нужно)</label>
+              <label class="amaras-admin-form-label" style="margin: 0;" data-i18n="admin_field_tour_photos">Фотографии
+                всех локаций (столько, сколько нужно)</label>
               <span id="tourPhotosCount" style="color: #C7FF32; font-weight: 700; font-size: 12px;">0 фото</span>
             </div>
 
             <!-- Photos List Grid -->
-            <div id="tourPhotosList" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; min-height: 50px;">
+            <div id="tourPhotosList"
+              style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; min-height: 50px;">
               <!-- Rendered dynamically -->
             </div>
 
             <!-- Controls to add photo -->
             <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
-              <input type="text" id="newPhotoUrlInput" class="amaras-admin-form-input" placeholder="Ссылка на фото или assets/..." style="flex: 1; min-width: 200px;">
-              <button type="button" class="amaras-admin-btn-outline" onclick="addPhotoFromUrl()" style="padding: 8px 14px;">
+              <input type="text" id="newPhotoUrlInput" class="amaras-admin-form-input"
+                placeholder="Ссылка на фото или assets/..." style="flex: 1; min-width: 200px;">
+              <button type="button" class="amaras-admin-btn-outline" onclick="addPhotoFromUrl()"
+                style="padding: 8px 14px;">
                 + Добавить URL
               </button>
-              <label class="amaras-admin-btn-outline" style="cursor: pointer; padding: 8px 14px; margin: 0; display: inline-flex; align-items: center; gap: 6px;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              <label class="amaras-admin-btn-outline"
+                style="cursor: pointer; padding: 8px 14px; margin: 0; display: inline-flex; align-items: center; gap: 6px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
                 <span>Загрузить фото</span>
-                <input type="file" id="tourPhotoFileInput" accept="image/*" multiple onchange="handleTourPhotoUpload(event)" style="display: none;">
+                <input type="file" id="tourPhotoFileInput" accept="image/*" multiple
+                  onchange="handleTourPhotoUpload(event)" style="display: none;">
               </label>
             </div>
 
             <!-- Searchable Location Chips -->
             <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.06);">
               <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C7FF32" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                <input type="text" id="locationChipsSearchInput" class="amaras-admin-form-input" placeholder="Поиск локации для добавления фото (Гарни, Севан, Татев, Арагац...)" style="font-size: 12px; padding: 6px 10px;" oninput="renderQuickLocationChips(this.value)">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C7FF32" stroke-width="2.2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="locationChipsSearchInput" class="amaras-admin-form-input"
+                  placeholder="Поиск локации для добавления фото (Гарни, Севан, Татев, Арагац...)"
+                  style="font-size: 12px; padding: 6px 10px;" oninput="renderQuickLocationChips(this.value)">
               </div>
-              <div id="quickLocationChipsContainer" style="display: flex; flex-wrap: wrap; gap: 6px; max-height: 120px; overflow-y: auto; padding: 2px;">
+              <div id="quickLocationChipsContainer"
+                style="display: flex; flex-wrap: wrap; gap: 6px; max-height: 120px; overflow-y: auto; padding: 2px;">
                 <!-- Rendered dynamically -->
               </div>
             </div>
@@ -1078,15 +1394,22 @@
 
         </div>
 
-        <div class="amaras-admin-modal-footer" style="flex-shrink: 0; display: flex; justify-content: space-between; align-items: center;">
+        <div class="amaras-admin-modal-footer"
+          style="flex-shrink: 0; display: flex; justify-content: space-between; align-items: center;">
           <div>
-            <button type="button" id="btnModalDeleteTour" class="amaras-admin-btn-outline" onclick="handleDeleteCurrentTour()" style="display: none; color: #FF5C5C; border-color: rgba(255, 92, 92, 0.4); background: rgba(255, 92, 92, 0.08); gap: 6px;">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            <button type="button" id="btnModalDeleteTour" class="amaras-admin-btn-outline"
+              onclick="handleDeleteCurrentTour()"
+              style="display: none; color: #FF5C5C; border-color: rgba(255, 92, 92, 0.4); background: rgba(255, 92, 92, 0.08); gap: 6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              </svg>
               <span>Удалить тур</span>
             </button>
           </div>
           <div style="display: flex; gap: 8px;">
-            <button type="button" class="amaras-admin-btn-outline" onclick="closeModal('modalTour')" data-i18n="admin_cancel">Отмена</button>
+            <button type="button" class="amaras-admin-btn-outline" onclick="closeModal('modalTour')"
+              data-i18n="admin_cancel">Отмена</button>
             <button type="submit" class="amaras-admin-btn-lime" data-i18n="admin_save">Сохранить тур</button>
           </div>
         </div>
@@ -1094,13 +1417,17 @@
     </div>
   </div>
 
-    <!-- Modal: Add / Edit Vehicle -->
+  <!-- Modal: Add / Edit Vehicle -->
   <div id="modalVehicle" class="amaras-admin-modal-overlay">
     <div class="amaras-admin-modal">
       <div class="amaras-admin-modal-header">
         <h3 class="amaras-admin-modal-title" id="modalVehicleTitle">Добавить автомобиль</h3>
-        <button type="button" class="amaras-admin-modal-close" onclick="closeModal('modalVehicle')" aria-label="Закрыть">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        <button type="button" class="amaras-admin-modal-close" onclick="closeModal('modalVehicle')"
+          aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
         </button>
       </div>
       <form id="formVehicle" onsubmit="handleVehicleSubmit(event)">
@@ -1108,7 +1435,8 @@
         <div class="amaras-admin-modal-body">
           <div class="amaras-admin-form-group">
             <label class="amaras-admin-form-label">Название модели</label>
-            <input type="text" id="vehicleName" class="amaras-admin-form-input" required placeholder="Например: Mercedes-Benz V-Class 250d VIP" />
+            <input type="text" id="vehicleName" class="amaras-admin-form-input" required
+              placeholder="Например: Mercedes-Benz V-Class 250d VIP" />
           </div>
 
           <div class="amaras-admin-form-group">
@@ -1125,7 +1453,8 @@
 
           <div class="amaras-admin-form-group">
             <label class="amaras-admin-form-label">Фотография автомобиля</label>
-            <select id="vehiclePhotoSelect" class="amaras-admin-form-select" onchange="onVehiclePhotoSelectChange(this.value)">
+            <select id="vehiclePhotoSelect" class="amaras-admin-form-select"
+              onchange="onVehiclePhotoSelectChange(this.value)">
               <option value="assets/fleet/mercedes_benz_v_class.jpg">Mercedes-Benz V-Class</option>
               <option value="assets/fleet/mercedes_benz_v_class_maybach_4.png">Mercedes-Benz V-Class Maybach</option>
               <option value="assets/fleet/mercedes_benz_sprinter_19.jpg">Mercedes-Benz Sprinter 19 мест</option>
@@ -1142,7 +1471,8 @@
               <option value="assets/fleet/bmw_7_series.jpg">BMW 7 Series</option>
               <option value="custom">Указать свой URL или путь к фото...</option>
             </select>
-            <input type="text" id="vehiclePhotoCustom" class="amaras-admin-form-input" placeholder="assets/fleet/mercedes_benz_v_class.jpg" style="margin-top: 6px; display: none;" />
+            <input type="text" id="vehiclePhotoCustom" class="amaras-admin-form-input"
+              placeholder="assets/fleet/mercedes_benz_v_class.jpg" style="margin-top: 6px; display: none;" />
           </div>
 
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
@@ -1159,11 +1489,13 @@
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
             <div class="amaras-admin-form-group">
               <label class="amaras-admin-form-label">Водитель</label>
-              <input type="text" id="vehicleDriver" class="amaras-admin-form-input" required placeholder="Армен Саргсян" />
+              <input type="text" id="vehicleDriver" class="amaras-admin-form-input" required
+                placeholder="Армен Саргсян" />
             </div>
             <div class="amaras-admin-form-group">
               <label class="amaras-admin-form-label">Телефон водителя</label>
-              <input type="tel" id="vehiclePhone" class="amaras-admin-form-input" required placeholder="+374 91 112233" />
+              <input type="tel" id="vehiclePhone" class="amaras-admin-form-input" required
+                placeholder="+374 91 112233" />
             </div>
           </div>
 
@@ -1177,46 +1509,60 @@
           </div>
         </div>
         <div class="amaras-admin-modal-footer">
-          <button type="button" class="amaras-admin-btn-outline" onclick="closeModal('modalVehicle')" data-i18n="admin_cancel">Отмена</button>
+          <button type="button" class="amaras-admin-btn-outline" onclick="closeModal('modalVehicle')"
+            data-i18n="admin_cancel">Отмена</button>
           <button type="submit" class="amaras-admin-btn-lime" data-i18n="admin_save">Сохранить</button>
         </div>
       </form>
     </div>
   </div>
 
-    <!-- Modal: Fleet Categories Management -->
+  <!-- Modal: Fleet Categories Management -->
   <div id="modalFleetCategories" class="amaras-admin-modal-overlay">
     <div class="amaras-admin-modal" style="max-width: 650px;">
       <div class="amaras-admin-modal-header">
         <h3 class="amaras-admin-modal-title">Категории автопарка (для сайта и туров)</h3>
-        <button type="button" class="amaras-admin-modal-close" onclick="closeModal('modalFleetCategories')" aria-label="Закрыть">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        <button type="button" class="amaras-admin-modal-close" onclick="closeModal('modalFleetCategories')"
+          aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
         </button>
       </div>
 
       <div class="amaras-admin-modal-body">
-        <form id="formCategory" onsubmit="handleCategorySubmit(event)" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 14px; margin-bottom: 18px;">
+        <form id="formCategory" onsubmit="handleCategorySubmit(event)"
+          style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 14px; margin-bottom: 18px;">
           <input type="hidden" id="categoryEditId" value="" />
-          <h4 id="categoryFormTitle" style="color: #fff; font-size: 14px; font-weight: 700; margin-bottom: 10px;">Добавить новую категорию</h4>
-          
+          <h4 id="categoryFormTitle" style="color: #fff; font-size: 14px; font-weight: 700; margin-bottom: 10px;">
+            Добавить новую категорию</h4>
+
           <div class="amaras-admin-form-group">
             <label class="amaras-admin-form-label">Название категории *</label>
-            <input type="text" id="categoryName" class="amaras-admin-form-input" required placeholder="Например: Седан Комфорт или Внедорожник 4×4" />
+            <input type="text" id="categoryName" class="amaras-admin-form-input" required
+              placeholder="Например: Седан Комфорт или Внедорожник 4×4" />
           </div>
 
           <div class="amaras-admin-form-group">
             <label class="amaras-admin-form-label">Описание категории для туристов</label>
-            <textarea id="categoryDesc" class="amaras-admin-form-textarea" rows="2" placeholder="Например: Идеально для пар и небольших семей (1–3 гостя). Мягкий ход, кондиционер."></textarea>
+            <textarea id="categoryDesc" class="amaras-admin-form-textarea" rows="2"
+              placeholder="Например: Идеально для пар и небольших семей (1–3 гостя). Мягкий ход, кондиционер."></textarea>
           </div>
 
           <div style="display: flex; gap: 8px; justify-content: flex-end;">
-            <button type="button" id="btnCancelCategoryEdit" class="amaras-admin-btn-secondary" style="display: none; padding: 6px 12px; font-size: 13px;" onclick="resetCategoryForm()">Отмена</button>
-            <button type="submit" class="amaras-admin-btn-lime" style="padding: 6px 16px; font-size: 13px;">Сохранить категорию</button>
+            <button type="button" id="btnCancelCategoryEdit" class="amaras-admin-btn-secondary"
+              style="display: none; padding: 6px 12px; font-size: 13px;" onclick="resetCategoryForm()">Отмена</button>
+            <button type="submit" class="amaras-admin-btn-lime" style="padding: 6px 16px; font-size: 13px;">Сохранить
+              категорию</button>
           </div>
         </form>
 
-        <h4 style="color: #A39F9F; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px;">Список активных категорий</h4>
-        <div id="fleetCategoriesList" style="display: flex; flex-direction: column; gap: 8px; max-height: 280px; overflow-y: auto;">
+        <h4
+          style="color: #A39F9F; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px;">
+          Список активных категорий</h4>
+        <div id="fleetCategoriesList"
+          style="display: flex; flex-direction: column; gap: 8px; max-height: 280px; overflow-y: auto;">
           <!-- Dynamically populated categories -->
         </div>
       </div>
@@ -1228,8 +1574,12 @@
     <div class="amaras-admin-modal">
       <div class="amaras-admin-modal-header">
         <h3 class="amaras-admin-modal-title" id="modalTransferTitle">Добавить маршрут трансфера</h3>
-        <button type="button" class="amaras-admin-modal-close" onclick="closeModal('modalTransfer')" aria-label="Закрыть">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        <button type="button" class="amaras-admin-modal-close" onclick="closeModal('modalTransfer')"
+          aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
         </button>
       </div>
       <form id="formTransfer" onsubmit="handleTransferSubmit(event)">
@@ -1237,24 +1587,28 @@
         <div class="amaras-admin-modal-body">
           <div class="amaras-admin-form-group">
             <label class="amaras-admin-form-label">Название маршрута</label>
-            <input type="text" id="transferRouteName" class="amaras-admin-form-input" required placeholder="Например: Ереван ↔ Джермук" />
+            <input type="text" id="transferRouteName" class="amaras-admin-form-input" required
+              placeholder="Например: Ереван ↔ Джермук" />
           </div>
 
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
             <div class="amaras-admin-form-group">
               <label class="amaras-admin-form-label">Седан (1-3 чел, AMD)</label>
-              <input type="number" id="transferPriceSedan" class="amaras-admin-form-input" required placeholder="10000" />
+              <input type="number" id="transferPriceSedan" class="amaras-admin-form-input" required
+                placeholder="10000" />
             </div>
             <div class="amaras-admin-form-group">
               <label class="amaras-admin-form-label">Минивэн V-Class (4-6 чел, AMD)</label>
-              <input type="number" id="transferPriceMinivan" class="amaras-admin-form-input" required placeholder="25000" />
+              <input type="number" id="transferPriceMinivan" class="amaras-admin-form-input" required
+                placeholder="25000" />
             </div>
           </div>
 
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
             <div class="amaras-admin-form-group">
               <label class="amaras-admin-form-label">Спринтер (7-19 чел, AMD)</label>
-              <input type="number" id="transferPriceMinibus" class="amaras-admin-form-input" required placeholder="35000" />
+              <input type="number" id="transferPriceMinibus" class="amaras-admin-form-input" required
+                placeholder="35000" />
             </div>
             <div class="amaras-admin-form-group">
               <label class="amaras-admin-form-label">VIP Maybach (1-3 чел, AMD)</label>
@@ -1263,14 +1617,15 @@
           </div>
         </div>
         <div class="amaras-admin-modal-footer">
-          <button type="button" class="amaras-admin-btn-outline" onclick="closeModal('modalTransfer')" data-i18n="admin_cancel">Отмена</button>
+          <button type="button" class="amaras-admin-btn-outline" onclick="closeModal('modalTransfer')"
+            data-i18n="admin_cancel">Отмена</button>
           <button type="submit" class="amaras-admin-btn-lime" data-i18n="admin_save">Сохранить</button>
         </div>
       </form>
     </div>
   </div>
 
-    
+
 
   <!-- Scripts -->
   <script src="js/currency.js"></script>
@@ -1789,7 +2144,7 @@
       }
     ];
 
-        const DEFAULT_ADMIN_LOCATIONS = [
+    const DEFAULT_ADMIN_LOCATIONS = [
       {
         id: "loc-garni",
         name: "Языческий храм Гарни",
@@ -2019,7 +2374,7 @@
       renderTransfers();
     }
 
-        function getAdminLocations() {
+    function getAdminLocations() {
       try {
         const raw = localStorage.getItem('amaras_admin_locations');
         if (raw) {
@@ -2044,490 +2399,490 @@
     const DISHES_CATALOG_VERSION = 'v2_22';
     const DEFAULT_ADMIN_DISHES = [
       {
-            "id": "dish-khorovats",
-            "name": "Хоровац",
-            "nameEn": "Khorovats",
-            "nameHy": "Խորոված",
-            "tag": "Мясо и рыба",
-            "tagEn": "Meat & Fish",
-            "tagHy": "Միս և ձուկ",
-            "region": "По всей Армении",
-            "regionEn": "Across Armenia",
-            "regionHy": "Ամբողջ Հայաստանով",
-            "feature": "Готовится на углях, часто подаётся с запечёнными овощами и лавашом",
-            "featureEn": "Charcoal-grilled over embers, often served with roasted vegetables and lavash",
-            "featureHy": "Պատրաստվում է կրակի վրա, հաճախ մատուցվում է խորոված բանջարեղենով և լավաշով",
-            "description": "Армянский шашлык на углях из свинины, баранины, говядины или птицы, часто с запечёнными овощами.",
-            "descriptionEn": "Armenian charcoal-grilled barbecue made with pork, lamb, beef, or poultry, often accompanied by grilled vegetables.",
-            "descriptionHy": "Հայկական խորոված կրակի վրա՝ խոզի, գառան, տավարի կամ թռչնի մսից, հաճախ՝ խորոված բանջարեղենով։",
-            "images": [
-                  "assets/armenia/dish-khorovats.jpg"
-            ],
-            "active": true
+        "id": "dish-khorovats",
+        "name": "Хоровац",
+        "nameEn": "Khorovats",
+        "nameHy": "Խորոված",
+        "tag": "Мясо и рыба",
+        "tagEn": "Meat & Fish",
+        "tagHy": "Միս և ձուկ",
+        "region": "По всей Армении",
+        "regionEn": "Across Armenia",
+        "regionHy": "Ամբողջ Հայաստանով",
+        "feature": "Готовится на углях, часто подаётся с запечёнными овощами и лавашом",
+        "featureEn": "Charcoal-grilled over embers, often served with roasted vegetables and lavash",
+        "featureHy": "Պատրաստվում է կրակի վրա, հաճախ մատուցվում է խորոված բանջարեղենով և լավաշով",
+        "description": "Армянский шашлык на углях из свинины, баранины, говядины или птицы, часто с запечёнными овощами.",
+        "descriptionEn": "Armenian charcoal-grilled barbecue made with pork, lamb, beef, or poultry, often accompanied by grilled vegetables.",
+        "descriptionHy": "Հայկական խորոված կրակի վրա՝ խոզի, գառան, տավարի կամ թռչնի մսից, հաճախ՝ խորոված բանջարեղենով։",
+        "images": [
+          "assets/armenia/dish-khorovats.jpg"
+        ],
+        "active": true
       },
       {
-            "id": "dish-dolma",
-            "name": "Толма (долма)",
-            "nameEn": "Tolma (Dolma)",
-            "nameHy": "Տոլմա",
-            "tag": "Мясо и рыба",
-            "tagEn": "Meat & Fish",
-            "tagHy": "Միս և ձուկ",
-            "region": "По всей Армении",
-            "regionEn": "Across Armenia",
-            "regionHy": "Ամբողջ Հայաստանով",
-            "feature": "Классическая с мясом или постная (пасуц толма) с крупами и бобовыми",
-            "featureEn": "Classic minced meat version or Lenten pasuts tolma with grains and legumes",
-            "featureHy": "Դասական մսով կամ պասուց տոլմա՝ հատիկեղենով և ընդեղենով",
-            "description": "Начинка из рубленого мяса и риса в виноградных или капустных листьях; бывает и постной (пасуц толма) с крупами и бобовыми.",
-            "descriptionEn": "Minced meat and rice wrapped in grape or cabbage leaves; also prepared as Lenten pasuts tolma with grains and beans.",
-            "descriptionHy": "Աղացած մսով և բրնձով լցոն՝ խաղողի կամ կաղամբի տերևների մեջ. լինում է նաև պասուց տոլմա՝ ձավարեղենով և լոբազգիներով։",
-            "images": [
-                  "assets/armenia/dish-dolma.jpg"
-            ],
-            "active": true
+        "id": "dish-dolma",
+        "name": "Толма (долма)",
+        "nameEn": "Tolma (Dolma)",
+        "nameHy": "Տոլմա",
+        "tag": "Мясо и рыба",
+        "tagEn": "Meat & Fish",
+        "tagHy": "Միս և ձուկ",
+        "region": "По всей Армении",
+        "regionEn": "Across Armenia",
+        "regionHy": "Ամբողջ Հայաստանով",
+        "feature": "Классическая с мясом или постная (пасуц толма) с крупами и бобовыми",
+        "featureEn": "Classic minced meat version or Lenten pasuts tolma with grains and legumes",
+        "featureHy": "Դասական մսով կամ պասուց տոլմա՝ հատիկեղենով և ընդեղենով",
+        "description": "Начинка из рубленого мяса и риса в виноградных или капустных листьях; бывает и постной (пасуц толма) с крупами и бобовыми.",
+        "descriptionEn": "Minced meat and rice wrapped in grape or cabbage leaves; also prepared as Lenten pasuts tolma with grains and beans.",
+        "descriptionHy": "Աղացած մսով և բրնձով լցոն՝ խաղողի կամ կաղամբի տերևների մեջ. լինում է նաև պասուց տոլմա՝ ձավարեղենով և լոբազգիներով։",
+        "images": [
+          "assets/armenia/dish-dolma.jpg"
+        ],
+        "active": true
       },
       {
-            "id": "dish-kufta",
-            "name": "Кюфта",
-            "nameEn": "Kufta",
-            "nameHy": "Քյուֆթա",
-            "tag": "Мясо и рыба",
-            "tagEn": "Meat & Fish",
-            "tagHy": "Միս և ձուկ",
-            "region": "Эчмиадзин и Гавар",
-            "regionEn": "Ejmiatsin & Gavar",
-            "regionHy": "Էջմիածին և Գավառ",
-            "feature": "Особо отбитый нежный фарш, отваренный в бульоне",
-            "featureEn": "Finely hand-beaten tender meat poached gently in broth",
-            "featureHy": "Հատուկ ծեծված նուրբ մսային զանգված՝ եփված արգանակի մեջ",
-            "description": "Нежные фрикадельки или крупные шары из особо отбитого мясного фарша, отваренные в бульоне.",
-            "descriptionEn": "Tender meatballs or large spheres made from specially beaten minced meat, simmered in broth.",
-            "descriptionHy": "Հատուկ ծեծված մսի խճողակից պատրաստված նուրբ գնդիկներ կամ մեծ գնդեր՝ եփված արգանակում։",
-            "images": [
-                  "assets/armenia/dish-kufta.jpg"
-            ],
-            "active": true
+        "id": "dish-kufta",
+        "name": "Кюфта",
+        "nameEn": "Kufta",
+        "nameHy": "Քյուֆթա",
+        "tag": "Мясо и рыба",
+        "tagEn": "Meat & Fish",
+        "tagHy": "Միս և ձուկ",
+        "region": "Эчмиадзин и Гавар",
+        "regionEn": "Ejmiatsin & Gavar",
+        "regionHy": "Էջմիածին և Գավառ",
+        "feature": "Особо отбитый нежный фарш, отваренный в бульоне",
+        "featureEn": "Finely hand-beaten tender meat poached gently in broth",
+        "featureHy": "Հատուկ ծեծված նուրբ մսային զանգված՝ եփված արգանակի մեջ",
+        "description": "Нежные фрикадельки или крупные шары из особо отбитого мясного фарша, отваренные в бульоне.",
+        "descriptionEn": "Tender meatballs or large spheres made from specially beaten minced meat, simmered in broth.",
+        "descriptionHy": "Հատուկ ծեծված մսի խճողակից պատրաստված նուրբ գնդիկներ կամ մեծ գնդեր՝ եփված արգանակում։",
+        "images": [
+          "assets/armenia/dish-kufta.jpg"
+        ],
+        "active": true
       },
       {
-            "id": "dish-khashlama",
-            "name": "Хашлама",
-            "nameEn": "Khashlama",
-            "nameHy": "Խաշլամա",
-            "tag": "Мясо и рыба",
-            "tagEn": "Meat & Fish",
-            "tagHy": "Միս և ձուկ",
-            "region": "По всей Армении",
-            "regionEn": "Across Armenia",
-            "regionHy": "Ամբողջ Հայաստանով",
-            "feature": "Томлёное мясо с картофелем, перцем, томатами и свежей зеленью",
-            "featureEn": "Slow-simmered meat with potatoes, peppers, tomatoes, and fresh herbs",
-            "featureHy": "Դանդաղ եփված միս՝ կարտոֆիլով, պղպեղով, լոլիկով և թարմ կանաչիով",
-            "description": "Сытное тушёное мясо с овощами и зеленью.",
-            "descriptionEn": "Hearty slow-braised meat dish cooked with vegetables and aromatic herbs.",
-            "descriptionHy": "Հագեցնող շոգեխաշած միս՝ բանջարեղենով և կանաչեղենով։",
-            "images": [
-                  "assets/armenia/dish-khashlama.jpg"
-            ],
-            "active": true
+        "id": "dish-khashlama",
+        "name": "Хашлама",
+        "nameEn": "Khashlama",
+        "nameHy": "Խաշլամա",
+        "tag": "Мясо и рыба",
+        "tagEn": "Meat & Fish",
+        "tagHy": "Միս և ձուկ",
+        "region": "По всей Армении",
+        "regionEn": "Across Armenia",
+        "regionHy": "Ամբողջ Հայաստանով",
+        "feature": "Томлёное мясо с картофелем, перцем, томатами и свежей зеленью",
+        "featureEn": "Slow-simmered meat with potatoes, peppers, tomatoes, and fresh herbs",
+        "featureHy": "Դանդաղ եփված միս՝ կարտոֆիլով, պղպեղով, լոլիկով և թարմ կանաչիով",
+        "description": "Сытное тушёное мясо с овощами и зеленью.",
+        "descriptionEn": "Hearty slow-braised meat dish cooked with vegetables and aromatic herbs.",
+        "descriptionHy": "Հագեցնող շոգեխաշած միս՝ բանջարեղենով և կանաչեղենով։",
+        "images": [
+          "assets/armenia/dish-khashlama.jpg"
+        ],
+        "active": true
       },
       {
-            "id": "dish-tjvjik",
-            "name": "Тжвжик",
-            "nameEn": "Tjvjik",
-            "nameHy": "Տժվժիկ",
-            "tag": "Мясо и рыба",
-            "tagEn": "Meat & Fish",
-            "tagHy": "Միս և ձուկ",
-            "region": "Ереван и регионы",
-            "regionEn": "Yerevan & Regions",
-            "regionHy": "Երևան և մարզեր",
-            "feature": "Обжаренные на сковороде субпродукты с луком и томатами",
-            "featureEn": "Pan-fried offal sautéed with onions, tomatoes, and spices",
-            "featureHy": "Թավայում տապակված ենթամթերք՝ սոխով, լոլիկով և համեմունքներով",
-            "description": "Обжаренные с луком, специями и томатами субпродукты (обычно говяжья печень, сердце и лёгкие).",
-            "descriptionEn": "Sautéed offal (traditionally beef liver, heart, and lungs) cooked with onions, spices, and tomatoes.",
-            "descriptionHy": "Սոխով, համեմունքներով և լոլիկով տապակված ենթամթերք (սովորաբար՝ տավարի լյարդ, սիրտ և թոք)։",
-            "images": [
-                  "assets/armenia/dish-tjvjik.jpg"
-            ],
-            "active": true
+        "id": "dish-tjvjik",
+        "name": "Тжвжик",
+        "nameEn": "Tjvjik",
+        "nameHy": "Տժվժիկ",
+        "tag": "Мясо и рыба",
+        "tagEn": "Meat & Fish",
+        "tagHy": "Միս և ձուկ",
+        "region": "Ереван и регионы",
+        "regionEn": "Yerevan & Regions",
+        "regionHy": "Երևան և մարզեր",
+        "feature": "Обжаренные на сковороде субпродукты с луком и томатами",
+        "featureEn": "Pan-fried offal sautéed with onions, tomatoes, and spices",
+        "featureHy": "Թավայում տապակված ենթամթերք՝ սոխով, լոլիկով և համեմունքներով",
+        "description": "Обжаренные с луком, специями и томатами субпродукты (обычно говяжья печень, сердце и лёгкие).",
+        "descriptionEn": "Sautéed offal (traditionally beef liver, heart, and lungs) cooked with onions, spices, and tomatoes.",
+        "descriptionHy": "Սոխով, համեմունքներով և լոլիկով տապակված ենթամթերք (սովորաբար՝ տավարի լյարդ, սիրտ և թոք)։",
+        "images": [
+          "assets/armenia/dish-tjvjik.jpg"
+        ],
+        "active": true
       },
       {
-            "id": "dish-harissa",
-            "name": "Ариса (хариса)",
-            "nameEn": "Harissa (Arisa)",
-            "nameHy": "Հարիսա",
-            "tag": "Мясо и рыба",
-            "tagEn": "Meat & Fish",
-            "tagHy": "Միս և ձուկ",
-            "region": "По всей Армении",
-            "regionEn": "Across Armenia",
-            "regionHy": "Ամբողջ Հայաստանով",
-            "feature": "Длительное томление цельной пшеницы с мясом и сливочным маслом",
-            "featureEn": "Long-simmered wheat and meat porridge topped with melted butter",
-            "featureHy": "Երկար եփված ցորեն և միս՝ մատուցված հալած կարագով",
-            "description": "Густая каша из пшеницы и разваренного мяса (чаще курицы или говядины).",
-            "descriptionEn": "Thick, velvety porridge made from cracked wheat and slow-cooked chicken or beef.",
-            "descriptionHy": "Ցորենից և երկար եփված մսից (հիմնականում՝ հավի կամ տավարի) պատրաստված խիտ շիլա։",
-            "images": [
-                  "assets/armenia/dish-harissa.jpg"
-            ],
-            "active": true
+        "id": "dish-harissa",
+        "name": "Ариса (хариса)",
+        "nameEn": "Harissa (Arisa)",
+        "nameHy": "Հարիսա",
+        "tag": "Мясо и рыба",
+        "tagEn": "Meat & Fish",
+        "tagHy": "Միս և ձուկ",
+        "region": "По всей Армении",
+        "regionEn": "Across Armenia",
+        "regionHy": "Ամբողջ Հայաստանով",
+        "feature": "Длительное томление цельной пшеницы с мясом и сливочным маслом",
+        "featureEn": "Long-simmered wheat and meat porridge topped with melted butter",
+        "featureHy": "Երկար եփված ցորեն և միս՝ մատուցված հալած կարագով",
+        "description": "Густая каша из пшеницы и разваренного мяса (чаще курицы или говядины).",
+        "descriptionEn": "Thick, velvety porridge made from cracked wheat and slow-cooked chicken or beef.",
+        "descriptionHy": "Ցորենից և երկար եփված մսից (հիմնականում՝ հավի կամ տավարի) պատրաստված խիտ շիլա։",
+        "images": [
+          "assets/armenia/dish-harissa.jpg"
+        ],
+        "active": true
       },
       {
-            "id": "dish-basturma",
-            "name": "Бастурма и суджух",
-            "nameEn": "Basturma & Sujukh",
-            "nameHy": "Բաստուրմա և սուջուխ",
-            "tag": "Мясо и рыба",
-            "tagEn": "Meat & Fish",
-            "tagHy": "Միս և ձուկ",
-            "region": "По всей Армении",
-            "regionEn": "Across Armenia",
-            "regionHy": "Ամբողջ Հայաստանով",
-            "feature": "Тонкая нарезка в корочке из чамана и острых специй",
-            "featureEn": "Thinly sliced cured meats coated in fenugreek and aromatic spices",
-            "featureHy": "Բարակ կտրատված ապխտած միս՝ չամանով և կծու համեմունքներով",
-            "description": "Пряное вяленое мясо и острая сыровяленая колбаса со специями.",
-            "descriptionEn": "Spiced air-cured beef (basturma) and savory dry-cured sausage (sujukh).",
-            "descriptionHy": "Համեմված ապխտած միս և կծու հում ապխտած երշիկ՝ համեմունքներով։",
-            "images": [
-                  "assets/armenia/dish-basturma.jpg"
-            ],
-            "active": true
+        "id": "dish-basturma",
+        "name": "Бастурма и суджух",
+        "nameEn": "Basturma & Sujukh",
+        "nameHy": "Բաստուրմա և սուջուխ",
+        "tag": "Мясо и рыба",
+        "tagEn": "Meat & Fish",
+        "tagHy": "Միս և ձուկ",
+        "region": "По всей Армении",
+        "regionEn": "Across Armenia",
+        "regionHy": "Ամբողջ Հայաստանով",
+        "feature": "Тонкая нарезка в корочке из чамана и острых специй",
+        "featureEn": "Thinly sliced cured meats coated in fenugreek and aromatic spices",
+        "featureHy": "Բարակ կտրատված ապխտած միս՝ չամանով և կծու համեմունքներով",
+        "description": "Пряное вяленое мясо и острая сыровяленая колбаса со специями.",
+        "descriptionEn": "Spiced air-cured beef (basturma) and savory dry-cured sausage (sujukh).",
+        "descriptionHy": "Համեմված ապխտած միս և կծու հում ապխտած երշիկ՝ համեմունքներով։",
+        "images": [
+          "assets/armenia/dish-basturma.jpg"
+        ],
+        "active": true
       },
       {
-            "id": "dish-ishkhan",
-            "name": "Ишхан",
-            "nameEn": "Ishkhan (Sevan Trout)",
-            "nameHy": "Իշխան",
-            "tag": "Мясо и рыба",
-            "tagEn": "Meat & Fish",
-            "tagHy": "Միս և ձուկ",
-            "region": "Озеро Севан",
-            "regionEn": "Lake Sevan",
-            "regionHy": "Սևանա լիճ",
-            "feature": "Запечённая, жареная на углях или фаршированная севанская форель",
-            "featureEn": "Baked, charcoal-grilled, or stuffed Lake Sevan trout",
-            "featureHy": "Ջեռոցում թխված, կրակի վրա խորոված կամ լցոնված Սևանի իշխան",
-            "description": "Севанская форель, которую запекают, жарят на углях или фаршируют.",
-            "descriptionEn": "Lake Sevan trout prepared baked, grilled over embers, or stuffed with herbs.",
-            "descriptionHy": "Սևանի իշխան ձուկ, որը թխում են, խորովում են կրակի վրա կամ լցոնում։",
-            "images": [
-                  "assets/armenia/dish-ishkhan.jpg"
-            ],
-            "active": true
+        "id": "dish-ishkhan",
+        "name": "Ишхан",
+        "nameEn": "Ishkhan (Sevan Trout)",
+        "nameHy": "Իշխան",
+        "tag": "Мясо и рыба",
+        "tagEn": "Meat & Fish",
+        "tagHy": "Միս և ձուկ",
+        "region": "Озеро Севан",
+        "regionEn": "Lake Sevan",
+        "regionHy": "Սևանա լիճ",
+        "feature": "Запечённая, жареная на углях или фаршированная севанская форель",
+        "featureEn": "Baked, charcoal-grilled, or stuffed Lake Sevan trout",
+        "featureHy": "Ջեռոցում թխված, կրակի վրա խորոված կամ լցոնված Սևանի իշխան",
+        "description": "Севанская форель, которую запекают, жарят на углях или фаршируют.",
+        "descriptionEn": "Lake Sevan trout prepared baked, grilled over embers, or stuffed with herbs.",
+        "descriptionHy": "Սևանի իշխան ձուկ, որը թխում են, խորովում են կրակի վրա կամ լցոնում։",
+        "images": [
+          "assets/armenia/dish-ishkhan.jpg"
+        ],
+        "active": true
       },
       {
-            "id": "dish-spas",
-            "name": "Спас",
-            "nameEn": "Spas",
-            "nameHy": "Սպաս",
-            "tag": "Супы и горячие каши",
-            "tagEn": "Soups & Hot Dishes",
-            "tagHy": "Ապուրներ և տաք ուտեստներ",
-            "region": "По всей Армении",
-            "regionEn": "Across Armenia",
-            "regionHy": "Ամբողջ Հայաստանով",
-            "feature": "Подаётся как горячим, так и освежающим холодным со свежей кинзой",
-            "featureEn": "Served warm or chilled with fresh cilantro and wheat berries",
-            "featureHy": "Մատուցվում է թե տաք, թե սառը՝ թարմ համեմով",
-            "description": "Тёплый или холодный суп на основе мацуна с крупой, зеленью и яйцом.",
-            "descriptionEn": "Warm or chilled yogurt-based soup made with matsun, hulled wheat, herbs, and egg.",
-            "descriptionHy": "Մածունի հիմքով տաք կամ սառը ապուր՝ ձավարով, կանաչիով և ձվով։",
-            "images": [
-                  "assets/armenia/dish-spas.jpg"
-            ],
-            "active": true
+        "id": "dish-spas",
+        "name": "Спас",
+        "nameEn": "Spas",
+        "nameHy": "Սպաս",
+        "tag": "Супы и горячие каши",
+        "tagEn": "Soups & Hot Dishes",
+        "tagHy": "Ապուրներ և տաք ուտեստներ",
+        "region": "По всей Армении",
+        "regionEn": "Across Armenia",
+        "regionHy": "Ամբողջ Հայաստանով",
+        "feature": "Подаётся как горячим, так и освежающим холодным со свежей кинзой",
+        "featureEn": "Served warm or chilled with fresh cilantro and wheat berries",
+        "featureHy": "Մատուցվում է թե տաք, թե սառը՝ թարմ համեմով",
+        "description": "Тёплый или холодный суп на основе мацуна с крупой, зеленью и яйцом.",
+        "descriptionEn": "Warm or chilled yogurt-based soup made with matsun, hulled wheat, herbs, and egg.",
+        "descriptionHy": "Մածունի հիմքով տաք կամ սառը ապուր՝ ձավարով, կանաչիով և ձվով։",
+        "images": [
+          "assets/armenia/dish-spas.jpg"
+        ],
+        "active": true
       },
       {
-            "id": "dish-bozbash",
-            "name": "Бозбаш",
-            "nameEn": "Bozbash",
-            "nameHy": "Բոզբաշ",
-            "tag": "Супы и горячие каши",
-            "tagEn": "Soups & Hot Dishes",
-            "tagHy": "Ապուրներ և տաք ուտեստներ",
-            "region": "По всей Армении",
-            "regionEn": "Across Armenia",
-            "regionHy": "Ամբողջ Հայաստանով",
-            "feature": "Богатый бульон с нутом, овощами, алычой или каштанами",
-            "featureEn": "Rich broth with chickpeas, vegetables, cherry plums, or chestnuts",
-            "featureHy": "Հարուստ արգանակ՝ սիսեռով, բանջարեղենով, ալուչայով կամ շագանակով",
-            "description": "Наваристый суп с мясом, овощами, нутом или фруктами (например, алычой или каштанами).",
-            "descriptionEn": "Rich, hearty soup with meat, vegetables, chickpeas, and fruit such as sour plums or chestnuts.",
-            "descriptionHy": "Հագեցած ապուր՝ մսով, բանջարեղենով, սիսեռով կամ մրգերով (ալուչայով կամ շագանակով)։",
-            "images": [
-                  "assets/armenia/dish-bozbash.jpg"
-            ],
-            "active": true
+        "id": "dish-bozbash",
+        "name": "Бозбаш",
+        "nameEn": "Bozbash",
+        "nameHy": "Բոզբաշ",
+        "tag": "Супы и горячие каши",
+        "tagEn": "Soups & Hot Dishes",
+        "tagHy": "Ապուրներ և տաք ուտեստներ",
+        "region": "По всей Армении",
+        "regionEn": "Across Armenia",
+        "regionHy": "Ամբողջ Հայաստանով",
+        "feature": "Богатый бульон с нутом, овощами, алычой или каштанами",
+        "featureEn": "Rich broth with chickpeas, vegetables, cherry plums, or chestnuts",
+        "featureHy": "Հարուստ արգանակ՝ սիսեռով, բանջարեղենով, ալուչայով կամ շագանակով",
+        "description": "Наваристый суп с мясом, овощами, нутом или фруктами (например, алычой или каштанами).",
+        "descriptionEn": "Rich, hearty soup with meat, vegetables, chickpeas, and fruit such as sour plums or chestnuts.",
+        "descriptionHy": "Հագեցած ապուր՝ մսով, բանջարեղենով, սիսեռով կամ մրգերով (ալուչայով կամ շագանակով)։",
+        "images": [
+          "assets/armenia/dish-bozbash.jpg"
+        ],
+        "active": true
       },
       {
-            "id": "dish-kololak",
-            "name": "Кололак",
-            "nameEn": "Kololak",
-            "nameHy": "Կոլոլակ",
-            "tag": "Супы и горячие каши",
-            "tagEn": "Soups & Hot Dishes",
-            "tagHy": "Ապուրներ և տաք ուտեստներ",
-            "region": "По всей Армении",
-            "regionEn": "Across Armenia",
-            "regionHy": "Ամբողջ Հայաստանով",
-            "feature": "Лёгкий мясной бульон с нежными фрикадельками, рисом и тархуном",
-            "featureEn": "Savory meat broth with tender meatballs, rice, and herbs",
-            "featureHy": "Մսի արգանակ՝ նուրբ մսագնդիկներով, բրնձով և կանաչիով",
-            "description": "Суп на мясном бульоне с небольшими фрикадельками, рисом или крупой.",
-            "descriptionEn": "Traditional meat-broth soup featuring delicate meatballs with rice or grains.",
-            "descriptionHy": "Մսի արգանակի վրա պատրաստված ապուր՝ փոքր մսագնդիկներով, բրնձով կամ ձավարով։",
-            "images": [
-                  "assets/armenia/dish-kololak.jpg"
-            ],
-            "active": true
+        "id": "dish-kololak",
+        "name": "Кололак",
+        "nameEn": "Kololak",
+        "nameHy": "Կոլոլակ",
+        "tag": "Супы и горячие каши",
+        "tagEn": "Soups & Hot Dishes",
+        "tagHy": "Ապուրներ և տաք ուտեստներ",
+        "region": "По всей Армении",
+        "regionEn": "Across Armenia",
+        "regionHy": "Ամբողջ Հայաստանով",
+        "feature": "Лёгкий мясной бульон с нежными фрикадельками, рисом и тархуном",
+        "featureEn": "Savory meat broth with tender meatballs, rice, and herbs",
+        "featureHy": "Մսի արգանակ՝ նուրբ մսագնդիկներով, բրնձով և կանաչիով",
+        "description": "Суп на мясном бульоне с небольшими фрикадельками, рисом или крупой.",
+        "descriptionEn": "Traditional meat-broth soup featuring delicate meatballs with rice or grains.",
+        "descriptionHy": "Մսի արգանակի վրա պատրաստված ապուր՝ փոքր մսագնդիկներով, բրնձով կամ ձավարով։",
+        "images": [
+          "assets/armenia/dish-kololak.jpg"
+        ],
+        "active": true
       },
       {
-            "id": "dish-khash",
-            "name": "Хаш",
-            "nameEn": "Khash",
-            "nameHy": "Խաշ",
-            "tag": "Супы и горячие каши",
-            "tagEn": "Soups & Hot Dishes",
-            "tagHy": "Ապուրներ և տաք ուտեստներ",
-            "region": "Зимняя традиция по всей Армении",
-            "regionEn": "Winter tradition across Armenia",
-            "regionHy": "Ձմեռային ավանդույթ ամբողջ Հայաստանում",
-            "feature": "Утренняя подача с сухим лавашем, тёртым чесноком, редькой и зеленью",
-            "featureEn": "Served early morning with crispy dry lavash, crushed garlic, radish, and greens",
-            "featureHy": "Մատուցվում է վաղ առավոտյան՝ չոր լավաշով, սխտորով, բողկով և կանաչիով",
-            "description": "Традиционный зимний наваристый суп из говяжьих ног, который едят рано утром с чесноком, редькой, зеленью и сухим лавашем.",
-            "descriptionEn": "Traditional rich winter soup made from beef trotters, eaten early in the morning with garlic, radish, greens, and dry lavash.",
-            "descriptionHy": "Ավանդական ձմեռային խիտ ապուր տավարի տոտիկներից, որն ուտում են վաղ առավոտյան՝ սխտորով, բողկով, կանաչիով և չոր լավաշով։",
-            "images": [
-                  "assets/armenia/dish-khash.jpg"
-            ],
-            "active": true
+        "id": "dish-khash",
+        "name": "Хаш",
+        "nameEn": "Khash",
+        "nameHy": "Խաշ",
+        "tag": "Супы и горячие каши",
+        "tagEn": "Soups & Hot Dishes",
+        "tagHy": "Ապուրներ և տաք ուտեստներ",
+        "region": "Зимняя традиция по всей Армении",
+        "regionEn": "Winter tradition across Armenia",
+        "regionHy": "Ձմեռային ավանդույթ ամբողջ Հայաստանում",
+        "feature": "Утренняя подача с сухим лавашем, тёртым чесноком, редькой и зеленью",
+        "featureEn": "Served early morning with crispy dry lavash, crushed garlic, radish, and greens",
+        "featureHy": "Մատուցվում է վաղ առավոտյան՝ չոր լավաշով, սխտորով, բողկով և կանաչիով",
+        "description": "Традиционный зимний наваристый суп из говяжьих ног, который едят рано утром с чесноком, редькой, зеленью и сухим лавашем.",
+        "descriptionEn": "Traditional rich winter soup made from beef trotters, eaten early in the morning with garlic, radish, greens, and dry lavash.",
+        "descriptionHy": "Ավանդական ձմեռային խիտ ապուր տավարի տոտիկներից, որն ուտում են վաղ առավոտյան՝ սխտորով, բողկով, կանաչիով և չոր լավաշով։",
+        "images": [
+          "assets/armenia/dish-khash.jpg"
+        ],
+        "active": true
       },
       {
-            "id": "dish-lavash",
-            "name": "Лаваш",
-            "nameEn": "Lavash",
-            "nameHy": "Լավաշ",
-            "tag": "Выпечка, лепёшки и закуски",
-            "tagEn": "Bakery & Appetizers",
-            "tagHy": "Թխվածքներ և խորտիկներ",
-            "region": "Гарни и регионы",
-            "regionEn": "Garni & Regions",
-            "regionHy": "Գառնի և մարզեր",
-            "feature": "Традиционная выпечка в глиняном тонире, наследие ЮНЕСКО",
-            "featureEn": "Baked on clay walls of an underground tonir oven, UNESCO heritage",
-            "featureHy": "Թխվում է կավե թոնրում, ընդգրկված է ՅՈՒՆԵՍԿՕ-ի ցանկում",
-            "description": "Тонкий мягкий хлеб, выпеченный в тонире.",
-            "descriptionEn": "Thin, soft traditional flatbread baked inside an underground clay tonir.",
-            "descriptionHy": "Թոնրում թխված բարակ, փափուկ ավանդական հաց։",
-            "images": [
-                  "assets/armenia/dish-lavash.jpg"
-            ],
-            "active": true
+        "id": "dish-lavash",
+        "name": "Лаваш",
+        "nameEn": "Lavash",
+        "nameHy": "Լավաշ",
+        "tag": "Выпечка, лепёшки и закуски",
+        "tagEn": "Bakery & Appetizers",
+        "tagHy": "Թխվածքներ և խորտիկներ",
+        "region": "Гарни и регионы",
+        "regionEn": "Garni & Regions",
+        "regionHy": "Գառնի և մարզեր",
+        "feature": "Традиционная выпечка в глиняном тонире, наследие ЮНЕСКО",
+        "featureEn": "Baked on clay walls of an underground tonir oven, UNESCO heritage",
+        "featureHy": "Թխվում է կավե թոնրում, ընդգրկված է ՅՈՒՆԵՍԿՕ-ի ցանկում",
+        "description": "Тонкий мягкий хлеб, выпеченный в тонире.",
+        "descriptionEn": "Thin, soft traditional flatbread baked inside an underground clay tonir.",
+        "descriptionHy": "Թոնրում թխված բարակ, փափուկ ավանդական հաց։",
+        "images": [
+          "assets/armenia/dish-lavash.jpg"
+        ],
+        "active": true
       },
       {
-            "id": "dish-zhengyalov",
-            "name": "Женгялов хац",
-            "nameEn": "Zhengyalov Hats",
-            "nameHy": "Ժենգյալով հաց",
-            "tag": "Выпечка, лепёшки и закуски",
-            "tagEn": "Bakery & Appetizers",
-            "tagHy": "Թխվածքներ և խորտիկներ",
-            "region": "Сюник и регионы",
-            "regionEn": "Syunik & Regions",
-            "regionHy": "Սյունիք և մարզեր",
-            "feature": "До 20 видов мелко нарезанной зелени в тонком тесте на садже",
-            "featureEn": "Filled with up to 20 types of finely chopped wild and garden herbs",
-            "featureHy": "Մինչև 20 տեսակի մանր կտրատված կանաչի՝ բարակ խմորի մեջ",
-            "description": "Тонкая лепёшка с щедрой начинкой из мелко нарезанной дикой и садовой зелени.",
-            "descriptionEn": "Thin flatbread generously stuffed with finely chopped wild and garden herbs.",
-            "descriptionHy": "Բարակ հաց՝ վայրի և այգու մանր կտրատված կանաչիների առատ լցոնով։",
-            "images": [
-                  "assets/armenia/dish-zhengyalov.jpg"
-            ],
-            "active": true
+        "id": "dish-zhengyalov",
+        "name": "Женгялов хац",
+        "nameEn": "Zhengyalov Hats",
+        "nameHy": "Ժենգյալով հաց",
+        "tag": "Выпечка, лепёшки и закуски",
+        "tagEn": "Bakery & Appetizers",
+        "tagHy": "Թխվածքներ և խորտիկներ",
+        "region": "Сюник и регионы",
+        "regionEn": "Syunik & Regions",
+        "regionHy": "Սյունիք և մարզեր",
+        "feature": "До 20 видов мелко нарезанной зелени в тонком тесте на садже",
+        "featureEn": "Filled with up to 20 types of finely chopped wild and garden herbs",
+        "featureHy": "Մինչև 20 տեսակի մանր կտրատված կանաչի՝ բարակ խմորի մեջ",
+        "description": "Тонкая лепёшка с щедрой начинкой из мелко нарезанной дикой и садовой зелени.",
+        "descriptionEn": "Thin flatbread generously stuffed with finely chopped wild and garden herbs.",
+        "descriptionHy": "Բարակ հաց՝ վայրի և այգու մանր կտրատված կանաչիների առատ լցոնով։",
+        "images": [
+          "assets/armenia/dish-zhengyalov.jpg"
+        ],
+        "active": true
       },
       {
-            "id": "dish-lahmajun",
-            "name": "Ламаджо (лахмаджун)",
-            "nameEn": "Lahmajun",
-            "nameHy": "Լահմաջո",
-            "tag": "Выпечка, лепёшки и закуски",
-            "tagEn": "Bakery & Appetizers",
-            "tagHy": "Թխվածքներ և խորտիկներ",
-            "region": "Ереван и Гюмри",
-            "regionEn": "Yerevan & Gyumri",
-            "regionHy": "Երևան և Գյումրի",
-            "feature": "Хрустящее тонкое тесто, подаётся со свежим лимоном и таном",
-            "featureEn": "Crispy thin crust served with fresh lemon wedges and tan drink",
-            "featureHy": "Բարակ խրթխրթան խմոր՝ մատուցված թարմ կիտրոնով և թանով",
-            "description": "Тонкое тесто с начинкой из рубленого мяса, томатов и зелени.",
-            "descriptionEn": "Thin flatbread topped with seasoned minced meat, tomatoes, and fresh herbs.",
-            "descriptionHy": "Բարակ խմոր՝ աղացած մսի, լոլիկի և կանաչու լցոնով։",
-            "images": [
-                  "assets/armenia/dish-lahmajun.jpg"
-            ],
-            "active": true
+        "id": "dish-lahmajun",
+        "name": "Ламаджо (лахмаджун)",
+        "nameEn": "Lahmajun",
+        "nameHy": "Լահմաջո",
+        "tag": "Выпечка, лепёшки и закуски",
+        "tagEn": "Bakery & Appetizers",
+        "tagHy": "Թխվածքներ և խորտիկներ",
+        "region": "Ереван и Гюмри",
+        "regionEn": "Yerevan & Gyumri",
+        "regionHy": "Երևան և Գյումրի",
+        "feature": "Хрустящее тонкое тесто, подаётся со свежим лимоном и таном",
+        "featureEn": "Crispy thin crust served with fresh lemon wedges and tan drink",
+        "featureHy": "Բարակ խրթխրթան խմոր՝ մատուցված թարմ կիտրոնով և թանով",
+        "description": "Тонкое тесто с начинкой из рубленого мяса, томатов и зелени.",
+        "descriptionEn": "Thin flatbread topped with seasoned minced meat, tomatoes, and fresh herbs.",
+        "descriptionHy": "Բարակ խմոր՝ աղացած մսի, լոլիկի և կանաչու լցոնով։",
+        "images": [
+          "assets/armenia/dish-lahmajun.jpg"
+        ],
+        "active": true
       },
       {
-            "id": "dish-brtuch",
-            "name": "Бртуч",
-            "nameEn": "Brtuch",
-            "nameHy": "Բրդուճ",
-            "tag": "Выпечка, лепёшки и закуски",
-            "tagEn": "Bakery & Appetizers",
-            "tagHy": "Թխվածքներ և խորտիկներ",
-            "region": "По всей Армении",
-            "regionEn": "Across Armenia",
-            "regionHy": "Ամբողջ Հայաստանով",
-            "feature": "Свежий лаваш с рассольным сыром, тархуном, овощами или мясом",
-            "featureEn": "Fresh lavash rolled with Armenian cheese, herbs, vegetables, or meat",
-            "featureHy": "Թարմ լավաշ՝ պանրով, կանաչիով, բանջարեղենով կամ մսով",
-            "description": "Рулет из лаваша с сыром, зеленью, овощами или мясом.",
-            "descriptionEn": "Traditional lavash wrap rolled with cheese, fresh herbs, vegetables, or meat.",
-            "descriptionHy": "Լավաշով փաթաթված ռուլետ՝ պանրով, կանաչիով, բանջարեղենով կամ մսով։",
-            "images": [
-                  "assets/armenia/dish-brtuch.jpg"
-            ],
-            "active": true
+        "id": "dish-brtuch",
+        "name": "Бртуч",
+        "nameEn": "Brtuch",
+        "nameHy": "Բրդուճ",
+        "tag": "Выпечка, лепёшки и закуски",
+        "tagEn": "Bakery & Appetizers",
+        "tagHy": "Թխվածքներ և խորտիկներ",
+        "region": "По всей Армении",
+        "regionEn": "Across Armenia",
+        "regionHy": "Ամբողջ Հայաստանով",
+        "feature": "Свежий лаваш с рассольным сыром, тархуном, овощами или мясом",
+        "featureEn": "Fresh lavash rolled with Armenian cheese, herbs, vegetables, or meat",
+        "featureHy": "Թարմ լավաշ՝ պանրով, կանաչիով, բանջարեղենով կամ մսով",
+        "description": "Рулет из лаваша с сыром, зеленью, овощами или мясом.",
+        "descriptionEn": "Traditional lavash wrap rolled with cheese, fresh herbs, vegetables, or meat.",
+        "descriptionHy": "Լավաշով փաթաթված ռուլետ՝ պանրով, կանաչիով, բանջարեղենով կամ մսով։",
+        "images": [
+          "assets/armenia/dish-brtuch.jpg"
+        ],
+        "active": true
       },
       {
-            "id": "dish-manti",
-            "name": "Манты",
-            "nameEn": "Armenian Manti",
-            "nameHy": "Հայկական մանթի",
-            "tag": "Выпечка, лепёшки и закуски",
-            "tagEn": "Bakery & Appetizers",
-            "tagHy": "Թխվածքներ և խորտիկներ",
-            "region": "Ереван и Гюмри",
-            "regionEn": "Yerevan & Gyumri",
-            "regionHy": "Երևան և Գյումրի",
-            "feature": "Запечённые лодочки из теста, подаются с мацуном и чесноком",
-            "featureEn": "Oven-baked meat-filled pastry boats topped with garlic yogurt",
-            "featureHy": "Ջեռոցում թխված մանր նավակներ՝ մածունով և սխտորով",
-            "description": "Крошечные конвертики или лодочки из теста с мясным фаршем, которые запекают и подают с мацуном и чесноком.",
-            "descriptionEn": "Tiny open-topped pastry boats filled with spiced minced meat, baked crisp and served with garlic matsun.",
-            "descriptionHy": "Մսի խճողակով փոքրիկ խմորե նավակներ, որոնք թխվում են և մատուցվում մածունով ու սխտորով։",
-            "images": [
-                  "assets/armenia/dish-manti.jpg"
-            ],
-            "active": true
+        "id": "dish-manti",
+        "name": "Манты",
+        "nameEn": "Armenian Manti",
+        "nameHy": "Հայկական մանթի",
+        "tag": "Выпечка, лепёшки и закуски",
+        "tagEn": "Bakery & Appetizers",
+        "tagHy": "Թխվածքներ և խորտիկներ",
+        "region": "Ереван и Гюмри",
+        "regionEn": "Yerevan & Gyumri",
+        "regionHy": "Երևան և Գյումրի",
+        "feature": "Запечённые лодочки из теста, подаются с мацуном и чесноком",
+        "featureEn": "Oven-baked meat-filled pastry boats topped with garlic yogurt",
+        "featureHy": "Ջեռոցում թխված մանր նավակներ՝ մածունով և սխտորով",
+        "description": "Крошечные конвертики или лодочки из теста с мясным фаршем, которые запекают и подают с мацуном и чесноком.",
+        "descriptionEn": "Tiny open-topped pastry boats filled with spiced minced meat, baked crisp and served with garlic matsun.",
+        "descriptionHy": "Մսի խճողակով փոքրիկ խմորե նավակներ, որոնք թխվում են և մատուցվում մածունով ու սխտորով։",
+        "images": [
+          "assets/armenia/dish-manti.jpg"
+        ],
+        "active": true
       },
       {
-            "id": "dish-ghapama",
-            "name": "Гапама",
-            "nameEn": "Ghapama",
-            "nameHy": "Ղափամա",
-            "tag": "Выпечка, лепёшки и закуски",
-            "tagEn": "Bakery & Appetizers",
-            "tagHy": "Թխվածքներ և խորտիկներ",
-            "region": "По всей Армении",
-            "regionEn": "Across Armenia",
-            "regionHy": "Ամբողջ Հայաստանով",
-            "feature": "Запечённая целиком тыква с рисом, сухофруктами, орехами и мёдом",
-            "featureEn": "Whole baked pumpkin stuffed with rice, dried fruits, walnuts, and honey",
-            "featureHy": "Ամբողջությամբ թխված դդում՝ բրնձով, չրերով, ընկույզով և մեղրով",
-            "description": "Праздничное блюдо из тыквы, фаршированной рисом, сухофруктами, орехами и мёдом, запечённой целиком.",
-            "descriptionEn": "Festive whole-baked pumpkin stuffed with sweet rice, dried fruits, nuts, and honey.",
-            "descriptionHy": "Տոնական ուտեստ՝ բրնձով, չրերով, ընկույզով և մեղրով լցոնված ու ամբողջությամբ թխված դդումից։",
-            "images": [
-                  "assets/armenia/dish-ghapama.jpg"
-            ],
-            "active": true
+        "id": "dish-ghapama",
+        "name": "Гапама",
+        "nameEn": "Ghapama",
+        "nameHy": "Ղափամա",
+        "tag": "Выпечка, лепёшки и закуски",
+        "tagEn": "Bakery & Appetizers",
+        "tagHy": "Թխվածքներ և խորտիկներ",
+        "region": "По всей Армении",
+        "regionEn": "Across Armenia",
+        "regionHy": "Ամբողջ Հայաստանով",
+        "feature": "Запечённая целиком тыква с рисом, сухофруктами, орехами и мёдом",
+        "featureEn": "Whole baked pumpkin stuffed with rice, dried fruits, walnuts, and honey",
+        "featureHy": "Ամբողջությամբ թխված դդում՝ բրնձով, չրերով, ընկույզով և մեղրով",
+        "description": "Праздничное блюдо из тыквы, фаршированной рисом, сухофруктами, орехами и мёдом, запечённой целиком.",
+        "descriptionEn": "Festive whole-baked pumpkin stuffed with sweet rice, dried fruits, nuts, and honey.",
+        "descriptionHy": "Տոնական ուտեստ՝ բրնձով, չրերով, ընկույզով և մեղրով լցոնված ու ամբողջությամբ թխված դդումից։",
+        "images": [
+          "assets/armenia/dish-ghapama.jpg"
+        ],
+        "active": true
       },
       {
-            "id": "dish-gata",
-            "name": "Гата",
-            "nameEn": "Gata",
-            "nameHy": "Գաթա",
-            "tag": "Десерты и сладости",
-            "tagEn": "Desserts & Sweets",
-            "tagHy": "Աղանդեր և քաղցրավենիք",
-            "region": "Гарни и Гегард",
-            "regionEn": "Garni & Geghard",
-            "regionHy": "Գառնի և Գեղարդ",
-            "feature": "Рассыпчатая масляно-мучная начинка хориз и золотистая корочка",
-            "featureEn": "Flaky pastry filled with sweet butter-flour khoriz crumb",
-            "featureHy": "Փխրուն կարագով ու ալյուրով խորիզ և ոսկեգույն կեղև",
-            "description": "Сдобная выпечка с рассыпчатой масляно-мучной крошкой (хориз) внутри.",
-            "descriptionEn": "Rich traditional pastry filled with sweet, crumbly butter-and-flour khoriz.",
-            "descriptionHy": "Անուշաբույր թխվածք՝ ներսում փխրուն կարագաալրային խորիզով։",
-            "images": [
-                  "assets/armenia/dish-gata.jpg"
-            ],
-            "active": true
+        "id": "dish-gata",
+        "name": "Гата",
+        "nameEn": "Gata",
+        "nameHy": "Գաթա",
+        "tag": "Десерты и сладости",
+        "tagEn": "Desserts & Sweets",
+        "tagHy": "Աղանդեր և քաղցրավենիք",
+        "region": "Гарни и Гегард",
+        "regionEn": "Garni & Geghard",
+        "regionHy": "Գառնի և Գեղարդ",
+        "feature": "Рассыпчатая масляно-мучная начинка хориз и золотистая корочка",
+        "featureEn": "Flaky pastry filled with sweet butter-flour khoriz crumb",
+        "featureHy": "Փխրուն կարագով ու ալյուրով խորիզ և ոսկեգույն կեղև",
+        "description": "Сдобная выпечка с рассыпчатой масляно-мучной крошкой (хориз) внутри.",
+        "descriptionEn": "Rich traditional pastry filled with sweet, crumbly butter-and-flour khoriz.",
+        "descriptionHy": "Անուշաբույր թխվածք՝ ներսում փխրուն կարագաալրային խորիզով։",
+        "images": [
+          "assets/armenia/dish-gata.jpg"
+        ],
+        "active": true
       },
       {
-            "id": "dish-nazuk",
-            "name": "Назук",
-            "nameEn": "Nazuk",
-            "nameHy": "Նազուկ",
-            "tag": "Десерты и сладости",
-            "tagEn": "Desserts & Sweets",
-            "tagHy": "Աղանդեր և քաղցրավենիք",
-            "region": "Ереван и регионы",
-            "regionEn": "Yerevan & Regions",
-            "regionHy": "Երևան և մարզեր",
-            "feature": "Ароматный слоёный рулет с корицей, кардамоном и орехами",
-            "featureEn": "Fragrant sweet roll with spiced butter-crumb filling and walnuts",
-            "featureHy": "Համեմունքներով և ընկույզով անուշաբույր քաղցր գլանափաթեթ",
-            "description": "Ароматный сладкий рулет или лепёшка с пряной начинкой.",
-            "descriptionEn": "Aromatic sweet rolled pastry or flatbread layered with spiced filling.",
-            "descriptionHy": "Համեմված քաղցր լցոնով անուշաբույր ռուլետ կամ բլիթ։",
-            "images": [
-                  "assets/armenia/dish-nazuk.jpg"
-            ],
-            "active": true
+        "id": "dish-nazuk",
+        "name": "Назук",
+        "nameEn": "Nazuk",
+        "nameHy": "Նազուկ",
+        "tag": "Десерты и сладости",
+        "tagEn": "Desserts & Sweets",
+        "tagHy": "Աղանդեր և քաղցրավենիք",
+        "region": "Ереван и регионы",
+        "regionEn": "Yerevan & Regions",
+        "regionHy": "Երևան և մարզեր",
+        "feature": "Ароматный слоёный рулет с корицей, кардамоном и орехами",
+        "featureEn": "Fragrant sweet roll with spiced butter-crumb filling and walnuts",
+        "featureHy": "Համեմունքներով և ընկույզով անուշաբույր քաղցր գլանափաթեթ",
+        "description": "Ароматный сладкий рулет или лепёшка с пряной начинкой.",
+        "descriptionEn": "Aromatic sweet rolled pastry or flatbread layered with spiced filling.",
+        "descriptionHy": "Համեմված քաղցր լցոնով անուշաբույր ռուլետ կամ բլիթ։",
+        "images": [
+          "assets/armenia/dish-nazuk.jpg"
+        ],
+        "active": true
       },
       {
-            "id": "dish-alani",
-            "name": "Алани",
-            "nameEn": "Alani",
-            "nameHy": "Ալանի",
-            "tag": "Десерты и сладости",
-            "tagEn": "Desserts & Sweets",
-            "tagHy": "Աղանդեր և քաղցրավենիք",
-            "region": "Араратская долина и Мегри",
-            "regionEn": "Ararat Valley & Meghri",
-            "regionHy": "Արարատյան դաշտ և Մեղրի",
-            "feature": "Вяленые персики или абрикосы с начинкой из грецкого ореха и корицы",
-            "featureEn": "Sun-dried peaches or apricots stuffed with crushed walnuts, sugar, and spices",
-            "featureHy": "Չորացրած դեղձ կամ ծիրան՝ լցոնված ընկույզով, շաքարով և դարչինով",
-            "description": "Сушёные персики или абрикосы, фаршированные измельчёнными орехами с сахаром и специями.",
-            "descriptionEn": "Sun-dried peaches or apricots stuffed with crushed walnuts, sugar, and warm spices.",
-            "descriptionHy": "Չորացրած դեղձեր կամ ծիրաններ՝ լցոնված մանրացված ընկույզով, շաքարով և համեմունքներով։",
-            "images": [
-                  "assets/armenia/dish-alani.jpg"
-            ],
-            "active": true
+        "id": "dish-alani",
+        "name": "Алани",
+        "nameEn": "Alani",
+        "nameHy": "Ալանի",
+        "tag": "Десерты и сладости",
+        "tagEn": "Desserts & Sweets",
+        "tagHy": "Աղանդեր և քաղցրավենիք",
+        "region": "Араратская долина и Мегри",
+        "regionEn": "Ararat Valley & Meghri",
+        "regionHy": "Արարատյան դաշտ և Մեղրի",
+        "feature": "Вяленые персики или абрикосы с начинкой из грецкого ореха и корицы",
+        "featureEn": "Sun-dried peaches or apricots stuffed with crushed walnuts, sugar, and spices",
+        "featureHy": "Չորացրած դեղձ կամ ծիրան՝ լցոնված ընկույզով, շաքարով և դարչինով",
+        "description": "Сушёные персики или абрикосы, фаршированные измельчёнными орехами с сахаром и специями.",
+        "descriptionEn": "Sun-dried peaches or apricots stuffed with crushed walnuts, sugar, and warm spices.",
+        "descriptionHy": "Չորացրած դեղձեր կամ ծիրաններ՝ լցոնված մանրացված ընկույզով, շաքարով և համեմունքներով։",
+        "images": [
+          "assets/armenia/dish-alani.jpg"
+        ],
+        "active": true
       },
       {
-            "id": "dish-sujukh",
-            "name": "Сладкий суджух",
-            "nameEn": "Sweet Sujukh",
-            "nameHy": "Քաղցր սուջուխ",
-            "tag": "Десерты и сладости",
-            "tagEn": "Desserts & Sweets",
-            "tagHy": "Աղանդեր և քաղցրավենիք",
-            "region": "Аштарак и Вайоц Дзор",
-            "regionEn": "Ashtarak & Vayots Dzor",
-            "regionHy": "Աշտարակ և Վայոց Ձոր",
-            "feature": "Натуральный загущённый виноградный сок (дошаб) с цельными орехами",
-            "featureEn": "Whole walnuts threaded on a string and dipped in thickened grape juice",
-            "featureHy": "Թելի վրա շարված ընկույզներ՝ խտացված խաղողի հյութի մեջ",
-            "description": "Грецкие орехи на нитке в загущённом виноградном соке.",
-            "descriptionEn": "Threaded walnuts coated in thickened, spiced grape juice.",
-            "descriptionHy": "Թելի վրա շարված ընկույզներ՝ խտացված խաղողի հյութի շերտով։",
-            "images": [
-                  "assets/armenia/dish-sujukh.jpg"
-            ],
-            "active": true
+        "id": "dish-sujukh",
+        "name": "Сладкий суджух",
+        "nameEn": "Sweet Sujukh",
+        "nameHy": "Քաղցր սուջուխ",
+        "tag": "Десерты и сладости",
+        "tagEn": "Desserts & Sweets",
+        "tagHy": "Աղանդեր և քաղցրավենիք",
+        "region": "Аштарак и Вайоц Дзор",
+        "regionEn": "Ashtarak & Vayots Dzor",
+        "regionHy": "Աշտարակ և Վայոց Ձոր",
+        "feature": "Натуральный загущённый виноградный сок (дошаб) с цельными орехами",
+        "featureEn": "Whole walnuts threaded on a string and dipped in thickened grape juice",
+        "featureHy": "Թելի վրա շարված ընկույզներ՝ խտացված խաղողի հյութի մեջ",
+        "description": "Грецкие орехи на нитке в загущённом виноградном соке.",
+        "descriptionEn": "Threaded walnuts coated in thickened, spiced grape juice.",
+        "descriptionHy": "Թելի վրա շարված ընկույզներ՝ խտացված խաղողի հյութի շերտով։",
+        "images": [
+          "assets/armenia/dish-sujukh.jpg"
+        ],
+        "active": true
       }
-];
+    ];
 
     function getAdminDishes() {
       try {
@@ -2629,7 +2984,7 @@
       const files = Array.from(e.target.files || []);
       files.forEach(file => {
         const reader = new FileReader();
-        reader.onload = function(evt) {
+        reader.onload = function (evt) {
           if (evt.target.result) {
             currentDishPhotos.push(evt.target.result);
             renderDishPhotosList();
@@ -2783,7 +3138,7 @@
     function getStatusBadge(status) {
       const curLang = window.currentLang || 'RU';
       const dict = (typeof AMARAS_I18N !== 'undefined' && AMARAS_I18N[curLang]) ? AMARAS_I18N[curLang] : {};
-      
+
       const statusLabels = {
         new: dict.admin_status_new || 'Новый',
         confirmed: dict.admin_status_confirmed || 'Подтвержден',
@@ -2804,7 +3159,7 @@
         if (user && (user.role === 'admin' || user.login === 'admin' || (user.email && user.email.toLowerCase() === 'admin@amaras.am'))) {
           isAuth = true;
         }
-      } catch (e) {}
+      } catch (e) { }
 
       const loginView = document.getElementById('adminLoginView');
       const dashView = document.getElementById('adminDashboardView');
@@ -2819,7 +3174,7 @@
       }
     }
     // Immediate initial check so views are never permanently hidden
-    try { checkAdminAuth(); } catch (e) {}
+    try { checkAdminAuth(); } catch (e) { }
 
     async function hashAdminSecret(str) {
       if (window.crypto && crypto.subtle) {
@@ -2869,7 +3224,7 @@
         if (u && (u.role === 'admin' || u.login === 'admin' || (u.email && u.email.toLowerCase() === 'admin@amaras.am'))) {
           localStorage.removeItem('amaras_user');
         }
-      } catch (e) {}
+      } catch (e) { }
       checkAdminAuth();
     }
 
@@ -3303,7 +3658,7 @@
       if (files.length === 0) return;
       files.forEach(file => {
         const reader = new FileReader();
-        reader.onload = function(evt) {
+        reader.onload = function (evt) {
           if (evt.target.result) {
             currentTourPhotos.push(evt.target.result);
             renderTourPhotosList();
@@ -3358,9 +3713,9 @@
             <!-- Cover & Badges -->
             <div style="position: relative; width: 100%; height: 150px; border-radius: 10px; overflow: hidden; background: #1C1A1A; margin-bottom: 12px;">
               ${primaryImage
-                ? `<img src="${primaryImage}" alt="${t.title}" style="width: 100%; height: 100%; object-fit: cover;">`
-                : `<div style="display: flex; align-items: center; justify-content: center; height: 100%; color: #586EFF; font-weight: 700; font-size: 14px; background: rgba(88,110,255,0.08);">${t.code || 'ТУР'}</div>`
-              }
+            ? `<img src="${primaryImage}" alt="${t.title}" style="width: 100%; height: 100%; object-fit: cover;">`
+            : `<div style="display: flex; align-items: center; justify-content: center; height: 100%; color: #586EFF; font-weight: 700; font-size: 14px; background: rgba(88,110,255,0.08);">${t.code || 'ТУР'}</div>`
+          }
 
               <!-- Badges top left -->
               <div style="position: absolute; top: 8px; left: 8px; display: flex; flex-wrap: wrap; gap: 4px; max-width: calc(100% - 60px);">
@@ -3617,7 +3972,7 @@
       renderTours(filtered);
     }
 
-        // =========================================================================
+    // =========================================================================
     // LOCATIONS & AUTO-MATCHING CONTROLLER
     // =========================================================================
     let currentLocationPhotos = [];
@@ -3740,9 +4095,9 @@
           <div class="amaras-admin-entity-card" style="padding: 14px; position: relative;">
             <div style="position: relative; width: 100%; height: 140px; border-radius: 10px; overflow: hidden; background: #1C1A1A; margin-bottom: 12px;">
               ${cover
-                ? `<img src="${cover}" alt="${loc.name}" style="width: 100%; height: 100%; object-fit: cover;">`
-                : `<div style="display: flex; align-items: center; justify-content: center; height: 100%; color: #586EFF; font-weight: 700; font-size: 14px; background: rgba(88,110,255,0.08);">ЛОКАЦИЯ</div>`
-              }
+            ? `<img src="${cover}" alt="${loc.name}" style="width: 100%; height: 100%; object-fit: cover;">`
+            : `<div style="display: flex; align-items: center; justify-content: center; height: 100%; color: #586EFF; font-weight: 700; font-size: 14px; background: rgba(88,110,255,0.08);">ЛОКАЦИЯ</div>`
+          }
               <div style="position: absolute; top: 8px; left: 8px;">
                 <span style="background: rgba(18,17,17,0.85); backdrop-filter: blur(4px); color: #C7FF32; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(199,255,50,0.3);">
                   ${loc.region}
@@ -3835,7 +4190,7 @@
       if (files.length === 0) return;
       files.forEach(file => {
         const reader = new FileReader();
-        reader.onload = function(evt) {
+        reader.onload = function (evt) {
           if (evt.target.result) {
             currentLocationPhotos.push(evt.target.result);
             renderLocationPhotosList();
@@ -4187,7 +4542,7 @@
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed) && parsed.length > 0) return parsed;
         }
-      } catch (e) {}
+      } catch (e) { }
       return DEFAULT_FLEET_CATEGORIES;
     }
 
@@ -4281,6 +4636,16 @@
         showAdminToast('Новая категория успешно добавлена', 'success');
       }
       resetCategoryForm();
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[character]));
     }
 
     function syncCategoryDropdowns() {
@@ -4553,7 +4918,7 @@
     }
 
     // Dynamic Language Hook called by setLang()
-    window.updateAdminLanguage = function() {
+    window.updateAdminLanguage = function () {
       const curLang = window.currentLang || 'RU';
       document.querySelectorAll('.amaras-lang-btn').forEach(btn => {
         btn.classList.toggle('is-active', btn.getAttribute('data-lang') === curLang);
@@ -4640,7 +5005,7 @@
               localStorage.setItem('amaras_admin_tours', JSON.stringify(migrated));
             }
           }
-        } catch (e) {}
+        } catch (e) { }
       }
       if (!localStorage.getItem('amaras_admin_locations')) {
         localStorage.setItem('amaras_admin_locations', JSON.stringify(DEFAULT_ADMIN_LOCATIONS));
@@ -4687,4 +5052,5 @@
     }
   </script>
 </body>
+
 </html>
