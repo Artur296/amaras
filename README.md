@@ -1,65 +1,74 @@
-# Amaras (GetYourGuide Supply Style)
+# Amaras Tour
 
-High-converting, responsive web experience inspired by and cloned from [getyourguide.supply](https://getyourguide.supply/). Engineered with authentic design tokens, high visual hierarchy, bespoke typography, and smooth micro-interactions.
+Статический адаптивный веб-сайт туроператора Amaras Tour с каталогом туров, трансферов, автопарка, бронированиями, авторизацией на стороне клиента и административной панелью.
 
----
+## Возможности
 
-## Key Features
+- Каталог групповых, индивидуальных, джип- и гастротуров.
+- Многодневные турпакеты и страницы отдельных туров.
+- Карта достопримечательностей, блюда, фестивали и традиционные места Армении.
+- Корзина бронирований и оформление заявки через WhatsApp.
+- Калькулятор трансферов и каталог собственного автопарка.
+- Поддержка русского, английского и армянского языков.
+- Переключение валют AMD, RUB, USD и EUR.
+- Клиентская авторизация, восстановление пароля и пользовательский профиль.
+- Административная панель для управления заказами, турами, локациями, блюдами, автопарком и настройками.
 
-- **Pixel-Perfect Clone of GetYourGuide Supply:**
-  - Hero Section with interactive earnings calculator (`$5,232/month` offer by country)
-  - Interactive rotating activity badges (`workshop`, `tour`, `experience`, `activity`)
-  - Trust & Social Proof statistics (`4.8★`, `#1 app`, `200k+ activities`, `37 languages`)
-  - Multi-slide Video Testimonials carousel with synchronized partner quotes
-  - Asymmetric Bento Grid showcasing platform benefits
-  - Infinite Marquee showing 250+ connectivity partners (Bokun, Bookingkit, Fareharbor, etc.)
-  - 3-Step Onboarding Walkthrough
-  - Animated Accordion FAQ with smooth CSS grid transitions
-  - Mega-menu overlay navigation with mobile drawer
-- **Aesthetic & Design Engineering System:**
-  - Strict adherence to `DESIGN_SYSTEM.md`
-  - GetYourGuide brand palette: `#fa4f2d` (Guiding Red), `#132338` (Midnight Blue)
-  - Lenis smooth scrolling & GSAP animations
-  - Double-bezel container architecture (nested concentric shells)
-  - Responsive mobile collapse for all viewports
+## Структура проекта
 
----
+```text
+assets/                  Изображения, логотипы, карты и медиафайлы
+css/
+  custom.css             Кастомные стили и адаптация страниц
+  gyg-style.css          Базовые стили исходной вёрстки
+js/
+  auth.js                Авторизация и пользовательский интерфейс профиля
+  currency.js            Конвертация цен и переключение валют
+  translations.js        Локализация, навигация и общий функционал корзины
+admin.html               Административная панель
+admin/index.html         Маршрут перенаправления на admin.html
+404.html                 Обработка отсутствующих маршрутов
+index.html               Главная страница
+armenia-*.html           Страницы раздела «Армения»
+tours-*.html             Страницы каталога туров
+fleet.html               Страница автопарка
+transfers.html           Страница трансферов
+cart.html                Корзина бронирований
+ tour.html               Страница тура
+fleet_data_amarastour.json Данные автопарка
+DESIGN_SYSTEM.md         Правила бренд-дизайна и компоненты
+package.json             Метаданные и локальный запуск
+```
 
-## How to Run Locally
+## Локальный запуск
 
-You can run the project locally with any static server:
+Для запуска проекта нужен Node.js или любой статический HTTP-сервер:
 
 ```bash
-# Using npm
 npm start
-# or
+```
+
+Либо:
+
+```bash
 npm run dev
 ```
 
-Then open `http://localhost:3000` in your browser.
+Сайт будет доступен на `http://localhost:3000`.
 
-Or simply open `index.html` directly in any web browser.
+Также статические страницы можно открыть через HTTP-сервер из корня проекта. Прямое открытие `file://` может ограничивать загрузку скриптов и JSON-файлов браузерными правилами безопасности.
 
----
+## Основные форматы данных
 
-## Design System & Future Development
+- Динамические данные каталога и панели администратора хранятся в `localStorage` браузера.
+- Курс валют загружается внешним API и кэшируется в `localStorage`.
+- Данные автопарка доступны в `fleet_data_amarastour.json`.
+- Коммуникация с менеджером осуществляется через WhatsApp и интеграции страницы.
 
-All future pages, components, dashboards, and additions in this project must strictly comply with [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md).
+## Разработка интерфейса
 
----
+При изменении страниц и компонентов следуйте правилам из [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md). Не изменяйте локализацию и API-интеграции в рамках косметического рефакторинга без проверки соответствующих сценариев.
 
-## Project Structure
+## Лицензия
 
-```
-AMARAS WEBSITE/
-├── css/
-│   ├── gyg-style.css    # Complete Webflow / GetYourGuide stylesheet & fonts
-│   └── custom.css       # Bespoke micro-interactions & enhancements
-├── js/                  # Modular interactive scripts & plugins
-├── assets/              # Static media & icons
-├── DESIGN_SYSTEM.md     # Single Source of Truth for design rules & tokens
-├── index.html           # Main landing page
-├── package.json         # Scripts & metadata
-└── README.md            # Documentation
-```
-
+Проект распространяется по лицензии MIT. Подробности указаны в файле `package.json`.
