@@ -3952,6 +3952,16 @@
       }
     }
 
+    function handleDeleteCurrentTour() {
+      const tourId = document.getElementById('tourFormId').value;
+      if (!tourId) return;
+      const beforeCount = getAdminTours().length;
+      deleteTour(tourId);
+      if (getAdminTours().length < beforeCount) {
+        closeModal('modalTour');
+      }
+    }
+
     function filterTours() {
       const q = (document.getElementById('tourSearchInput').value || '').toLowerCase().trim();
       const cat = document.getElementById('tourCategoryFilter').value;

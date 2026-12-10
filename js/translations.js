@@ -478,6 +478,11 @@ const AMARAS_I18N = {
     "form_phone_placeholder": "+7 (999) 000-00-00",
     "hero_cta": "Выбрать экскурсию",
     "hero_map_hint": "Развернуть тур",
+    "lbl_address": "Точный адрес подачи / Номер рейса*",
+    "lbl_datetime": "Дата и время подачи*",
+    "lbl_name": "Ваше имя и фамилия*",
+    "lbl_notes": "Комментарий / пожелания",
+    "lbl_phone": "Телефон для связи (WhatsApp / Telegram)*",
     "hero_desc": "Откройте для себя красоту Армении, её богатую историю, удивительные традиции и искреннее гостеприимство. Уже более 12 лет мы создаём путешествия с вниманием к каждой детали — от тщательно продуманных маршрутов и высокого уровня комфорта до особенной атмосферы, в которой каждый гость чувствует себя желанным. Путешествуйте с комфортом. Открывайте с интересом. Возвращайтесь с любовью.",
     "hero_eyebrow": "Туроператор по Армении с 2014 года",
     "hero_ticket_fixed": "Ваш ",
@@ -1530,6 +1535,12 @@ const AMARAS_I18N = {
     "form_phone_label": "Phone / WhatsApp *",
     "form_phone_placeholder": "+1 (000) 000-0000",
     "hero_cta": "Explore Tours",
+    "hero_map_hint": "Expand tour",
+    "lbl_address": "Pickup Address / Flight Number*",
+    "lbl_datetime": "Pickup Date & Time*",
+    "lbl_name": "Your Full Name*",
+    "lbl_notes": "Comments / Requests",
+    "lbl_phone": "Contact Phone (WhatsApp / Telegram)*",
     "hero_desc": "Discover the breathtaking beauty of Armenia, its rich history, captivating traditions, and genuine hospitality. For more than 12 years, we have been crafting journeys with meticulous attention to every detail — from thoughtfully planned routes and exceptional comfort to a special atmosphere where every guest feels warmly welcomed. Travel with comfort. Explore with curiosity. Return with love.",
     "hero_eyebrow": "Armenia Tour Operator Since 2014",
     "hero_ticket_fixed": "Your ",
@@ -2582,6 +2593,12 @@ const AMARAS_I18N = {
     "form_phone_label": "Հեռախոս / WhatsApp *",
     "form_phone_placeholder": "+374 (00) 00-00-00",
     "hero_cta": "Ընտրել տուրը",
+    "hero_map_hint": "Բացել տուրը",
+    "lbl_address": "Մատուցման հասցեն / Չվերթի համարը*",
+    "lbl_datetime": "Մատուցման ամսաթիվը և ժամը*",
+    "lbl_name": "Ձեր անունը և ազգանունը*",
+    "lbl_notes": "Մեկնաբանություն / ցանկություններ",
+    "lbl_phone": "Հեռախոսահամար (WhatsApp / Telegram)*",
     "hero_desc": "Բացահայտեք Հայաստանի գեղեցկությունը, նրա հարուստ պատմությունը, հիասքանչ ավանդույթներն ու անկեղծ հյուրընկալությունը: Արդեն ավելի քան 12 տարի մենք ստեղծում ենք ճանապարհորդություններ՝ ուշադրություն դարձնելով յուրաքանչյուր մանրուքի՝ մանրակրկիտ մտածված երթուղիներից և բարձրակարգ հարմարավետությունից մինչև այն առանձնահատուկ մթնոլորտը, որտեղ յուրաքանչյուր հյուր իրեն սպասված է զգում: Ճանապարհորդեք հարմարավետությամբ: Բացահայտեք հետաքրքրությամբ: Վերադարձեք սիրով:",
     "hero_eyebrow": "Տուրօպերատոր Հայաստանում 2014 թվականից",
     "hero_ticket_fixed": "Ձեր ",
@@ -4259,6 +4276,16 @@ function handleCalculateSubmit(e) {
   runTransferCalc();
   const res = document.getElementById('resultsBlock');
   if (res) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function filterTransferTab(mode, tabEl) {
+  document.querySelectorAll('.amaras-cat-tab-link').forEach(t => t.classList.remove('is-active'));
+  if (tabEl) tabEl.classList.add('is-active');
+  if (mode === 'all') {
+    if (typeof runTransferCalc === 'function') runTransferCalc();
+    const sec = document.getElementById('transferSection');
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 }
 
 function quickSelectRoute(from, to, tabEl) {
