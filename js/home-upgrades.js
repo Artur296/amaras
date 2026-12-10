@@ -277,12 +277,12 @@
     if (!mapEl || typeof global.L === 'undefined' || mapEl.__amarasMapInit) return;
     mapEl.__amarasMapInit = true;
 
-    var coords = [40.1776, 44.5126]; // Central Yerevan (Republic Square area)
+    var coords = [40.19488, 44.514074]; // Verin Antarayin 144/3, Yerevan
     var map = global.L.map(mapEl, {
       scrollWheelZoom: false,
       dragging: true,
       tap: true
-    }).setView(coords, 14);
+    }).setView(coords, 16);
 
     var primaryTiles = global.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
@@ -312,7 +312,7 @@
 
     global.L.marker(coords, { icon: pin })
       .addTo(map)
-      .bindPopup('<strong>Amaras Tour</strong><br/>Yerevan, Armenia')
+      .bindPopup('<strong>Amaras Tour</strong><br/>Verin Antarayin 144/3, Yerevan')
       .openPopup();
   }
 
