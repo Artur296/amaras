@@ -75,7 +75,7 @@
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;family=Noto+Sans+Armenian:wght@400;500;600;700;800;900&amp;display=swap"
     rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" />
-  <link href="css/custom.css?v=108" rel="stylesheet" />
+  <link href="css/custom.css?v=113" rel="stylesheet" />
 </head>
 
 <body class="rebrand-body">
@@ -626,6 +626,12 @@
           </section>
 
           <!-- Route & Locations -->
+          <!-- Tour Highlights (Особенности) -->
+          <section class="amaras-tour-section" id="tourHighlightsSection">
+            <h2 class="amaras-tour-section-title" id="tourSecHighlightsTitle">Особенности тура</h2>
+            <ul class="amaras-tour-highlights-list" id="tourHighlightsList"></ul>
+          </section>
+
           <section class="amaras-tour-section" id="tourRouteSection">
             <h2 class="amaras-tour-section-title" id="tourSecRouteTitle">Маршрут</h2>
             <div class="amaras-tour-route-box">
@@ -769,6 +775,18 @@
           </section>
 
           <!-- Preparation (What to bring / wear) -->
+          <!-- Useful to know (Полезно знать — Tour FAQ) -->
+          <section class="amaras-tour-section" id="tourFaqSection">
+            <h2 class="amaras-tour-section-title" id="tourSecFaqTitle">Полезно знать</h2>
+            <div class="amaras-help-faq" id="tourFaqAccordion"></div>
+          </section>
+
+          <!-- Video Gallery -->
+          <section class="amaras-tour-section" id="tourVideoSection">
+            <h2 class="amaras-tour-section-title" id="tourSecVideoTitle">Видеогалерея</h2>
+            <div class="amaras-tour-video-grid" id="tourVideoGrid"></div>
+          </section>
+
           <section class="amaras-tour-section" id="tourPrepSection" style="display: none;">
             <h2 class="amaras-tour-section-title" id="tourSecPrepTitle">Рекомендации</h2>
             <div class="amaras-tour-prep-grid">
@@ -853,10 +871,8 @@
 
               <div class="amaras-tour-booking-field">
                 <label id="tourGuideLangLabel">Язык экскурсии</label>
-                <div class="amaras-tour-lang-pills" id="tourGuideLangGroup">
-                  <button type="button" class="amaras-tour-lang-pill is-active" data-glang="RU">Русский</button>
-                  <button type="button" class="amaras-tour-lang-pill" data-glang="ENG">English</button>
-                  <button type="button" class="amaras-tour-lang-pill" data-glang="HY">Հայերեն</button>
+                <div id="tourGuideLangGroup">
+                  <select id="tourGuideLangSelect" class="amaras-ind-guide-select" aria-label="Язык экскурсии"></select>
                 </div>
               </div>
             </div>
@@ -1462,11 +1478,33 @@
         return Math.round(amd).toLocaleString('ru-RU') + ' ֏';
       }
 
+      const TOUR_GUIDE_LANGUAGES = [
+        { code: 'HY', RU: 'Армянский', ENG: 'Armenian', HY: 'Հայերեն' },
+        { code: 'ENG', RU: 'Английский', ENG: 'English', HY: 'Անգլերեն' },
+        { code: 'RU', RU: 'Русский', ENG: 'Russian', HY: 'Ռուսերեն' },
+        { code: 'FR', RU: 'Французский', ENG: 'French', HY: 'Ֆրանսերեն' },
+        { code: 'DE', RU: 'Немецкий', ENG: 'German', HY: 'Գերմաներեն' },
+        { code: 'NL', RU: 'Голландский', ENG: 'Dutch', HY: 'Հոլանդերեն' },
+        { code: 'ZH', RU: 'Китайский', ENG: 'Chinese', HY: 'Չինարեն' },
+        { code: 'FA', RU: 'Персидский', ENG: 'Persian', HY: 'Պարսկերեն' },
+        { code: 'IT', RU: 'Итальянский', ENG: 'Italian', HY: 'Իտալերեն' },
+        { code: 'AR', RU: 'Арабский', ENG: 'Arabic', HY: 'Արաբերեն' }
+      ];
+
       function getGuideLangName(code, uiLang) {
         const c = (code || 'RU').toUpperCase();
-        if (uiLang === 'ENG') return c === 'ENG' ? 'English' : (c === 'HY' ? 'Armenian' : 'Russian');
-        if (uiLang === 'HY') return c === 'ENG' ? 'Անգլերեն' : (c === 'HY' ? 'Հայերեն' : 'Ռուսերեն');
-        return c === 'ENG' ? 'English' : (c === 'HY' ? 'Հայերեն' : 'Русский');
+        const found = TOUR_GUIDE_LANGUAGES.find(g => g.code === c);
+        if (!found) return c;
+        return found[uiLang] || found.ENG || found.RU;
+      }
+
+      function populateTourGuideSelect(uiLang) {
+        const sel = document.getElementById('tourGuideLangSelect');
+        if (!sel) return;
+        sel.innerHTML = TOUR_GUIDE_LANGUAGES.map(g => {
+          const lbl = g[uiLang] || g.ENG || g.RU;
+          return '<option value="' + g.code + '"' + (g.code === guideLang ? ' selected' : '') + '>' + escHtml(lbl) + '</option>';
+        }).join('');
       }
 
       function calculateTotalAmd() {
@@ -1605,22 +1643,66 @@
         };
 
         if (timelineEl) {
+          const meetTitle = lang === 'ENG'
+            ? 'Meeting Point: Amaras Tour Office — 144/3 Verin Antarayin St, Yerevan'
+            : (lang === 'HY'
+              ? 'Հանդիպման վայր՝ Amaras Tour գրասենյակ — Վերին Անտառային 144/3, Երևան'
+              : 'Место встречи: офис Amaras Tour — ул. Верин Антараин 144/3, Ереван');
+          const meetDesc = lang === 'ENG'
+            ? 'Free pickup from central Yerevan hotels. If hotel pickup is not needed, please inform us in advance and arrive at the meeting point 15–30 minutes before departure.'
+            : (lang === 'HY'
+              ? 'Անվճար տեղափոխում Երևանի կենտրոնի հյուրանոցներից։ Եթե հյուրանոցից տեղափոխում պետք չէ, խնդրում ենք մոտենալ հանդիպման վայր մեկնումից 15–30 րոպե առաջ։'
+              : 'Бесплатный сбор из отелей в центре Еревана. Если трансфер из отеля не требуется, пожалуйста, сообщите нам и подойдите к месту встречи за 15–30 минут до отправления.');
+          const endTitle = lang === 'ENG'
+            ? 'Drop-off Point: Amaras Tour Office — 144/3 Verin Antarayin St, Yerevan'
+            : (lang === 'HY'
+              ? 'Վերադարձի կետ՝ Amaras Tour գրասենյակ — Վերին Անտառային 144/3, Երևան'
+              : 'Пункт прибытия: офис Amaras Tour — ул. Верин Антараин 144/3, Ереван');
+
+          // Insert optional Lunch Stop in the middle for tours with 2+ middle stops
+          const midStopsCount = stops.filter(x => !x.isEndpoint).length;
+          const displayStops = stops.slice();
+          if (midStopsCount >= 2) {
+            const insertIdx = Math.max(2, Math.floor(displayStops.length / 2));
+            displayStops.splice(insertIdx, 0, {
+              isLunch: true,
+              title: lang === 'ENG' ? 'Lunch Stop' : (lang === 'HY' ? 'Ճաշի կանգառ' : 'Остановка на обед'),
+              dur: lang === 'ENG' ? '50–60 min' : (lang === 'HY' ? '50–60 րոպե' : '50–60 мин.'),
+              img: 'assets/armenia/dish-khorovats.jpg',
+              desc: lang === 'ENG'
+                ? 'Optional lunch at a traditional local restaurant (at own expense, ~11–14 USD per person). Vegetarian and classic Armenian menu options available.'
+                : (lang === 'HY'
+                  ? 'Ըստ ցանկության ճաշ տեղական ավանդական ռեստորանում (սեփական հաշվին, ~4 500–6 000 ֏)։ Առկա է նաև բուսակերների համար տարբերակ։'
+                  : 'Обед по желанию в традиционном местном ресторане за свой счёт (ориентировочно 4 500–6 000 ֏ / 11–14 USD). Доступно классическое и вегетарианское меню.')
+            });
+          }
+
           let stopNum = 0;
-          timelineEl.innerHTML = stops.map(stop => {
+          timelineEl.innerHTML = displayStops.map(stop => {
             const meta = stop.meta;
             let badgeText = '•';
             let durText = '';
             let descText = '';
+            let titleText = stop.title;
             let thumbHtml = '';
+            let extraCls = stop.isEndpoint ? ' is-endpoint' : '';
 
-            if (stop.endpointType === 'start') {
+            if (stop.isLunch) {
+              badgeText = '🍽';
+              durText = stop.dur;
+              descText = stop.desc;
+              extraCls = ' is-lunch';
+              thumbHtml = '<div class="amaras-tour-stop-thumb"><img src="' + escHtml(stop.img) + '" alt="' + escHtml(stop.title) + '" loading="lazy" /></div>';
+            } else if (stop.endpointType === 'start') {
               badgeText = 'A';
-              durText = stop.timeLabel || '09:00';
-              descText = (meta && meta.desc[lang]) || startLabels[lang];
+              titleText = meetTitle;
+              durText = (lang === 'ENG' ? 'Departure: ' : (lang === 'HY' ? 'Մեկնում՝ ' : 'Выезд: ')) + (stop.timeLabel || '09:00');
+              descText = meetDesc;
             } else if (stop.endpointType === 'end') {
               badgeText = 'B';
+              titleText = endTitle;
               durText = endLabels[lang];
-              descText = lang === 'ENG' ? 'Arrival back at your drop-off point in Yerevan.' : (lang === 'HY' ? 'Վերադարձ Երևան՝ մեկնարկի կետ կամ հյուրանոց։' : 'Прибытие обратно в Ереван.');
+              descText = lang === 'ENG' ? 'Arrival back in Yerevan at our office or central hotel drop-off.' : (lang === 'HY' ? 'Վերադարձ Երևան՝ գրասենյակ կամ կենտրոնի հյուրանոց։' : 'Прибытие обратно в Ереван к офису или вашему отелю в центре.');
             } else {
               stopNum++;
               badgeText = String(stopNum);
@@ -1631,13 +1713,13 @@
               }
             }
 
-            return '<div class="amaras-tour-stop' + (stop.isEndpoint ? ' is-endpoint' : '') + '">' +
+            return '<div class="amaras-tour-stop' + extraCls + '">' +
               '<div class="amaras-tour-stop-num">' + escHtml(badgeText) + '</div>' +
               '<div class="amaras-tour-stop-card">' +
                 thumbHtml +
                 '<div class="amaras-tour-stop-body">' +
                   '<div class="amaras-tour-stop-head">' +
-                    '<h3 class="amaras-tour-stop-title">' + escHtml(stop.title) + '</h3>' +
+                    '<h3 class="amaras-tour-stop-title">' + escHtml(titleText) + '</h3>' +
                     (durText ? '<span class="amaras-tour-stop-dur">' + escHtml(durText) + '</span>' : '') +
                   '</div>' +
                   '<p class="amaras-tour-stop-desc">' + escHtml(descText) + '</p>' +
@@ -1741,6 +1823,116 @@
           mapCardEl.style.display = 'none';
         }
       }
+
+
+      function renderTourHighlightsFaqAndVideo() {
+        const lang = getLang();
+
+        // 1. Highlights
+        const hlTitle = document.getElementById('tourSecHighlightsTitle');
+        const hlList = document.getElementById('tourHighlightsList');
+        if (hlTitle) hlTitle.textContent = lang === 'ENG' ? 'Tour Highlights' : (lang === 'HY' ? 'Տուրի առանձնահատկությունները' : 'Особенности тура');
+        if (hlList) {
+          const stopNames = parseRouteStops(tour.locations || tour.route || '').filter(x => !x.isEndpoint).map(x => x.title);
+          const bullets = lang === 'ENG'
+            ? [
+                stopNames.length ? ('Visit iconic landmarks: ' + stopNames.join(', ')) : 'Curated scenic itinerary across Armenia',
+                'Comfortable air-conditioned transport with Wi-Fi and bottled water',
+                'Choice of certified guide in 10 languages & plenty of photo stops',
+                'Guaranteed departure and transparent 100% online booking'
+              ]
+            : (lang === 'HY'
+              ? [
+                  stopNames.length ? ('Այցելություն տեսարժան վայրեր՝ ' + stopNames.join(', ')) : 'Հագեցած երթուղի Հայաստանի լավագույն վայրերով',
+                  'Հարմարավետ օդորակիչով տրանսպորտ՝ Wi-Fi-ով և շշալցված ջրով',
+                  'Պրոֆեսիոնալ զբոսավար 10 լեզուների ընտրությամբ և լուսանկարչական կանգառներ',
+                  'Երաշխավորված մեկնում և թափանցիկ առցանց ամրագրում'
+                ]
+              : [
+                  stopNames.length ? ('Посещение знаковых локаций: ' + stopNames.join(', ')) : 'Продуманный авторский маршрут по знаковым местам Армении',
+                  'Комфортабельный транспорт с кондиционером, Wi-Fi и бутилированной водой',
+                  'Профессиональный гид (выбор из 10 языков) и удобные фото-остановки',
+                  'Гарантированный выезд и прозрачная онлайн-оплата без скрытых доплат'
+                ]);
+          hlList.innerHTML = bullets.map(b => '<li>' + escHtml(b) + '</li>').join('');
+        }
+
+        // 2. Tour FAQ ("Полезно знать")
+        const faqTitle = document.getElementById('tourSecFaqTitle');
+        const faqWrap = document.getElementById('tourFaqAccordion');
+        if (faqTitle) faqTitle.textContent = lang === 'ENG' ? 'Good to Know' : (lang === 'HY' ? 'Օգտակար է իմանալ' : 'Полезно знать');
+        if (faqWrap) {
+          const faqItems = lang === 'ENG'
+            ? [
+                { q: 'How much walking is involved during the tour?', a: 'Most stops require light to moderate walking (150–300 m) including steps near monasteries. We recommend comfortable sneakers or walking shoes.' },
+                { q: 'Can I pay for lunch at the restaurant by card?', a: 'Many regional restaurants accept cards, though carrying some cash in Armenian drams (AMD) is recommended for small shops and markets.' },
+                { q: 'What should I wear for monasteries and mountain weather?', a: 'Bring a light jacket as mountain regions are cooler than Yerevan. Modest clothing is appreciated when entering active monasteries.' },
+                { q: 'What if I don’t drink wine or prefer vegetarian food?', a: 'Wine tasting is optional — non-alcoholic drinks are available, and local restaurants always offer delicious vegetarian Armenian dishes.' },
+                { q: 'Are Wi-Fi, air conditioning and water included?', a: 'Yes, all Amaras Tour vehicles are equipped with climate control, complimentary Wi-Fi, bottled water, and passenger insurance.' }
+              ]
+            : (lang === 'HY'
+              ? [
+                  { q: 'Որքա՞ն քայլք է նախատեսված էքսկուրսիայի ընթացքում։', a: 'Կանգառների մեծ մասում քայլքը թեթև կամ միջին է (150–300 մ)՝ վանքերի մոտ աստիճաններով։ Խորհուրդ ենք տալիս հարմարավետ կոշիկներ։' },
+                  { q: 'Կարո՞ղ եմ ռեստորանում ճաշի համար վճարել քարտով։', a: 'Շատ ռեստորաններ ընդունում են քարտեր, սակայն մարզերում խորհուրդ է տրվում ունենալ նաև կանխիկ դրամ։' },
+                  { q: 'Ի՞նչ հագուստ է խորհուրդ տրվում վանքերի և եղանակի համար։', a: 'Վերցրեք թեթև բաճկոն, քանի որ մարզերում ավելի զով է, քան Երևանում։ Վանքեր այցելելիս ցանկալի է համեստ հագուստ։' },
+                  { q: 'Իսկ եթե գինի չեմ խմում կամ բուսակեր եմ։', a: 'Գինու համտեսը պարտադիր չէ, իսկ ռեստորաններում միշտ առկա են բուսակերների համար հայկական ուտեստներ։' },
+                  { q: 'Տրանսպորտում Wi-Fi, օդորակիչ և ջուր կա՞։', a: 'Այո, Amaras Tour-ի բոլոր մեքենաներում կա օդորակիչ, անվճար Wi-Fi, շշալցված ջուր և ուղևորների ապահովագրություն։' }
+                ]
+              : [
+                  { q: 'Сколько нужно ходить пешком во время экскурсии?', a: 'На большинстве остановок лёгкие или средние пешие прогулки (150–300 м), местами есть ступени у монастырей. Рекомендуем удобную обувь.' },
+                  { q: 'Можно ли оплатить обед в ресторане картой?', a: 'Многие рестораны принимают карты, но в регионах и на сувенирных рынках рекомендуем иметь при себе немного наличных в драмах (AMD).' },
+                  { q: 'Есть ли требования к одежде для монастырей и погоды?', a: 'Возьмите лёгкую куртку или кофту — в горах прохладнее, чем в Ереване. Для посещения действующих монастырей желательна скромная одежда.' },
+                  { q: 'Что если я не пью вино или придерживаюсь вегетарианства?', a: 'Дегустация вина проходит по желанию, а в традиционных ресторанах всегда есть вкусное вегетарианское меню.' },
+                  { q: 'Есть ли в транспорте Wi-Fi, кондиционер и вода?', a: 'Да, весь транспорт Amaras Tour оснащён кондиционером, бесплатным Wi-Fi, бутилированной водой и страховкой пассажиров.' }
+                ]);
+          faqWrap.innerHTML = faqItems.map((it, idx) =>
+            '<details class="amaras-help-item"' + (idx === 0 ? ' open' : '') + '>' +
+              '<summary>' + escHtml(it.q) + '</summary>' +
+              '<p>' + escHtml(it.a) + '</p>' +
+            '</details>'
+          ).join('');
+        }
+
+        // 3. Video Gallery
+        const vidTitle = document.getElementById('tourSecVideoTitle');
+        const vidGrid = document.getElementById('tourVideoGrid');
+        if (vidTitle) vidTitle.textContent = lang === 'ENG' ? 'Video Gallery' : (lang === 'HY' ? 'Տեսադարան' : 'Видеогалерея');
+        if (vidGrid) {
+          const defaultVideos = [
+            { ytId: '0HjVxXhtrD8', title: lang === 'ENG' ? 'Armenia Highlights & Monasteries' : (lang === 'HY' ? 'Հայաստանի վանքերն ու տեսարանները' : 'Атмосфера маршрута и панорамы Армении'), thumb: 'assets/hero/tour-1-khorvirap.webp' },
+            { ytId: 'o2GCq1vM6Uw', title: lang === 'ENG' ? 'Wine Tasting & Local Traditions' : (lang === 'HY' ? 'Գինու համտես և ավանդույթներ' : 'Винодельни, кухня и традиции'), thumb: 'assets/armenia/fest-winedays.jpg' },
+            { ytId: 'sCrh1LrBzVE', title: lang === 'ENG' ? 'Mountains, Sevan & Scenic Roads' : (lang === 'HY' ? 'Լեռներ, Սևան և գեղատեսիլ ճանապարհներ' : 'Горы, Севан и живописные дороги'), thumb: 'assets/hero/tour-2-sevan.webp' }
+          ];
+          const vids = (Array.isArray(tour.videos) && tour.videos.length > 0) ? tour.videos : defaultVideos;
+          vidGrid.innerHTML = vids.map(v => {
+            const thumb = v.thumb || ('https://img.youtube.com/vi/' + encodeURIComponent(v.ytId) + '/hqdefault.jpg');
+            return '<button type="button" class="amaras-tour-video-card" onclick="openTourVideoModal(\'' + escHtml(v.ytId) + '\')">' +
+              '<div class="amaras-tour-video-thumb">' +
+                '<img src="' + escHtml(thumb) + '" alt="' + escHtml(v.title || 'Video') + '" loading="lazy" />' +
+                '<span class="amaras-tour-video-play" aria-hidden="true">▶</span>' +
+              '</div>' +
+              '<span class="amaras-tour-video-cap">' + escHtml(v.title || '') + '</span>' +
+            '</button>';
+          }).join('');
+        }
+      }
+
+      window.openTourVideoModal = function (ytId) {
+        const modal = document.getElementById('tourVideoModal');
+        const wrap = document.getElementById('tourVideoFrameWrap');
+        if (!modal || !wrap || !ytId) return;
+        wrap.innerHTML = '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(ytId) + '?autoplay=1&rel=0" title="Amaras Tour Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      };
+
+      window.closeTourVideoModal = function () {
+        const modal = document.getElementById('tourVideoModal');
+        const wrap = document.getElementById('tourVideoFrameWrap');
+        if (modal) modal.style.display = 'none';
+        if (wrap) wrap.innerHTML = '';
+        document.body.style.overflow = '';
+      };
 
       function renderSimilarTours() {
         const grid = document.getElementById('tourSimilarGrid');
@@ -1966,6 +2158,8 @@
         });
 
         updateShareLinks();
+        populateTourGuideSelect(getLang());
+        renderTourHighlightsFaqAndVideo();
         updateTotalAndLinks();
         renderRouteMapAndTimeline();
         renderSimilarTours();
@@ -2221,6 +2415,8 @@
         document.getElementById('tourSimilarTitle').textContent = l.similar;
         document.getElementById('tourMobileBarBtn').textContent = l.mobileBtn;
 
+        populateTourGuideSelect(lang);
+        renderTourHighlightsFaqAndVideo();
         renderRouteMapAndTimeline();
         renderSimilarTours();
         updateTotalAndLinks();
@@ -2245,15 +2441,13 @@
         if (infantsCount < 6) { infantsCount++; updateTotalAndLinks(); }
       });
 
-      document.querySelectorAll('#tourGuideLangGroup .amaras-tour-lang-pill').forEach(pill => {
-        pill.addEventListener('click', function () {
-          guideLang = this.getAttribute('data-glang') || 'RU';
-          document.querySelectorAll('#tourGuideLangGroup .amaras-tour-lang-pill').forEach(p => {
-            p.classList.toggle('is-active', p === this);
-          });
+      const guideSelEl = document.getElementById('tourGuideLangSelect');
+      if (guideSelEl) {
+        guideSelEl.addEventListener('change', function () {
+          guideLang = this.value || 'RU';
           updateTotalAndLinks();
         });
-      });
+      }
 
       document.getElementById('tourBookingDate').addEventListener('change', updateTotalAndLinks);
 
@@ -3056,6 +3250,14 @@
   </script>
 
   <script src="js/cookie-consent.js?v=1" defer></script>
+  <!-- Tour Video Lightbox Modal -->
+  <div class="amaras-video-modal-overlay" id="tourVideoModal" style="display: none;"
+    onclick="if(event.target===this) closeTourVideoModal()">
+    <div class="amaras-video-modal-card" role="dialog" aria-modal="true">
+      <button type="button" class="amaras-video-modal-close" onclick="closeTourVideoModal()" aria-label="Закрыть">✕</button>
+      <div class="amaras-video-modal-frame" id="tourVideoFrameWrap"></div>
+    </div>
+  </div>
 </body>
 
 </html>

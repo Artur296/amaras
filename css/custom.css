@@ -17434,3 +17434,172 @@ a[href*="tawk.to"],
     gap: 12px;
   }
 }
+
+/* ==========================================================================
+   Tour Detail Parity: Highlights, Lunch Stop, Video Gallery & Lightbox
+   ========================================================================== */
+.amaras-tour-highlights-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+}
+
+.amaras-tour-highlights-list li {
+  position: relative;
+  padding: 12px 14px 12px 36px;
+  border-radius: 14px;
+  background: #F8F9FF;
+  border: 1px solid rgba(88, 110, 255, 0.14);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #312F2F;
+}
+
+.amaras-tour-highlights-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #586EFF;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.amaras-tour-stop.is-lunch .amaras-tour-stop-num {
+  background: #FFF7ED;
+  border-color: #F97316;
+  color: #C2410C;
+  font-size: 14px;
+}
+
+.amaras-tour-video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.amaras-tour-video-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  border: 1px solid rgba(49, 47, 47, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #FFFFFF;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.amaras-tour-video-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(88, 110, 255, 0.14);
+}
+
+.amaras-tour-video-thumb {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  overflow: hidden;
+  background: #1F1F24;
+}
+
+.amaras-tour-video-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.amaras-tour-video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(31, 31, 36, 0.85);
+  border: 2px solid #C7FF32;
+  color: #C7FF32;
+  font-size: 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 3px;
+}
+
+.amaras-tour-video-cap {
+  padding: 12px 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #312F2F;
+}
+
+.amaras-video-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10030;
+  background: rgba(15, 15, 20, 0.84);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.amaras-video-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #000000;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
+}
+
+.amaras-video-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(31, 31, 36, 0.85);
+  color: #FFFFFF;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.amaras-video-modal-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.amaras-video-modal-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+@media (max-width: 767px) {
+  .amaras-tour-highlights-list { grid-template-columns: 1fr; }
+  .amaras-tour-video-grid { grid-template-columns: 1fr; }
+}
