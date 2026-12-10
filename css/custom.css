@@ -4437,12 +4437,14 @@ body[data-lang="HY"] .rebrand-section-hero h1 {
 
 .amaras-payment-badges {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
 }
 
 .amaras-payment-badge {
-  background: #FFFFFF;
+  background: #232121;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 8px;
   width: 58px;
   height: 36px;
@@ -4452,16 +4454,18 @@ body[data-lang="HY"] .rebrand-section-hero h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
   user-select: none;
   box-sizing: border-box;
   overflow: hidden;
 }
 
 .amaras-payment-badge:hover {
+  background: #2D2B2B;
+  border-color: rgba(255, 255, 255, 0.28);
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
 }
 
 @media (max-width: 768px) {
@@ -4986,11 +4990,13 @@ body[data-lang="HY"] .rebrand-section-hero h1 {
 .amaras-payment-badge-img.is-arca {
   max-width: 46px;
   max-height: 16px;
+  filter: brightness(1.15);
 }
 
 .amaras-payment-badge-img.is-visa {
   max-width: 44px;
   max-height: 15px;
+  filter: brightness(0) invert(1);
 }
 
 .amaras-payment-badge-img.is-mc {
@@ -5003,7 +5009,17 @@ body[data-lang="HY"] .rebrand-section-hero h1 {
   max-height: 15px;
 }
 
+.amaras-payment-badge-img.is-apple-pay,
+.amaras-payment-badge-img.is-gpay {
+  max-width: 44px;
+  max-height: 18px;
+}
+
 @media (max-width: 480px) {
+  .amaras-payment-badges {
+    gap: 8px;
+  }
+
   .amaras-payment-badge {
     width: 52px;
     height: 32px;
@@ -5025,6 +5041,12 @@ body[data-lang="HY"] .rebrand-section-hero h1 {
   .amaras-payment-badge-img.is-mc {
     max-width: 32px;
     max-height: 19px;
+  }
+
+  .amaras-payment-badge-img.is-apple-pay,
+  .amaras-payment-badge-img.is-gpay {
+    max-width: 38px;
+    max-height: 16px;
   }
 }
 
