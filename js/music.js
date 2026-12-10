@@ -3,6 +3,7 @@
  * - Gently fades in from barely audible (0.01) to soft ambient volume (0.18)
  * - Uses Web Audio GainNode on iOS Safari so volume ramps smoothly on iPhone/iPad
  * - Remembers if the user muted music so subsequent visits stay silent
+ * - Continues smoothly from the previous timestamp across page navigations
  * - Guards against accidental scroll-taps and pauses cleanly when mobile browser hides
  */
 (function () {
@@ -11,13 +12,18 @@
   if (!audio || !btn) return;
 
   const STORAGE_KEY = 'amaras_music_pref';
+  const STATE_KEY = 'amaras_music_state';
   const START_VOLUME = 0.01;
   const TARGET_VOLUME = 0.18;
   const ENTRY_FADE_MS = 4500;
+  const CONTINUE_FADE_MS = 650;
   const MANUAL_FADE_MS = 1200;
   const FADE_OUT_MS = 300;
   const FADE_TICK_MS = 40;
   const TOUCH_DRAG_THRESHOLD_PX = 10;
+  const SEAMLESS_GAP_WINDOW_MS = 8000;
+  const MAX_RESUME_AGE_MS = 30 * 60 * 1000;
+  const SAVE_THROTTLE_MS = 500;
 
   function getSavedPref() {
     try {
@@ -33,6 +39,34 @@
     } catch (e) {}
   }
 
+  function readSavedState() {
+    try {
+      if (typeof sessionStorage === 'undefined') return null;
+      const raw = sessionStorage.getItem(STATE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  let lastSavedAt = 0;
+
+  function savePlaybackState(forcePlaying) {
+    try {
+      if (typeof sessionStorage === 'undefined') return;
+      const curTime = typeof audio.currentTime === 'number' && isFinite(audio.currentTime) ? audio.currentTime : 0;
+      const isPlayingNow = typeof forcePlaying === 'boolean' ? forcePlaying : !audio.paused;
+      if (curTime <= 0 && !isPlayingNow) return;
+      sessionStorage.setItem(STATE_KEY, JSON.stringify({
+        time: curTime,
+        savedAt: Date.now(),
+        playing: isPlayingNow
+      }));
+    } catch (e) {}
+  }
+
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
                 (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
@@ -43,6 +77,48 @@
   let lastToggleAt = 0;
   let touchStartX = 0;
   let touchStartY = 0;
+
+  // Compute cross-page resume target
+  const savedState = readSavedState();
+  let pendingResumeTime = null;
+  let isContinuingNav = false;
+  let resumeApplied = false;
+
+  if (!manuallyPaused && savedState && typeof savedState.time === 'number' && savedState.time > 0) {
+    const ageMs = Math.max(0, Date.now() - (savedState.savedAt || 0));
+    if (ageMs <= MAX_RESUME_AGE_MS) {
+      if (savedState.playing && ageMs <= SEAMLESS_GAP_WINDOW_MS) {
+        const gapSec = Math.min(2.5, ageMs / 1000);
+        pendingResumeTime = savedState.time + gapSec;
+        isContinuingNav = true;
+      } else {
+        pendingResumeTime = savedState.time;
+      }
+    }
+  }
+
+  const entryFadeDuration = isContinuingNav ? CONTINUE_FADE_MS : ENTRY_FADE_MS;
+
+  function applyPendingResumeTime() {
+    if (resumeApplied || pendingResumeTime === null) return;
+    const hasMetadata = (typeof audio.readyState !== 'number') || audio.readyState >= 1;
+    if (!hasMetadata) return;
+
+    let target = pendingResumeTime;
+    if (typeof audio.duration === 'number' && isFinite(audio.duration) && audio.duration > 0) {
+      target = target % audio.duration;
+    }
+    target = Math.max(0, target);
+
+    try {
+      audio.currentTime = target;
+      const actual = typeof audio.currentTime === 'number' ? audio.currentTime : target;
+      if (Math.abs(actual - target) < 1.5 || target < 0.5) {
+        resumeApplied = true;
+        pendingResumeTime = null;
+      }
+    } catch (e) {}
+  }
 
   // Web Audio GainNode for iOS Safari (where audio.volume is read-only)
   let iosAudioCtx = null;
@@ -145,8 +221,21 @@
   }
 
   audio.addEventListener('play', () => updateBtnUI(true));
-  audio.addEventListener('pause', () => updateBtnUI(false));
+  audio.addEventListener('pause', () => {
+    updateBtnUI(false);
+    savePlaybackState(false);
+  });
   audio.addEventListener('ended', () => updateBtnUI(false));
+  audio.addEventListener('loadedmetadata', applyPendingResumeTime);
+  audio.addEventListener('canplay', applyPendingResumeTime);
+  audio.addEventListener('timeupdate', () => {
+    if (audio.paused) return;
+    const now = Date.now();
+    if (now - lastSavedAt >= SAVE_THROTTLE_MS) {
+      lastSavedAt = now;
+      savePlaybackState(true);
+    }
+  });
 
   const unlockEvents = ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'];
   const preloader = document.getElementById('amarasPreloader');
@@ -192,6 +281,7 @@
   function fadeInAudio(target = TARGET_VOLUME, durationMs = ENTRY_FADE_MS) {
     if (!audio) return;
     clearFadeTimer();
+    applyPendingResumeTime();
 
     if (isIOS) {
       const hasGain = ensureIOSGainNode();
@@ -206,12 +296,14 @@
         const p = audio.play();
         if (p && typeof p.then === 'function') {
           p.then(() => {
+            applyPendingResumeTime();
             removeUnlockListeners();
             startEaseInLoop(target, durationMs);
           }).catch(() => {
             updateBtnUI(false);
           });
         } else {
+          applyPendingResumeTime();
           removeUnlockListeners();
           startEaseInLoop(target, durationMs);
         }
@@ -222,11 +314,13 @@
       const p = audio.play();
       if (p && typeof p.then === 'function') {
         p.then(() => {
+          applyPendingResumeTime();
           removeUnlockListeners();
         }).catch(() => {
           updateBtnUI(false);
         });
       } else {
+        applyPendingResumeTime();
         removeUnlockListeners();
       }
       return;
@@ -237,12 +331,14 @@
     const playPromise = audio.play();
     if (playPromise !== undefined && typeof playPromise.then === 'function') {
       playPromise.then(() => {
+        applyPendingResumeTime();
         removeUnlockListeners();
         startEaseInLoop(target, durationMs);
       }).catch(() => {
         updateBtnUI(false);
       });
     } else {
+      applyPendingResumeTime();
       removeUnlockListeners();
       startEaseInLoop(target, durationMs);
     }
@@ -285,7 +381,7 @@
       return;
     }
     if (audio.paused) {
-      fadeInAudio(TARGET_VOLUME, ENTRY_FADE_MS);
+      fadeInAudio(TARGET_VOLUME, entryFadeDuration);
     } else {
       removeUnlockListeners();
     }
@@ -342,11 +438,30 @@
     window.toggleAmarasMusic(e);
   }, { passive: false });
 
-  // Pause cleanly when mobile browser goes to background; resume if it wasn't muted
+  // Persist exact playback timestamp right before leaving/navigating away
+  if (typeof window.addEventListener === 'function') {
+    window.addEventListener('pagehide', function () {
+      savePlaybackState();
+    });
+    window.addEventListener('beforeunload', function () {
+      savePlaybackState();
+    });
+  }
+
   if (typeof document.addEventListener === 'function') {
+    // Capture timestamp immediately on link click before browser begins unloading page
+    document.addEventListener('click', function (e) {
+      const link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (link && !audio.paused) {
+        savePlaybackState(true);
+      }
+    }, { capture: true });
+
+    // Pause cleanly when mobile browser goes to background; resume if it wasn't muted
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) {
         if (!audio.paused) {
+          savePlaybackState(true);
           pausedByVisibility = true;
           stopAudioImmediately();
         }
@@ -369,6 +484,6 @@
     if (preloader) {
       preloader.addEventListener('click', unlockAudio);
     }
-    fadeInAudio(TARGET_VOLUME, ENTRY_FADE_MS);
+    fadeInAudio(TARGET_VOLUME, entryFadeDuration);
   }
 })();
