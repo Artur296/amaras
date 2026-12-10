@@ -3636,6 +3636,7 @@ function formatCartItemMeta(item, curLang) {
   const parts = [];
   if (item.date) parts.push(item.date);
   if (item.guideLang) parts.push(formatCartGuideLang(item.guideLang, curLang));
+  if (item.metaNote) parts.push(item.metaNote);
   if (typeof item.adults === 'number') {
     const c = item.children || 0;
     const inf = item.infants || 0;
@@ -3664,7 +3665,7 @@ function addToCart(item) {
   const baseId = item.id || ('tour_' + Date.now());
   const cartId = item.cartKey
     ? String(item.cartKey)
-    : ((item.date || item.guideLang) ? `${baseId}__${item.date || ''}__${item.guideLang || ''}` : baseId);
+    : ((item.date || item.guideLang || item.metaNote) ? `${baseId}__${item.date || ''}__${item.guideLang || ''}__${item.metaNote || ''}` : baseId);
   const existing = cart.find(i => i.id === cartId);
   if (existing) {
     if (typeof item.adults === 'number' && typeof existing.adults === 'number') {
@@ -3684,7 +3685,8 @@ function addToCart(item) {
       image: item.image || 'assets/hero/tour-1-khorvirap.jpg',
       route: item.route || '',
       date: item.date || '',
-      guideLang: item.guideLang || ''
+      guideLang: item.guideLang || '',
+      metaNote: item.metaNote || ''
     };
     if (typeof item.adults === 'number') {
       newItem.adults = item.adults;
@@ -3939,8 +3941,11 @@ document.addEventListener('click', (e) => {
       const image = imgEl ? (imgEl.getAttribute('src') || 'assets/hero/tour-1-khorvirap.jpg') : 'assets/hero/tour-1-khorvirap.jpg';
       const route = routeEl ? routeEl.textContent.trim() : '';
       const id = title.toLowerCase().replace(/[^a-zа-яё0-9]/gi, '_');
+      const prefDate = card.getAttribute('data-preferred-date') || '';
+      const prefGuide = card.getAttribute('data-preferred-guide') || '';
+      const metaNote = card.getAttribute('data-stage2-meta') || '';
 
-      addToCart({ id, title, price, image, route, quantity: 1 });
+      addToCart({ id, title, price, image, route, quantity: 1, date: prefDate, guideLang: prefGuide, metaNote });
     }
   }
 });
@@ -4043,6 +4048,13 @@ function selectAttractionFilter(slug, el) {
     if (label) label.textContent = (dict.filter_by_attraction_short || 'Локация') + ':';
   }
   
+  // If Stage 2 group schedule filters are active, delegate unified filtering
+  if (typeof window.applyAmarasGroupFilters === 'function') {
+    window.applyAmarasGroupFilters();
+    closeAttractionDropdown();
+    return;
+  }
+
   // Filter cards in grid
   const grid = document.querySelector('.amaras-cat-tours-grid');
   if (!grid) {
@@ -4600,6 +4612,9 @@ document.addEventListener('click', (e) => {
     images: [image],
     duration: duration,
     route: route,
+    departureTime: card.getAttribute('data-departure') || '',
+    preferredDate: card.getAttribute('data-preferred-date') || '',
+    preferredGuideLang: card.getAttribute('data-preferred-guide') || '',
     rating: rating,
     reviews: reviews,
     sourceUrl: currentFile

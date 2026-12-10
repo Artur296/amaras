@@ -63,7 +63,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;family=Noto+Sans+Armenian:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
-<link href="css/custom.css?v=98" rel="stylesheet"/>
+<link href="css/custom.css?v=99" rel="stylesheet"/>
 </head>
 <body class="rebrand-body">
 <!-- Amaras Luxury Travel Preloader -->
@@ -800,7 +800,7 @@
 <button class="amaras-modal-close-btn" id="btn-modal-close" type="button">Отлично, спасибо</button>
 </div>
 </div>
-\n  <div class="amaras-cat-content-section">
+  <div class="amaras-cat-content-section">
 <div class="amaras-cat-container">
 <div class="amaras-cat-grid-header">
 <div>
@@ -883,6 +883,37 @@
 </div>
 </div>
 </div>
+<div class="amaras-ind-calc-bar" id="amarasIndCalcBar">
+  <div class="amaras-ind-calc-group">
+    <div class="amaras-ind-calc-head">
+      <span class="amaras-ind-calc-label" id="indCalcPaxLabel">Количество человек</span>
+      <span class="amaras-ind-calc-hint" id="indCalcPaxHint">Учитывайте также детей и младенцев</span>
+    </div>
+    <div class="amaras-ind-stepper">
+      <button type="button" class="amaras-ind-step-btn" id="indCalcPaxMinus" aria-label="Меньше">−</button>
+      <span class="amaras-ind-step-val" id="indCalcPaxVal">2</span>
+      <button type="button" class="amaras-ind-step-btn" id="indCalcPaxPlus" aria-label="Больше">+</button>
+    </div>
+  </div>
+  <div class="amaras-ind-calc-group">
+    <div class="amaras-ind-calc-head">
+      <span class="amaras-ind-calc-label" id="indCalcVehicleLabel">Транспорт</span>
+    </div>
+    <div class="amaras-ind-vehicle-badge" id="indCalcVehicleBadge">Седан Комфорт • 1–3 чел.</div>
+  </div>
+  <div class="amaras-ind-calc-group is-guide">
+    <div class="amaras-ind-calc-head">
+      <span class="amaras-ind-calc-label" id="indCalcGuideLabel">Услуги гида</span>
+      <span class="amaras-ind-guide-note" id="indCalcGuideNote">Водитель без гида</span>
+    </div>
+    <div class="amaras-ind-guide-pills" id="indCalcGuidePills" role="group" aria-label="Услуги гида">
+      <button type="button" class="amaras-ind-guide-pill is-active" data-guide="none">Без гида</button>
+      <button type="button" class="amaras-ind-guide-pill" data-guide="RU">Русский</button>
+      <button type="button" class="amaras-ind-guide-pill" data-guide="ENG">English</button>
+      <button type="button" class="amaras-ind-guide-pill" data-guide="HY">Հայերեն</button>
+    </div>
+  </div>
+</div>
 <div class="amaras-cat-tours-grid">
 <div class="amaras-cat-tour-card" data-attractions="garni geghard sevan">
 <div class="amaras-cat-card-thumb">
@@ -909,7 +940,7 @@
 <div class="amaras-cat-card-footer">
 <div class="amaras-cat-card-price-block">
 <span class="amaras-cat-card-price-label">от</span>
-<span class="amaras-cat-card-price-val" data-base-price="35000">35 000 ֏</span>
+<span class="amaras-cat-card-price-val" data-base-price="35000" data-private-base="35000">35 000 ֏</span>
 <span class="amaras-cat-card-price-unit">/ чел.</span>
 </div>
 <div class="amaras-card-actions"><button aria-label="Добавить в корзину" class="amaras-btn-cart" title="В корзину" type="button"><svg fill="none" height="15" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="15"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg><span class="amaras-btn-cart-text" data-i18n="btn_add_to_cart">В корзину</span></button><a class="amaras-cat-card-btn" data-i18n="btn_book_tour" href="https://wa.me/37499250525?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%82%D1%83%D1%80%3A%20%C2%AB%D0%98%D0%BD%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%BE%D0%B5%20%D0%BA%D0%BE%D0%BB%D1%8C%D1%86%D0%BE%C2%BB.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B0%D1%82%D1%8B%20%D0%B8%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B8." rel="noopener" target="_blank">Забронировать</a></div>
@@ -941,7 +972,7 @@
 <div class="amaras-cat-card-footer">
 <div class="amaras-cat-card-price-block">
 <span class="amaras-cat-card-price-label">от</span>
-<span class="amaras-cat-card-price-val" data-base-price="42000">42 000 ֏</span>
+<span class="amaras-cat-card-price-val" data-base-price="42000" data-private-base="42000">42 000 ֏</span>
 <span class="amaras-cat-card-price-unit">/ чел.</span>
 </div>
 <div class="amaras-card-actions"><button aria-label="Добавить в корзину" class="amaras-btn-cart" title="В корзину" type="button"><svg fill="none" height="15" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="15"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg><span class="amaras-btn-cart-text" data-i18n="btn_add_to_cart">В корзину</span></button><a class="amaras-cat-card-btn" data-i18n="btn_book_tour" href="https://wa.me/37499250525?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%82%D1%83%D1%80%3A%20%C2%AB%D0%98%D0%BD%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%A5%D0%BE%D1%80%20%D0%92%D0%B8%D1%80%D0%B0%D0%BF%20%D0%B8%20%D0%9D%D0%BE%D1%80%D0%B0%D0%B2%D0%B0%D0%BD%D0%BA%C2%BB.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B0%D1%82%D1%8B%20%D0%B8%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B8." rel="noopener" target="_blank">Забронировать</a></div>
@@ -973,7 +1004,7 @@
 <div class="amaras-cat-card-footer">
 <div class="amaras-cat-card-price-block">
 <span class="amaras-cat-card-price-label">от</span>
-<span class="amaras-cat-card-price-val" data-base-price="65000">65 000 ֏</span>
+<span class="amaras-cat-card-price-val" data-base-price="65000" data-private-base="65000">65 000 ֏</span>
 <span class="amaras-cat-card-price-unit">/ чел.</span>
 </div>
 <div class="amaras-card-actions"><button aria-label="Добавить в корзину" class="amaras-btn-cart" title="В корзину" type="button"><svg fill="none" height="15" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="15"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg><span class="amaras-btn-cart-text" data-i18n="btn_add_to_cart">В корзину</span></button><a class="amaras-cat-card-btn" data-i18n="btn_book_tour" href="https://wa.me/37499250525?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%82%D1%83%D1%80%3A%20%C2%AB%D0%98%D0%BD%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%A2%D0%B0%D1%82%D0%B5%D0%B2%20%D0%B8%20%D0%A5%D0%BD%D0%B4%D0%B7%D0%BE%D1%80%D0%B5%D1%81%D0%BA%C2%BB.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B0%D1%82%D1%8B%20%D0%B8%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B8." rel="noopener" target="_blank">Забронировать</a></div>
@@ -1005,7 +1036,7 @@
 <div class="amaras-cat-card-footer">
 <div class="amaras-cat-card-price-block">
 <span class="amaras-cat-card-price-label">от</span>
-<span class="amaras-cat-card-price-val" data-base-price="50000">50 000 ֏</span>
+<span class="amaras-cat-card-price-val" data-base-price="50000" data-private-base="50000">50 000 ֏</span>
 <span class="amaras-cat-card-price-unit">/ чел.</span>
 </div>
 <div class="amaras-card-actions"><button aria-label="Добавить в корзину" class="amaras-btn-cart" title="В корзину" type="button"><svg fill="none" height="15" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="15"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg><span class="amaras-btn-cart-text" data-i18n="btn_add_to_cart">В корзину</span></button><a class="amaras-cat-card-btn" data-i18n="btn_book_tour" href="https://wa.me/37499250525?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%82%D1%83%D1%80%3A%20%C2%AB%D0%98%D0%BD%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%9B%D0%BE%D1%80%D0%B8%20%D0%B8%20%D0%94%D0%B8%D0%BB%D0%B8%D0%B6%D0%B0%D0%BD%C2%BB.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B0%D1%82%D1%8B%20%D0%B8%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B8." rel="noopener" target="_blank">Забронировать</a></div>
@@ -1037,7 +1068,7 @@
 <div class="amaras-cat-card-footer">
 <div class="amaras-cat-card-price-block">
 <span class="amaras-cat-card-price-label">от</span>
-<span class="amaras-cat-card-price-val" data-base-price="30000">30 000 ֏</span>
+<span class="amaras-cat-card-price-val" data-base-price="30000" data-private-base="30000">30 000 ֏</span>
 <span class="amaras-cat-card-price-unit">/ чел.</span>
 </div>
 <div class="amaras-card-actions"><button aria-label="Добавить в корзину" class="amaras-btn-cart" title="В корзину" type="button"><svg fill="none" height="15" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="15"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg><span class="amaras-btn-cart-text" data-i18n="btn_add_to_cart">В корзину</span></button><a class="amaras-cat-card-btn" data-i18n="btn_book_tour" href="https://wa.me/37499250525?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%82%D1%83%D1%80%3A%20%C2%AB%D0%98%D0%BD%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%B0%D0%B2%D1%82%D0%BE%D1%80%D1%81%D0%BA%D0%B8%D0%B9%20%D1%82%D1%83%D1%80%C2%BB.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B0%D1%82%D1%8B%20%D0%B8%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B8." rel="noopener" target="_blank">Забронировать</a></div>
@@ -1950,7 +1981,7 @@ Please let me know vehicle availability and exact pricing. Thank you!`;
     updateSummary();
   });
   </script>
-\n
+
 
 
 
@@ -2028,5 +2059,6 @@ Please let me know vehicle availability and exact pricing. Thank you!`;
     })();
   </script>
 
+<script src="js/tours-stage2.js?v=1"></script>
 </body>
 </html>

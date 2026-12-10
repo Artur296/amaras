@@ -63,7 +63,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;family=Noto+Sans+Armenian:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
-<link href="css/custom.css?v=98" rel="stylesheet"/>
+<link href="css/custom.css?v=99" rel="stylesheet"/>
 </head>
 <body class="rebrand-body">
 <!-- Amaras Luxury Travel Preloader -->
@@ -520,8 +520,37 @@
 </div>
 </div>
 </div>
+<div class="amaras-group-schedule-bar" id="amarasGroupScheduleBar">
+  <div class="amaras-sched-dates-group">
+    <label class="amaras-sched-date-field">
+      <span id="groupDateFromLabel">С даты</span>
+      <input type="date" id="groupDateFrom" class="amaras-sched-date-input"/>
+    </label>
+    <label class="amaras-sched-date-field">
+      <span id="groupDateToLabel">По дату</span>
+      <input type="date" id="groupDateTo" class="amaras-sched-date-input"/>
+    </label>
+    <button type="button" id="groupClearDates" class="amaras-sched-clear-btn" style="display: none;">Сбросить</button>
+  </div>
+  <div class="amaras-sched-duration-chips" role="group" aria-label="Длительность">
+    <button type="button" class="amaras-sched-chip is-active" data-duration="all">Все</button>
+    <button type="button" class="amaras-sched-chip" data-duration="half">Полдня (4–6 ч.)</button>
+    <button type="button" class="amaras-sched-chip" data-duration="full">Полный день (7–14 ч.)</button>
+  </div>
+  <div class="amaras-sched-view-toggle" role="group" aria-label="Режим просмотра">
+    <button type="button" class="amaras-view-btn is-active" data-view="cards">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span class="amaras-view-btn-label">Карточки</span>
+    </button>
+    <button type="button" class="amaras-view-btn" data-view="schedule">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span class="amaras-view-btn-label">Недельный график</span>
+    </button>
+  </div>
+</div>
+<div class="amaras-weekly-schedule" id="amarasWeeklySchedule" style="display: none;"></div>
 <div class="amaras-cat-tours-grid">
-<div class="amaras-cat-tour-card" data-attractions="khor-virap noravank areni">
+<div class="amaras-cat-tour-card" data-attractions="khor-virap noravank areni" data-days="1,2,4,6,0" data-departure="09:00" data-duration-type="full">
 <div class="amaras-cat-card-thumb">
 <img alt="Хор Вирап, Нораванк и винный завод" class="amaras-cat-card-img" height="400" loading="lazy" src="assets/hero/tour-1-khorvirap.webp" width="600"/>
 <span class="amaras-cat-card-duration"><svg fill="none" height="12" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="12"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg> 8–9 ч.</span>
@@ -553,7 +582,7 @@
 </div>
 </div>
 </div>
-<div class="amaras-cat-tour-card" data-attractions="dilijan sevan">
+<div class="amaras-cat-tour-card" data-attractions="dilijan sevan" data-days="1,3,5,6,0" data-departure="09:30" data-duration-type="full">
 <div class="amaras-cat-card-thumb">
 <img alt="Озеро Севан, Севанаванк и курортный Дилижан" class="amaras-cat-card-img" height="400" loading="lazy" onerror="this.onerror=null;this.src='assets/hero/tour-2-sevan.jpg?v=3';" src="assets/hero/tour-2-sevan.webp?v=3" width="600"/>
 <span class="amaras-cat-card-duration"><svg fill="none" height="12" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="12"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg> 7–8 ч.</span>
@@ -585,7 +614,7 @@
 </div>
 </div>
 </div>
-<div class="amaras-cat-tour-card" data-attractions="garni geghard symphony-stones">
+<div class="amaras-cat-tour-card" data-attractions="garni geghard symphony-stones" data-days="1,2,3,4,5,6,0" data-departure="10:00" data-duration-type="half">
 <div class="amaras-cat-card-thumb">
 <img alt="Храм Гарни, монастырь Гегард и Симфония камней" class="amaras-cat-card-img" height="400" loading="lazy" src="assets/hero/tour-3-jeep.webp" width="600"/>
 <span class="amaras-cat-card-duration"><svg fill="none" height="12" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="12"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg> 5–6 ч.</span>
@@ -617,7 +646,7 @@
 </div>
 </div>
 </div>
-<div class="amaras-cat-tour-card" data-attractions="tatev">
+<div class="amaras-cat-tour-card" data-attractions="tatev" data-days="2,4,6,0" data-departure="08:00" data-duration-type="full">
 <div class="amaras-cat-card-thumb">
 <img alt="Крылья Татева, монастырь Татев и водопад Шаки" class="amaras-cat-card-img" height="400" loading="lazy" src="assets/armenia/card-attractions.jpg" width="600"/>
 <span class="amaras-cat-card-duration"><svg fill="none" height="12" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="12"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg> 13–14 ч.</span>
@@ -649,7 +678,7 @@
 </div>
 </div>
 </div>
-<div class="amaras-cat-tour-card" data-attractions="etchmiadzin">
+<div class="amaras-cat-tour-card" data-attractions="etchmiadzin" data-days="1,3,5,0" data-departure="10:00" data-duration-type="half">
 <div class="amaras-cat-card-thumb">
 <img alt="Эчмиадзин, храм Звартноц и музей святых реликвий" class="amaras-cat-card-img" height="400" loading="lazy" src="assets/hero/tour-1-khorvirap.webp" width="600"/>
 <span class="amaras-cat-card-duration"><svg fill="none" height="12" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="12"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg> 4–5 ч.</span>
@@ -681,7 +710,7 @@
 </div>
 </div>
 </div>
-<div class="amaras-cat-tour-card" data-attractions="dilijan">
+<div class="amaras-cat-tour-card" data-attractions="dilijan" data-days="2,4,5,6" data-departure="09:00" data-duration-type="full">
 <div class="amaras-cat-card-thumb">
 <img alt="Дилижан, озеро Парз, монастыри Агарцин и Гошаванк" class="amaras-cat-card-img" height="400" loading="lazy" onerror="this.onerror=null;this.src='assets/hero/tour-2-sevan.jpg?v=3';" src="assets/hero/tour-2-sevan.webp?v=3" width="600"/>
 <span class="amaras-cat-card-duration"><svg fill="none" height="12" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="12"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg> 8 ч.</span>
@@ -1354,5 +1383,6 @@
     })();
   </script>
 
+<script src="js/tours-stage2.js?v=1"></script>
 </body>
 </html>

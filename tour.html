@@ -1026,6 +1026,9 @@
             title: snapshot.title || matched.title,
             priceAmd: snapshot.priceAmd || matched.priceAmd,
             images: (matched.images && matched.images.length) ? matched.images : (snapshot.images || []),
+            departureTime: snapshot.departureTime || matched.departureTime,
+            preferredDate: snapshot.preferredDate || '',
+            preferredGuideLang: snapshot.preferredGuideLang || '',
             sourceUrl: snapshot.sourceUrl || 'tours-group.html'
           });
         }
@@ -1036,7 +1039,7 @@
       let adultsCount = 1;
       let childrenCount = 0;
       let infantsCount = 0;
-      let guideLang = ((window.currentLang || localStorage.getItem('amaras_preferred_lang') || 'RU').toUpperCase());
+      let guideLang = ((tour.preferredGuideLang || window.currentLang || localStorage.getItem('amaras_preferred_lang') || 'RU').toUpperCase());
       if (!['RU', 'ENG', 'HY'].includes(guideLang)) guideLang = 'RU';
       let routeMapInstance = null;
 
@@ -1699,9 +1702,13 @@
 
         const dateInp = document.getElementById('tourBookingDate');
         if (dateInp && !dateInp.value) {
-          const tomorrow = new Date(Date.now() + 86400000);
-          dateInp.value = tomorrow.toISOString().split('T')[0];
           dateInp.min = new Date().toISOString().split('T')[0];
+          if (tour.preferredDate && /^\d{4}-\d{2}-\d{2}$/.test(tour.preferredDate)) {
+            dateInp.value = tour.preferredDate;
+          } else {
+            const tomorrow = new Date(Date.now() + 86400000);
+            dateInp.value = tomorrow.toISOString().split('T')[0];
+          }
         }
 
         document.querySelectorAll('#tourGuideLangGroup .amaras-tour-lang-pill').forEach(pill => {
