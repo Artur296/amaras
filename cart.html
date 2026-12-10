@@ -72,7 +72,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Noto+Sans+Armenian:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link href="css/custom.css?v=98" rel="stylesheet" />
+  <link href="css/custom.css?v=105" rel="stylesheet" />
 </head>
 
 <body class="rebrand-body">
@@ -430,9 +430,12 @@
       </div>
     </div>
   </div>
-  <script src="js/translations.js?v=96"></script>
+  <script src="js/translations.js?v=99"></script>
   <script src="js/currency.js?v=95"></script>
   <script src="js/auth.js?v=1"></script>
+  <script src="js/global-search.js?v=1"></script>
+  <script src="js/payment-config.js?v=1"></script>
+  <script src="js/checkout-stage4.js?v=1"></script>
   <div class="w-dyn-list">
     <div class="w-dyn-items" role="list">
       <div class="w-dyn-item" role="listitem">
@@ -502,6 +505,13 @@
                 <span data-i18n="cart_total_guests">Всего участников:</span>
                 <strong id="cartSumGuestsCount">0</strong>
               </div>
+              <div class="amaras-cart-summary-row is-prepay" id="cartPrepayRow">
+                <span data-i18n="cart_prepay_label">Предоплата (100%):</span>
+                <strong id="cartPrepayAmount">0 ֏</strong>
+              </div>
+              <div class="amaras-cart-prepay-badge" data-i18n="cart_prepay_badge">
+                Полная онлайн-оплата • Мгновенное подтверждение
+              </div>
               <div class="amaras-cart-summary-row is-total">
                 <span data-i18n="cart_total_price">Итого к оплате:</span>
                 <strong id="cartSumTotalPrice">0 ֏</strong>
@@ -519,6 +529,10 @@
                 <input type="tel" id="cartInputPhone" class="amaras-cart-input" placeholder="+7 (999) 000-00-00" data-i18n-placeholder="cart_form_phone_placeholder" required />
               </div>
               <div class="amaras-cart-form-group">
+                <label for="cartInputEmail" class="amaras-cart-form-label" data-i18n="cart_form_email">Email для ваучера *</label>
+                <input type="email" id="cartInputEmail" class="amaras-cart-input" placeholder="you@example.com" data-i18n-placeholder="cart_form_email_ph" required />
+              </div>
+              <div class="amaras-cart-form-group">
                 <label for="cartInputDate" class="amaras-cart-form-label" data-i18n="cart_form_date">Желаемая дата первой поездки</label>
                 <input type="date" id="cartInputDate" class="amaras-cart-input" />
               </div>
@@ -528,12 +542,52 @@
               </div>
             </div>
 
-            <a href="https://wa.me/37499250525" target="_blank" rel="noopener" class="amaras-btn-checkout" id="btnCartCheckout">
-              <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.92.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>
-              <span data-i18n="cart_btn_checkout">Оформить бронирование в WhatsApp</span>
-            </a>
-            <div class="amaras-cart-note" data-i18n="cart_checkout_note">
-              ⚡ Менеджер моментально подтвердит бронь и согласует детали поездки.
+            <!-- 100% Online Payment Methods -->
+            <div class="amaras-cart-pay-methods-wrap">
+              <div class="amaras-cart-pay-title" data-i18n="cart_pay_method_title">Способ оплаты (100%)</div>
+              <div class="amaras-cart-pay-methods" id="cartPaymentMethods" role="radiogroup" aria-label="Способ оплаты">
+                <label class="amaras-pay-method-card" data-pay-method="apple_pay" onclick="selectCartPaymentMethod('apple_pay')">
+                  <input type="radio" name="cartPayMethod" value="apple_pay" />
+                  <img src="assets/pay_method_logo/apple-pay.svg" alt="Apple Pay" class="amaras-pay-method-logo is-apple" />
+                  <span class="amaras-pay-method-name" data-i18n="cart_pay_apple">Apple Pay</span>
+                </label>
+                <label class="amaras-pay-method-card" data-pay-method="google_pay" onclick="selectCartPaymentMethod('google_pay')">
+                  <input type="radio" name="cartPayMethod" value="google_pay" />
+                  <img src="assets/pay_method_logo/google-pay.svg" alt="Google Pay" class="amaras-pay-method-logo is-google" />
+                  <span class="amaras-pay-method-name" data-i18n="cart_pay_google">Google Pay</span>
+                </label>
+                <label class="amaras-pay-method-card is-selected" data-pay-method="card" onclick="selectCartPaymentMethod('card')">
+                  <input type="radio" name="cartPayMethod" value="card" checked />
+                  <div class="amaras-pay-method-card-icons">
+                    <img src="assets/pay_method_logo/arca.png" alt="ArCa" />
+                    <img src="assets/pay_method_logo/visa.svg" alt="Visa" />
+                    <img src="assets/pay_method_logo/mastercard.svg" alt="Mastercard" />
+                    <img src="assets/pay_method_logo/mir.svg" alt="МИР" />
+                  </div>
+                  <div class="amaras-pay-method-text">
+                    <span class="amaras-pay-method-name" data-i18n="cart_pay_card">Банковская карта 100%</span>
+                    <small data-i18n="cart_pay_card_sub">ArCa, Visa, Mastercard, МИР</small>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <button type="button" class="amaras-btn-pay-online is-card" id="btnCartPayOnline" onclick="processAmarasOnlineCheckout()">
+              <span data-i18n="cart_btn_pay_100">Оплатить 100% онлайн</span>
+            </button>
+
+            <div class="amaras-cart-secondary-actions">
+              <a href="https://wa.me/37499250525" target="_blank" rel="noopener" class="amaras-btn-checkout" id="btnCartCheckout">
+                <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.92.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>
+                <span data-i18n="cart_btn_checkout">Оформить бронирование в WhatsApp</span>
+              </a>
+              <a href="https://t.me/amarastour" target="_blank" rel="noopener" class="amaras-btn-tg-checkout" id="btnCartTelegram">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.56 8.16l-1.92 9.07c-.14.65-.53.81-1.07.51l-2.95-2.18-1.42 1.37c-.16.16-.29.29-.6.29l.21-3.01 5.48-4.95c.24-.21-.05-.33-.37-.12l-6.77 4.26-2.92-.91c-.63-.2-.64-.63.13-.94l11.41-4.4c.53-.19.99.13.82.91z"/></svg>
+                <span data-i18n="cart_btn_tg">Оформить в Telegram</span>
+              </a>
+            </div>
+            <div class="amaras-cart-note" data-i18n="cart_hosting_note">
+              Заказ мгновенно передаётся оператору и в панель управления.
             </div>
           </div>
 
@@ -543,6 +597,33 @@
 
     </div>
   </main>
+
+  <!-- Order Confirmation & Operator Dispatch Modal -->
+  <div class="amaras-modal-overlay" id="cartOrderSuccessModal" style="display: none;" onclick="if(event.target===this) closeCartOrderSuccessModal()">
+    <div class="amaras-transfer-modal-card amaras-order-ok-modal">
+      <button type="button" class="amaras-modal-close" onclick="closeCartOrderSuccessModal()" aria-label="Закрыть">✕</button>
+      <div class="amaras-order-ok-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#312F2F" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h3 class="amaras-modal-title" style="text-align:center;" data-i18n="cart_order_ok_title">Заказ успешно оформлен!</h3>
+      <p class="amaras-modal-sub" style="text-align:center;" data-i18n="cart_order_ok_sub">Номер заказа сохранён. Отправьте подтверждение оператору в 1 клик, чтобы мы сразу зафиксировали бронь:</p>
+      <div class="amaras-modal-badge-row" style="justify-content:center; margin-top:14px;">
+        <span class="amaras-modal-badge" id="orderSuccessId">AMR-000000</span>
+        <span class="amaras-modal-badge" id="orderSuccessMethod">Card (100%)</span>
+        <span class="amaras-modal-badge is-price" id="orderSuccessTotal">0 AMD (100%)</span>
+      </div>
+      <div class="amaras-modal-actions">
+        <a href="https://wa.me/37499250525" target="_blank" rel="noopener" class="amaras-btn-primary is-wa" id="orderSuccessWaBtn">
+          <span data-i18n="cart_order_send_wa">Отправить в WhatsApp</span>
+        </a>
+        <a href="https://t.me/amarastour" target="_blank" rel="noopener" class="amaras-btn-secondary" id="orderSuccessTgBtn">
+          <span data-i18n="cart_order_send_tg">Отправить в Telegram</span>
+        </a>
+        <button type="button" class="amaras-btn-secondary" onclick="copyAmarasOrderDetails()" data-i18n="cart_order_copy">Скопировать детали заказа</button>
+        <button type="button" class="amaras-btn-secondary" onclick="closeCartOrderSuccessModal()" data-i18n="cart_order_close">Готово</button>
+      </div>
+    </div>
+  </div>
 
 <div class="rebrand-section-footer" data-wf--rebrand-sectionfooter--variant="base">
                 <div class="rebrand-section-footer-top">

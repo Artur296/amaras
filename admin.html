@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Noto+Sans+Armenian:wght@400;500;600;700;800;900&display=swap"
     rel="stylesheet">
   <link href="css/gyg-style.css?v=3" rel="stylesheet" type="text/css" />
-  <link href="css/custom.css?v=96" rel="stylesheet" type="text/css" />
+  <link href="css/custom.css?v=105" rel="stylesheet" type="text/css" />
 </head>
 
 <body class="amaras-admin-body" data-lang="RU">
@@ -828,6 +828,46 @@
 
               </div>
             </div>
+            <div class="amaras-admin-metric-card">
+              <h3 style="font-size: 16px; margin: 0 0 14px 0; color: #FFFFFF;" data-i18n="adm_pay_title">Онлайн-оплата (100%) и доставка заказов</h3>
+              <form id="adminPaymentConfigForm" onsubmit="handleAdminPaymentConfigSubmit(event)" style="display:flex; flex-direction:column; gap:10px; font-size:13px;">
+                <div>
+                  <label class="amaras-admin-form-label" for="admPayEndpoint">API Endpoint URL (/api/create-order)</label>
+                  <input type="text" id="admPayEndpoint" class="amaras-admin-form-input" placeholder="/api/create-order" />
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                  <div>
+                    <label class="amaras-admin-form-label" for="admPayProvider">Эквайринг</label>
+                    <select id="admPayProvider" class="amaras-admin-form-select">
+                      <option value="arca">ArCa (Armenia)</option>
+                      <option value="ameriabank">Ameriabank</option>
+                      <option value="idbank">IDBank / Idram</option>
+                      <option value="stripe">Stripe</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="amaras-admin-form-label" for="admPayMerchantId">Merchant ID</label>
+                    <input type="text" id="admPayMerchantId" class="amaras-admin-form-input" placeholder="MERCHANT_ID" />
+                  </div>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:12px; padding:4px 0;">
+                  <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="admPayApple" checked /> Apple Pay</label>
+                  <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="admPayGoogle" checked /> Google Pay</label>
+                  <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="admPayCard" checked /> Карты (100%)</label>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                  <div>
+                    <label class="amaras-admin-form-label" for="admPayWa">WhatsApp оператора</label>
+                    <input type="text" id="admPayWa" class="amaras-admin-form-input" placeholder="37499250525" />
+                  </div>
+                  <div>
+                    <label class="amaras-admin-form-label" for="admPayTg">Telegram оператора</label>
+                    <input type="text" id="admPayTg" class="amaras-admin-form-input" placeholder="amarastour" />
+                  </div>
+                </div>
+                <button type="submit" class="amaras-admin-btn-primary" style="justify-content:center; margin-top:4px;" data-i18n="adm_pay_save">Сохранить настройки оплаты</button>
+              </form>
+            </div>
           </div>
         </section>
 
@@ -1623,7 +1663,8 @@
 
   <!-- Scripts -->
   <script src="js/currency.js"></script>
-  <script src="js/translations.js"></script>
+  <script src="js/translations.js?v=99"></script>
+  <script src="js/payment-config.js?v=1"></script>
   <script src="js/auth.js"></script>
 
   <!-- Admin Panel Controller Logic -->
@@ -3388,7 +3429,7 @@
             </td>
             <td>
               <div style="font-weight:600;">${o.serviceName}</div>
-              <div style="font-size:12px; color:#8C8888;">${o.category}</div>
+              <div style="font-size:12px; color:#8C8888;">${o.category}${o.paymentMethod ? ' • ' + (o.paymentMethod === 'apple_pay' ? 'Apple Pay' : (o.paymentMethod === 'google_pay' ? 'Google Pay' : 'Card 100%')) : ''}</div>
             </td>
             <td>${o.date}</td>
             <td>${o.guests} чел.</td>
@@ -3530,6 +3571,7 @@
           <div><strong>Телефон:</strong> <a href="tel:${o.clientPhone}" style="color:#C7FF32;">${o.clientPhone}</a></div>
           ${o.clientEmail ? `<div><strong>Email:</strong> ${o.clientEmail}</div>` : ''}
           <div><strong>Тур / Услуга:</strong> ${o.serviceName} (${o.category})</div>
+          ${o.paymentMethod ? `<div><strong>Оплата (100%):</strong> <span style="color:#C7FF32;">${o.paymentMethod === 'apple_pay' ? 'Apple Pay' : (o.paymentMethod === 'google_pay' ? 'Google Pay' : 'Карта (ArCa/Visa/MC/МИР)')}</span></div>` : ''}
           <div><strong>Дата поездки:</strong> ${o.date}</div>
           <div><strong>Количество участников:</strong> ${o.guests} чел.</div>
           <div><strong>Итоговая сумма:</strong> <span style="color:#C7FF32; font-weight:700;">${formatPrice(o.totalAmd)}</span></div>
@@ -4953,6 +4995,45 @@
       renderClients();
     };
 
+    function loadAdminPaymentConfigUI() {
+      if (typeof window.getAmarasPaymentConfig !== 'function') return;
+      const cfg = window.getAmarasPaymentConfig();
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+      const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = (v !== false); };
+      setVal('admPayEndpoint', cfg.endpointUrl);
+      setVal('admPayProvider', cfg.paymentProvider || 'arca');
+      setVal('admPayMerchantId', cfg.merchantId);
+      setChk('admPayApple', cfg.methods && cfg.methods.apple_pay);
+      setChk('admPayGoogle', cfg.methods && cfg.methods.google_pay);
+      setChk('admPayCard', cfg.methods && cfg.methods.card);
+      setVal('admPayWa', cfg.operator && cfg.operator.whatsappPhone);
+      setVal('admPayTg', cfg.operator && cfg.operator.telegramUsername);
+    }
+
+    function handleAdminPaymentConfigSubmit(e) {
+      if (e) e.preventDefault();
+      if (typeof window.saveAmarasPaymentConfig !== 'function') return;
+      const getVal = (id) => (document.getElementById(id) ? document.getElementById(id).value.trim() : '');
+      const getChk = (id) => (document.getElementById(id) ? Boolean(document.getElementById(id).checked) : true);
+      window.saveAmarasPaymentConfig({
+        prepaymentPercent: 100,
+        endpointUrl: getVal('admPayEndpoint'),
+        paymentProvider: getVal('admPayProvider') || 'arca',
+        merchantId: getVal('admPayMerchantId'),
+        methods: {
+          apple_pay: getChk('admPayApple'),
+          google_pay: getChk('admPayGoogle'),
+          card: getChk('admPayCard')
+        },
+        operator: {
+          whatsappPhone: getVal('admPayWa') || '37499250525',
+          telegramUsername: getVal('admPayTg') || 'amarastour',
+          email: 'info@amaras.am'
+        }
+      });
+      showAdminToast((window.AMARAS_I18N && window.AMARAS_I18N[window.currentLang || 'RU'] && window.AMARAS_I18N[window.currentLang || 'RU'].adm_pay_saved) || 'Настройки оплаты сохранены', 'success');
+    }
+
     function initAdminDashboard() {
       renderOverview();
       renderOrders();
@@ -4962,6 +5043,7 @@
       renderFleet();
       renderTransfers();
       renderClients();
+      loadAdminPaymentConfigUI();
     }
 
     // Initialize on load

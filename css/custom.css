@@ -15397,3 +15397,496 @@ a[href*="tawk.to"],
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   STAGE 4: 100% ONLINE CHECKOUT (Apple Pay / Google Pay), LODGING & GLOBAL SEARCH
+   ========================================================================== */
+
+/* Cart 100% Prepayment Banner & Apple/Google Pay Cards */
+.amaras-cart-summary-row.is-prepay strong {
+  color: #059669;
+  font-weight: 800;
+}
+
+.amaras-cart-prepay-badge {
+  background: rgba(199, 255, 50, 0.24);
+  border: 1px solid rgba(49, 47, 47, 0.14);
+  color: #312F2F;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.amaras-cart-pay-methods-wrap {
+  margin: 4px 0 14px 0;
+}
+
+.amaras-cart-pay-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #312F2F;
+  margin-bottom: 8px;
+}
+
+.amaras-cart-pay-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.amaras-pay-method-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #E5E7EB;
+  background: #F9FAFB;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition: all 0.2s ease;
+}
+
+.amaras-pay-method-card:hover {
+  border-color: #586EFF;
+  background: #FFFFFF;
+}
+
+.amaras-pay-method-card.is-selected {
+  border-color: #586EFF;
+  background: #EEF2FF;
+  box-shadow: 0 3px 12px rgba(88, 110, 255, 0.14);
+}
+
+.amaras-pay-method-card input[type="radio"] {
+  width: 17px;
+  height: 17px;
+  accent-color: #586EFF;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.amaras-pay-method-logo {
+  height: 22px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.amaras-pay-method-card-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.amaras-pay-method-card-icons img {
+  height: 16px;
+  width: auto;
+  object-fit: contain;
+}
+
+.amaras-pay-method-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.amaras-pay-method-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.amaras-pay-method-text small {
+  font-size: 11.5px;
+  color: #6B7280;
+}
+
+.amaras-btn-pay-online {
+  width: 100%;
+  min-height: 50px;
+  padding: 13px 18px;
+  border-radius: 999px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.amaras-btn-pay-online:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.amaras-btn-pay-online.is-card {
+  background: #586EFF;
+  color: #FFFFFF;
+  box-shadow: 0 6px 20px rgba(88, 110, 255, 0.35);
+}
+
+.amaras-btn-pay-online.is-apple {
+  background: #000000;
+  color: #FFFFFF;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+}
+
+.amaras-btn-pay-online.is-google {
+  background: #1F2937;
+  color: #FFFFFF;
+  box-shadow: 0 6px 20px rgba(31, 41, 55, 0.28);
+}
+
+.amaras-btn-pay-online:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.amaras-pay-btn-logo {
+  height: 20px;
+  width: auto;
+  object-fit: contain;
+}
+
+.amaras-pay-btn-logo.is-invert {
+  filter: brightness(0) invert(1);
+}
+
+.amaras-cart-secondary-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.amaras-cart-secondary-actions .amaras-btn-checkout,
+.amaras-btn-tg-checkout {
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  box-sizing: border-box;
+  touch-action: manipulation;
+}
+
+.amaras-btn-tg-checkout {
+  background: #0088CC;
+  color: #FFFFFF;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.amaras-btn-tg-checkout:hover {
+  background: #0077B5;
+  transform: translateY(-1px);
+}
+
+.amaras-cart-input.is-invalid {
+  border-color: #EF4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
+}
+
+.amaras-order-ok-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #C7FF32;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px auto;
+}
+
+/* Lodging Pages (Hotels & Apartments) */
+.amaras-ldg-filter-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 18px;
+  padding: 22px 24px;
+  margin-bottom: 28px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+}
+
+.amaras-ldg-dates-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.amaras-ldg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.amaras-ldg-lbl {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #4B5563;
+}
+
+.amaras-ldg-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1.5px solid #D1D5DB;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14.5px;
+  color: #1F2937;
+  background: #FFFFFF;
+  box-sizing: border-box;
+}
+
+.amaras-ldg-pills-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.amaras-ldg-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.amaras-ldg-pill {
+  min-height: 40px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(49, 47, 47, 0.14);
+  background: #F8FAFC;
+  color: #312F2F;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: all 0.2s ease;
+}
+
+.amaras-ldg-pill:hover {
+  border-color: #586EFF;
+  color: #586EFF;
+}
+
+.amaras-ldg-pill.is-active {
+  background: #312F2F;
+  border-color: #312F2F;
+  color: #C7FF32;
+}
+
+.amaras-ldg-count-row {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #586EFF;
+}
+
+.amaras-ldg-score {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(49, 47, 47, 0.88);
+  color: #C7FF32;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 8px;
+  backdrop-filter: blur(6px);
+}
+
+.amaras-ldg-card-pricing {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed #E5E7EB;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.amaras-ldg-night-row {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.amaras-ldg-night-price {
+  font-size: 19px;
+  font-weight: 900;
+  color: #1F2937;
+}
+
+.amaras-ldg-per-night {
+  font-size: 12.5px;
+  color: #6B7280;
+  font-weight: 600;
+}
+
+.amaras-ldg-total-row {
+  font-size: 12.5px;
+  color: #4B5563;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.amaras-ldg-total-price {
+  color: #586EFF;
+  font-weight: 800;
+}
+
+.amaras-ldg-card-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.amaras-ldg-btn-cart {
+  min-height: 44px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: none;
+  background: #C7FF32;
+  color: #1C1C1E;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.amaras-ldg-wa-btn {
+  min-height: 44px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: #25D366;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+
+/* Global Live Search Dropdown */
+.amaras-search-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: #262424;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  max-height: 360px;
+  overflow-y: auto;
+  z-index: 1200;
+  padding: 8px;
+}
+
+.amaras-search-dropdown.is-open {
+  display: block;
+}
+
+.amaras-gs-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #A39F9F;
+  padding: 6px 10px 4px;
+}
+
+.amaras-gs-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: #FFFFFF;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.amaras-gs-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.amaras-gs-cat {
+  font-size: 11px;
+  font-weight: 800;
+  background: rgba(199, 255, 50, 0.16);
+  color: #C7FF32;
+  padding: 3px 8px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.amaras-gs-title {
+  flex: 1;
+  font-size: 13.5px;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.amaras-gs-empty {
+  padding: 14px 12px;
+  font-size: 13px;
+  color: #A39F9F;
+  text-align: center;
+}
+
+/* Mobile Adaptation (Android & iOS) for Stage 4 */
+@media (max-width: 768px) {
+  .amaras-ldg-dates-row {
+    grid-template-columns: 1fr;
+  }
+
+  .amaras-ldg-input,
+  .amaras-cart-input,
+  .amaras-cart-textarea,
+  .amaras-search-input {
+    font-size: 16px !important;
+  }
+
+  .amaras-cart-secondary-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .amaras-transfer-modal-card.amaras-order-ok-modal {
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 480px) {
+  .amaras-ldg-filter-card {
+    padding: 16px;
+  }
+
+  .amaras-ldg-pill {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+}
