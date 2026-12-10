@@ -4819,9 +4819,9 @@ function hydrateAllLanguageMenus() {
       return '<button type="button" class="amaras-mobile-lang-item' + isAct + '" data-lang-choice="' + code + '" onclick="selectMobileLang(\'' + code + '\')">' +
         '<div class="amaras-mobile-lang-item-left">' +
           (LANG_FLAGS[code] || '') +
-          '<span>' + (LANG_FULL_NAMES[code] || code) + '</span>' +
+          '<span class="amaras-pop-code">' + (LANG_FULL_NAMES[code] || code) + '</span>' +
         '</div>' +
-        '<span class="amaras-mobile-lang-check">✓</span>' +
+        '<span class="amaras-pop-check" aria-hidden="true">✓</span>' +
       '</button>';
     }).join('');
   }

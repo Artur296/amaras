@@ -16321,6 +16321,32 @@ a[href*="tawk.to"],
   min-width: 176px;
 }
 
+.amaras-mobile-lang-item {
+  color: #FFFFFF !important;
+}
+
+.amaras-mobile-lang-item .amaras-pop-code,
+.amaras-mobile-lang-item-left span {
+  color: #FFFFFF !important;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.amaras-mobile-lang-item.is-active .amaras-pop-code,
+.amaras-mobile-lang-item.is-active .amaras-mobile-lang-item-left span {
+  color: #C7FF32 !important;
+}
+
+.amaras-mobile-lang-item .amaras-pop-check {
+  display: none;
+  color: #C7FF32 !important;
+  font-weight: 800;
+}
+
+.amaras-mobile-lang-item.is-active .amaras-pop-check {
+  display: inline-block;
+}
+
 .amaras-drawer-lang-tabs {
   display: flex;
   flex-wrap: wrap;
