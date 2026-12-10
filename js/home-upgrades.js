@@ -84,7 +84,7 @@
       }
     },
     'group-vs-private': {
-      img: 'assets/armenia/attr-garni.jpg',
+      img: 'assets/hero/tour-3-jeep.webp',
       ctaHref: 'tours-group.html',
       RU: {
         cat: 'Полезные советы',
@@ -188,7 +188,7 @@
       }
     },
     'tsaghkadzor-dilijan': {
-      img: 'assets/armenia/attr-geghard.jpg',
+      img: 'assets/armenia/cafe-panoramic.jpg',
       ctaHref: 'tours-packages.html',
       RU: {
         cat: 'Культура и праздники',
