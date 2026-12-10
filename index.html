@@ -74,7 +74,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Noto+Sans+Armenian:wght@400;500;600;700;800;900&display=swap"
     rel="stylesheet">
-  <link href="css/custom.css?v=106" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" />
+  <link href="css/custom.css?v=107" rel="stylesheet" />
 </head>
 
 <body class="rebrand-body">
@@ -518,7 +519,7 @@
       </div>
     </div>
   </div>
-  <script src="js/translations.js?v=102"></script>
+  <script src="js/translations.js?v=103"></script>
   <script src="js/currency.js?v=95"></script>
   <script src="js/auth.js?v=1"></script>
   <script src="js/global-search.js?v=2"></script>
@@ -1230,6 +1231,120 @@
                 </div>
               </div>
 
+              <!-- Accordion 6: Трансферы -->
+              <div class="amaras-cat-accordion-item" id="acc-transfers">
+                <div class="amaras-cat-accordion-header" onclick="toggleCatAccordion(this)" role="button" tabindex="0"
+                  aria-expanded="false">
+                  <div class="amaras-cat-acc-main">
+                    <div class="amaras-cat-acc-thumb">
+                      <img src="assets/fleet/alphard.jpg" alt="Трансферы" loading="lazy" />
+                    </div>
+                    <h3 class="amaras-cat-acc-title" data-i18n="tour_cat_6_title">Трансферы</h3>
+                  </div>
+                  <div class="amaras-cat-acc-chevron">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </div>
+                </div>
+                <div class="amaras-cat-accordion-body">
+                  <div class="amaras-cat-acc-content">
+                    <ul class="amaras-cat-acc-sublist">
+                      <li>
+                        <a href="transfers.html" class="amaras-cat-acc-subitem">
+                          <span data-i18n="tour_cat_6_item_1">Аэропорт Звартноц ↔ Ереван и регионы</span>
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                          </svg>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="transfers.html" class="amaras-cat-acc-subitem">
+                          <span data-i18n="tour_cat_6_item_2">Междугородние трансферы по Армении и в Грузию</span>
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                          </svg>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="transfers.html" class="amaras-cat-acc-subitem">
+                          <span data-i18n="tour_cat_6_item_3">Фиксированная цена, бесплатное детское кресло и ожидание</span>
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                          </svg>
+                        </a>
+                      </li>
+                    </ul>
+                    <div class="amaras-cat-acc-footer">
+                      <a href="transfers.html" class="amaras-cat-acc-view-btn">
+                        <span data-i18n="tour_cat_6_btn">Рассчитать трансфер →</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Accordion 7: Почасовая аренда авто с водителем -->
+              <div class="amaras-cat-accordion-item" id="acc-hourly">
+                <div class="amaras-cat-accordion-header" onclick="toggleCatAccordion(this)" role="button" tabindex="0"
+                  aria-expanded="false">
+                  <div class="amaras-cat-acc-main">
+                    <div class="amaras-cat-acc-thumb">
+                      <img src="assets/fleet/eclass.jpg" alt="Почасовая аренда авто" loading="lazy" />
+                    </div>
+                    <h3 class="amaras-cat-acc-title" data-i18n="tour_cat_7_title">Почасовая аренда авто с водителем</h3>
+                  </div>
+                  <div class="amaras-cat-acc-chevron">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </div>
+                </div>
+                <div class="amaras-cat-accordion-body">
+                  <div class="amaras-cat-acc-content">
+                    <ul class="amaras-cat-acc-sublist">
+                      <li>
+                        <a href="transfers.html#hourly" class="amaras-cat-acc-subitem">
+                          <span data-i18n="tour_cat_7_item_1">Поездки по Еревану или по всей Армении</span>
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                          </svg>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="fleet.html" class="amaras-cat-acc-subitem">
+                          <span data-i18n="tour_cat_7_item_2">3 класса авто: Стандарт, Комфорт, Премиум</span>
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                          </svg>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="transfers.html#hourly" class="amaras-cat-acc-subitem">
+                          <span data-i18n="tour_cat_7_item_3">Профессиональный водитель, топливо и парковка включены</span>
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                          </svg>
+                        </a>
+                      </li>
+                    </ul>
+                    <div class="amaras-cat-acc-footer">
+                      <a href="transfers.html#hourly" class="amaras-cat-acc-view-btn">
+                        <span data-i18n="tour_cat_7_btn">Выбрать авто и часы →</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
             </div>
           </div>
         </section>
@@ -1644,6 +1759,51 @@
                 </div>
               </div>
             </div>
+
+            <!-- Independent Review Platforms Strip (5.0) -->
+            <div class="amaras-rev-platforms" aria-label="Рейтинг на независимых площадках">
+              <a href="https://www.google.com/maps/search/Amaras+Tour+Yerevan" target="_blank" rel="noopener" class="amaras-rev-plat-card">
+                <span class="amaras-rev-plat-icon is-google" aria-hidden="true">G</span>
+                <div class="amaras-rev-plat-info">
+                  <div class="amaras-rev-plat-top">
+                    <strong>Google</strong>
+                    <span class="amaras-rev-plat-score">★ 5.0</span>
+                  </div>
+                  <span class="amaras-rev-plat-sub">500+ <span data-i18n="rev_plat_reviews">отзывов</span></span>
+                </div>
+              </a>
+              <a href="https://www.tripadvisor.com" target="_blank" rel="noopener" class="amaras-rev-plat-card">
+                <span class="amaras-rev-plat-icon is-ta" aria-hidden="true">TA</span>
+                <div class="amaras-rev-plat-info">
+                  <div class="amaras-rev-plat-top">
+                    <strong>Tripadvisor</strong>
+                    <span class="amaras-rev-plat-score">★ 5.0</span>
+                  </div>
+                  <span class="amaras-rev-plat-sub">350+ <span data-i18n="rev_plat_reviews">отзывов</span></span>
+                </div>
+              </a>
+              <a href="https://yandex.ru/maps" target="_blank" rel="noopener" class="amaras-rev-plat-card">
+                <span class="amaras-rev-plat-icon is-ya" aria-hidden="true">Я</span>
+                <div class="amaras-rev-plat-info">
+                  <div class="amaras-rev-plat-top">
+                    <strong>Yandex</strong>
+                    <span class="amaras-rev-plat-score">★ 5.0</span>
+                  </div>
+                  <span class="amaras-rev-plat-sub">420+ <span data-i18n="rev_plat_reviews">отзывов</span></span>
+                </div>
+              </a>
+              <a href="https://instagram.com/amarastour" target="_blank" rel="noopener" class="amaras-rev-plat-card">
+                <span class="amaras-rev-plat-icon is-ig" aria-hidden="true">IG</span>
+                <div class="amaras-rev-plat-info">
+                  <div class="amaras-rev-plat-top">
+                    <strong>Instagram</strong>
+                    <span class="amaras-rev-plat-score">★ 5.0</span>
+                  </div>
+                  <span class="amaras-rev-plat-sub">100% <span data-i18n="rev_plat_rec">рекомендуют</span></span>
+                </div>
+              </a>
+            </div>
+
 
             <div class="amaras-rev-carousel-wrapper">
               <div class="amaras-rev-track" id="amarasRevTrack">
@@ -3339,6 +3499,19 @@
                     ковроткачества, резьба хачкаров и тосты от чистого сердца.</p>
                 </div>
               </a>
+              <!-- Card 6: Памятка туриста -->
+              <a href="armenia-memo.html" id="memo"
+                class="rebrand-section-benefit-cards-card amaras-guide-card"
+                style="text-decoration: none; color: inherit; display: flex; flex-direction: column;">
+                <div class="amaras-guide-card-thumb">
+                  <img alt="Памятка туриста" class="amaras-guide-card-img" loading="lazy"
+                    src="assets/armenia/cafe-panoramic.jpg" width="600" height="400" />
+                </div>
+                <div class="rebrand-section-benefit-cards-card-content">
+                  <h3 class="headingh5" data-i18n="arm_card6_title">Памятка туриста</h3>
+                  <p class="loose body-2" data-i18n="arm_card6_desc">Визы, обмен валюты, погода по сезонам, связь, интернет и полезные советы перед поездкой в Армению.</p>
+                </div>
+              </a>
             </div>
             <div class="rebrand-section-benefit-navigationbutton"><svg class="svg-44" fill="none" viewbox="0 0 14 14"
                 width="100%" xmlns="http://www.w3.org/2000/svg">
@@ -4402,6 +4575,210 @@
           </div>
         </section>
 
+        <!-- ==========================================================================
+             TOP DESTINATIONS QUICK CHIPS (Туры по лучшим направлениям)
+             ========================================================================== -->
+        <section class="amaras-destinations-section" id="top-destinations">
+          <div class="amaras-home-wrap">
+            <div class="amaras-home-sec-head">
+              <span class="amaras-home-kicker" data-i18n="home_dest_badge">Быстрый выбор маршрута</span>
+              <h2 class="amaras-home-sec-title" data-i18n="home_dest_title">Туры по лучшим направлениям</h2>
+              <p class="amaras-home-sec-sub" data-i18n="home_dest_subtitle">Выберите знаковое место Армении — сразу откроем подходящие экскурсии и маршруты.</p>
+            </div>
+            <div class="amaras-dest-chips-grid">
+              <a href="tour.html?id=tour-m2" class="amaras-dest-chip" data-i18n="dest_khor_virap">Монастырь Хор Вирап</a>
+              <a href="tour.html?id=tour-m1" class="amaras-dest-chip" data-i18n="dest_garni">Храм Гарни</a>
+              <a href="tour.html?id=tour-m1" class="amaras-dest-chip" data-i18n="dest_geghard">Монастырь Гегард</a>
+              <a href="tour.html?id=tour-m3" class="amaras-dest-chip" data-i18n="dest_sevan">Озеро Севан</a>
+              <a href="tour.html?id=tour-m3" class="amaras-dest-chip" data-i18n="dest_dilijan">Дилижан</a>
+              <a href="tour.html?id=tour-m2" class="amaras-dest-chip" data-i18n="dest_noravank">Монастырь Нораванк</a>
+              <a href="tours-group-standard.html" class="amaras-dest-chip" data-i18n="dest_tatev">Монастырь Татев</a>
+              <a href="tours-group-mini.html" class="amaras-dest-chip" data-i18n="dest_zvartnots">Храм Звартноц</a>
+              <a href="tours-group-mini.html" class="amaras-dest-chip" data-i18n="dest_echmiadzin">Эчмиадзинский собор</a>
+              <a href="tour.html?id=tour-j2" class="amaras-dest-chip" data-i18n="dest_amberd">Крепость Амберд</a>
+              <a href="tours-group-standard.html" class="amaras-dest-chip" data-i18n="dest_gyumri">Гюмри</a>
+              <a href="tours-individual.html" class="amaras-dest-chip" data-i18n="dest_jermuk">Джермук</a>
+              <a href="tours-group.html" class="amaras-dest-chip" data-i18n="dest_tsaghkadzor">Цахкадзор</a>
+              <a href="tours-packages.html" class="amaras-dest-chip" data-i18n="dest_haghpat">Монастырь Ахпат</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================================================
+             ARMENIA TRAVEL BLOG SECTION (Блог о путешествиях в Армению)
+             ========================================================================== -->
+        <section class="amaras-blog-section" id="travel-blog">
+          <div class="amaras-home-wrap">
+            <div class="amaras-home-sec-head">
+              <span class="amaras-home-kicker" data-i18n="home_blog_badge">Журнал Amaras Tour</span>
+              <h2 class="amaras-home-sec-title" data-i18n="home_blog_title">Блог о путешествиях в Армению</h2>
+              <p class="amaras-home-sec-sub" data-i18n="home_blog_subtitle">Полезные гиды, советы по сезонам, маршруты и секреты армянской кухни от нашей команды.</p>
+            </div>
+            <div class="amaras-blog-grid">
+              <article class="amaras-blog-card" onclick="openAmarasBlogArticle('ararat-viewpoints')" role="button" tabindex="0">
+                <div class="amaras-blog-thumb">
+                  <img src="assets/hero/tour-1-khorvirap.webp" alt="Арарат" loading="lazy" width="600" height="360" />
+                  <span class="amaras-blog-cat" data-i18n="blog_cat_nature">Природа и маршруты</span>
+                </div>
+                <div class="amaras-blog-body">
+                  <div class="amaras-blog-meta">
+                    <span data-i18n="blog_1_time">4–5 мин.</span>
+                  </div>
+                  <h3 class="amaras-blog-title" data-i18n="blog_1_title">Арарат — символ Армении: лучшие смотровые точки и время для фото</h3>
+                  <p class="amaras-blog-excerpt" data-i18n="blog_1_excerpt">Где открывается самый чистый вид на библейскую гору: Хор Вирап, Каскад, Арка Чаренца и советы по свету.</p>
+                  <span class="amaras-blog-read" data-i18n="home_blog_read">Читать статью →</span>
+                </div>
+              </article>
+
+              <article class="amaras-blog-card" onclick="openAmarasBlogArticle('wine-routes')" role="button" tabindex="0">
+                <div class="amaras-blog-thumb">
+                  <img src="assets/armenia/fest-winedays.jpg" alt="Винные маршруты" loading="lazy" width="600" height="360" />
+                  <span class="amaras-blog-cat" data-i18n="blog_cat_gastro">Гастрономия и вино</span>
+                </div>
+                <div class="amaras-blog-body">
+                  <div class="amaras-blog-meta">
+                    <span data-i18n="blog_2_time">6–7 мин.</span>
+                  </div>
+                  <h3 class="amaras-blog-title" data-i18n="blog_2_title">Винные маршруты Армении: пещера Арени, винодельни и дегустации</h3>
+                  <p class="amaras-blog-excerpt" data-i18n="blog_2_excerpt">Как за один день увидеть древнейшую винодельню мира и попробовать лучшие автохтонные вина Вайоц Дзора.</p>
+                  <span class="amaras-blog-read" data-i18n="home_blog_read">Читать статью →</span>
+                </div>
+              </article>
+
+              <article class="amaras-blog-card" onclick="openAmarasBlogArticle('group-vs-private')" role="button" tabindex="0">
+                <div class="amaras-blog-thumb">
+                  <img src="assets/armenia/attr-garni.jpg" alt="Групповой или индивидуальный тур" loading="lazy" width="600" height="360" />
+                  <span class="amaras-blog-cat" data-i18n="blog_cat_tips">Полезные советы</span>
+                </div>
+                <div class="amaras-blog-body">
+                  <div class="amaras-blog-meta">
+                    <span data-i18n="blog_3_time">4 мин.</span>
+                  </div>
+                  <h3 class="amaras-blog-title" data-i18n="blog_3_title">Групповой или индивидуальный тур по Армении: что выбрать?</h3>
+                  <p class="amaras-blog-excerpt" data-i18n="blog_3_excerpt">Сравниваем форматы по бюджету, темпу, маршрутам и комфорту, чтобы поездка прошла идеально.</p>
+                  <span class="amaras-blog-read" data-i18n="home_blog_read">Читать статью →</span>
+                </div>
+              </article>
+
+              <article class="amaras-blog-card" onclick="openAmarasBlogArticle('armenian-cuisine')" role="button" tabindex="0">
+                <div class="amaras-blog-thumb">
+                  <img src="assets/armenia/dish-khorovats.jpg" alt="Армянская кухня" loading="lazy" width="600" height="360" />
+                  <span class="amaras-blog-cat" data-i18n="blog_cat_gastro">Гастрономия и вино</span>
+                </div>
+                <div class="amaras-blog-body">
+                  <div class="amaras-blog-meta">
+                    <span data-i18n="blog_4_time">5–6 мин.</span>
+                  </div>
+                  <h3 class="amaras-blog-title" data-i18n="blog_4_title">Армянская кухня: 10 блюд, которые обязательно стоит попробовать</h3>
+                  <p class="amaras-blog-excerpt" data-i18n="blog_4_excerpt">От сочного хороваца и долмы до севанского ишхана, хапамы и горячего лаваша прямо из тонира.</p>
+                  <span class="amaras-blog-read" data-i18n="home_blog_read">Читать статью →</span>
+                </div>
+              </article>
+
+              <article class="amaras-blog-card" onclick="openAmarasBlogArticle('lake-sevan')" role="button" tabindex="0">
+                <div class="amaras-blog-thumb">
+                  <img src="assets/hero/tour-2-sevan.webp" alt="Озеро Севан" loading="lazy" width="600" height="360" />
+                  <span class="amaras-blog-cat" data-i18n="blog_cat_nature">Природа и маршруты</span>
+                </div>
+                <div class="amaras-blog-body">
+                  <div class="amaras-blog-meta">
+                    <span data-i18n="blog_5_time">4–5 мин.</span>
+                  </div>
+                  <h3 class="amaras-blog-title" data-i18n="blog_5_title">Озеро Севан: чем заняться на высоте 1900 метров в любой сезон</h3>
+                  <p class="amaras-blog-excerpt" data-i18n="blog_5_excerpt">Монастырь Севанаванк, панорамы полуострова, свежая форель на берегу и сочетание с Дилижаном.</p>
+                  <span class="amaras-blog-read" data-i18n="home_blog_read">Читать статью →</span>
+                </div>
+              </article>
+
+              <article class="amaras-blog-card" onclick="openAmarasBlogArticle('tsaghkadzor-dilijan')" role="button" tabindex="0">
+                <div class="amaras-blog-thumb">
+                  <img src="assets/armenia/attr-geghard.jpg" alt="Цахкадзор и Дилижан" loading="lazy" width="600" height="360" />
+                  <span class="amaras-blog-cat" data-i18n="blog_cat_culture">Культура и праздники</span>
+                </div>
+                <div class="amaras-blog-body">
+                  <div class="amaras-blog-meta">
+                    <span data-i18n="blog_6_time">5 мин.</span>
+                  </div>
+                  <h3 class="amaras-blog-title" data-i18n="blog_6_title">Когда лучше ехать в Цахкадзор и Дилижан: гид по сезонам</h3>
+                  <p class="amaras-blog-excerpt" data-i18n="blog_6_excerpt">Зимние склоны и канатная дорога, летняя горная прохлада и золотая осень в лесах Тавуша.</p>
+                  <span class="amaras-blog-read" data-i18n="home_blog_read">Читать статью →</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Blog Reader Modal -->
+        <div class="amaras-blog-modal-overlay" id="amarasBlogModal" style="display: none;"
+          onclick="if(event.target===this) closeAmarasBlogModal()">
+          <div class="amaras-blog-modal-card" role="dialog" aria-modal="true" aria-labelledby="blogModalTitle">
+            <button type="button" class="amaras-blog-modal-close" onclick="closeAmarasBlogModal()" aria-label="Закрыть">✕</button>
+            <div class="amaras-blog-modal-hero">
+              <img id="blogModalImg" src="assets/hero/tour-1-khorvirap.webp" alt="" />
+              <div class="amaras-blog-modal-badges">
+                <span id="blogModalCat"></span>
+                <span id="blogModalTime"></span>
+              </div>
+            </div>
+            <div class="amaras-blog-modal-content">
+              <h3 id="blogModalTitle"></h3>
+              <div id="blogModalBody" class="amaras-blog-modal-body"></div>
+              <div class="amaras-blog-modal-footer">
+                <a id="blogModalCta" href="tours-group.html" class="amaras-blog-modal-cta">Смотреть тур →</a>
+                <button type="button" class="amaras-blog-modal-sec" onclick="closeAmarasBlogModal()" data-i18n="home_blog_close">Закрыть</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================================================
+             CONTACTS & YEREVAN OFFICE MAP SECTION
+             ========================================================================== -->
+        <section class="amaras-contacts-section" id="contacts">
+          <div class="amaras-home-wrap">
+            <div class="amaras-home-sec-head">
+              <span class="amaras-home-kicker" data-i18n="contacts_badge">Всегда на связи</span>
+              <h2 class="amaras-home-sec-title" data-i18n="contacts_title">Контакты и офис в Ереване</h2>
+              <p class="amaras-home-sec-sub" data-i18n="contacts_subtitle">Ответим за 5 минут в WhatsApp или Telegram, поможем составить маршрут и оформить бронирование.</p>
+            </div>
+            <div class="amaras-contacts-grid">
+              <div class="amaras-contacts-card">
+                <div class="amaras-contact-row">
+                  <span class="amaras-contact-lbl" data-i18n="contacts_addr_lbl">Адрес офиса</span>
+                  <strong class="amaras-contact-val" data-i18n="contacts_addr_val">Ереван, центр города (Армения)</strong>
+                </div>
+                <div class="amaras-contact-row">
+                  <span class="amaras-contact-lbl" data-i18n="contacts_phone_lbl">Телефон / WhatsApp</span>
+                  <a class="amaras-contact-val is-link" href="tel:+37499250525">+374 99 250 525</a>
+                </div>
+                <div class="amaras-contact-row">
+                  <span class="amaras-contact-lbl" data-i18n="contacts_hours_lbl">Режим работы</span>
+                  <strong class="amaras-contact-val" data-i18n="contacts_hours_val">Ежедневно, 09:00 – 21:00 (AMT)</strong>
+                </div>
+                <div class="amaras-contact-row">
+                  <span class="amaras-contact-lbl" data-i18n="contacts_email_lbl">Электронная почта</span>
+                  <a class="amaras-contact-val is-link" href="mailto:info@amaras.am">info@amaras.am</a>
+                </div>
+                <div class="amaras-contacts-actions">
+                  <a href="https://wa.me/37499250525" target="_blank" rel="noopener" class="amaras-help-btn is-wa">
+                    <span data-i18n="contacts_write_wa">Написать в WhatsApp</span>
+                  </a>
+                  <a href="https://t.me/amarastour" target="_blank" rel="noopener" class="amaras-help-btn is-tg">
+                    <span data-i18n="contacts_write_tg">Написать в Telegram</span>
+                  </a>
+                </div>
+              </div>
+              <div class="amaras-contacts-map-card">
+                <div id="amarasOfficeMap" class="amaras-office-map" aria-label="Карта офиса Amaras Tour в Ереване"></div>
+                <div class="amaras-office-map-bar">
+                  <span data-i18n="contacts_addr_val">Ереван, центр города (Армения)</span>
+                  <a href="https://www.google.com/maps/search/?api=1&query=40.1776,44.5126" target="_blank" rel="noopener" data-i18n="contacts_open_map">Открыть в Google Maps →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
       </div>
     </div>
   </div>
@@ -4515,6 +4892,7 @@
               </div>
               <div class="rebrand-section-footer-bottom-policy">
 <a class="body-2 color-content-primary-inversed" href="privacy.html" data-i18n="footer_privacy">Политика конфиденциальности</a>
+              <a class="body-2 color-content-primary-inversed" href="#" onclick="openCookieSettings(event)" data-i18n="footer_cookies">Настройки cookie</a>
 <a class="body-2 color-content-primary-inversed" href="terms.html" data-i18n="footer_terms">Условия бронирования</a>
 </div>
             </div>
@@ -5113,6 +5491,9 @@
     })();
   </script>
 
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/home-upgrades.js?v=1" defer></script>
+  <script src="js/cookie-consent.js?v=1" defer></script>
 </body>
 
 </html>

@@ -16299,3 +16299,660 @@ a[href*="tawk.to"],
   .amaras-tour-related-chips a { flex: 1 1 calc(50% - 10px); justify-content: center; text-align: center; }
 }
 
+
+/* ==========================================================================
+   Homepage Parity Upgrades: 7-Language Dropdown, Review Platforms,
+   Top Destinations, Travel Blog + Modal, Contacts + Map, Cookie Consent
+   ========================================================================== */
+
+/* 1. Unified 7-Language Compact Dropdown on Desktop & Mobile */
+.amaras-lang-switcher {
+  display: none !important;
+}
+
+.amaras-mobile-lang-wrapper {
+  display: inline-flex !important;
+  position: relative;
+}
+
+.amaras-mobile-lang-menu {
+  max-height: 360px;
+  overflow-y: auto;
+  min-width: 176px;
+}
+
+.amaras-drawer-lang-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.amaras-drawer-lang-tab {
+  min-height: 36px;
+  min-width: 44px;
+  padding: 6px 10px;
+}
+
+/* 2. Shared Homepage Section Wrapper */
+.amaras-home-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.amaras-home-sec-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 36px auto;
+}
+
+.amaras-home-kicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(88, 110, 255, 0.1);
+  color: #586EFF;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.amaras-home-sec-title {
+  margin: 0 0 10px 0;
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 900;
+  line-height: 1.18;
+  color: #312F2F;
+}
+
+.amaras-home-sec-sub {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: #5A5A66;
+}
+
+/* 3. Review Platform Badges Strip (5.0) */
+.amaras-rev-platforms {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0 28px 0;
+}
+
+.amaras-rev-plat-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #FFFFFF !important;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.amaras-rev-plat-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(199, 255, 50, 0.55);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.amaras-rev-plat-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 900;
+  color: #FFFFFF;
+}
+
+.amaras-rev-plat-icon.is-google { background: #4285F4; }
+.amaras-rev-plat-icon.is-ta { background: #00AA6C; }
+.amaras-rev-plat-icon.is-ya { background: #FC3F1D; }
+.amaras-rev-plat-icon.is-ig { background: linear-gradient(135deg, #F58529, #DD2A7B, #8134AF); }
+
+.amaras-rev-plat-info {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.amaras-rev-plat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.amaras-rev-plat-top strong {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.amaras-rev-plat-score {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #C7FF32;
+  color: #1F1F24;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.amaras-rev-plat-sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+/* 4. Top Destinations Quick Chips */
+.amaras-destinations-section {
+  padding: 72px 0;
+  background: #F7F8FC;
+}
+
+.amaras-dest-chips-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.amaras-dest-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid rgba(49, 47, 47, 0.12);
+  color: #312F2F !important;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.amaras-dest-chip:hover {
+  background: #586EFF;
+  border-color: #586EFF;
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+}
+
+/* 5. Travel Blog Section & Modal */
+.amaras-blog-section {
+  padding: 76px 0;
+  background: #FFFFFF;
+}
+
+.amaras-blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.amaras-blog-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid rgba(49, 47, 47, 0.08);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.amaras-blog-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(88, 110, 255, 0.35);
+  box-shadow: 0 18px 36px rgba(88, 110, 255, 0.12);
+}
+
+.amaras-blog-thumb {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #1E1E24;
+}
+
+.amaras-blog-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.amaras-blog-card:hover .amaras-blog-thumb img {
+  transform: scale(1.04);
+}
+
+.amaras-blog-cat {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(31, 31, 36, 0.84);
+  backdrop-filter: blur(6px);
+  color: #C7FF32;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.amaras-blog-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 20px;
+}
+
+.amaras-blog-meta {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #6B7280;
+  margin-bottom: 8px;
+}
+
+.amaras-blog-title {
+  margin: 0 0 10px 0;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #312F2F;
+}
+
+.amaras-blog-excerpt {
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #5A5A66;
+  flex: 1 1 auto;
+}
+
+.amaras-blog-read {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #586EFF;
+}
+
+/* Blog Reader Modal */
+.amaras-blog-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10020;
+  background: rgba(18, 18, 24, 0.72);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.amaras-blog-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 22px;
+  background: #FFFFFF;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
+}
+
+.amaras-blog-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(31, 31, 36, 0.8);
+  color: #FFFFFF;
+  font-size: 18px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.amaras-blog-modal-hero {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+}
+
+.amaras-blog-modal-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.amaras-blog-modal-badges {
+  position: absolute;
+  left: 20px;
+  bottom: 16px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.amaras-blog-modal-badges span {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(31, 31, 36, 0.85);
+  color: #C7FF32;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.amaras-blog-modal-content {
+  padding: 24px 28px 28px 28px;
+}
+
+.amaras-blog-modal-content h3 {
+  margin: 0 0 16px 0;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: #312F2F;
+}
+
+.amaras-blog-modal-body p {
+  margin: 0 0 14px 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #374151;
+}
+
+.amaras-blog-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.amaras-blog-modal-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: #586EFF;
+  color: #FFFFFF !important;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.amaras-blog-modal-sec {
+  min-height: 46px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(49, 47, 47, 0.16);
+  background: #F3F4F6;
+  color: #312F2F;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 6. Contacts & Yerevan Office Map */
+.amaras-contacts-section {
+  padding: 76px 0 84px 0;
+  background: #F7F8FC;
+}
+
+.amaras-contacts-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.amaras-contacts-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 28px;
+  border-radius: 20px;
+  background: #312F2F;
+  color: #FFFFFF;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.14);
+}
+
+.amaras-contact-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.amaras-contact-lbl {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.amaras-contact-val {
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFFFFF !important;
+  text-decoration: none;
+}
+
+.amaras-contact-val.is-link:hover {
+  color: #C7FF32 !important;
+}
+
+.amaras-contacts-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.amaras-contacts-actions .amaras-help-btn {
+  flex: 1 1 180px;
+}
+
+.amaras-contacts-map-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid rgba(49, 47, 47, 0.1);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
+}
+
+.amaras-office-map {
+  width: 100%;
+  min-height: 320px;
+  flex: 1 1 auto;
+  z-index: 1;
+}
+
+.amaras-office-pin-wrap {
+  background: transparent;
+  border: none;
+}
+
+.amaras-office-pin {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #312F2F;
+  color: #C7FF32;
+  border: 3px solid #586EFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 900;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.amaras-office-map-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  background: #FFFFFF;
+  border-top: 1px solid rgba(49, 47, 47, 0.08);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #4B5563;
+}
+
+.amaras-office-map-bar a {
+  color: #586EFF;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* 7. First-Visit Cookie Consent Banner */
+.amaras-cookie-banner {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 9990;
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 420px;
+  width: calc(100vw - 40px);
+  padding: 20px 22px;
+  border-radius: 20px;
+  background: rgba(31, 31, 36, 0.96);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.38);
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.amaras-cookie-banner.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.amaras-cookie-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.amaras-cookie-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.amaras-cookie-text {
+  margin: 0 0 8px 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.amaras-cookie-policy {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #C7FF32 !important;
+  text-decoration: underline;
+}
+
+.amaras-cookie-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.amaras-cookie-btn {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.amaras-cookie-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.amaras-cookie-accept {
+  background: #C7FF32;
+  color: #1F1F24;
+}
+
+.amaras-cookie-essential {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Tablet & Mobile Adaptation (Android / iOS) */
+@media (max-width: 991px) {
+  .amaras-rev-platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .amaras-blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .amaras-contacts-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 575px) {
+  .amaras-home-wrap { padding: 0 16px; }
+  .amaras-destinations-section,
+  .amaras-blog-section,
+  .amaras-contacts-section { padding: 48px 0; }
+  .amaras-rev-platforms { grid-template-columns: 1fr; }
+  .amaras-blog-grid { grid-template-columns: 1fr; }
+  .amaras-dest-chip { font-size: 13.5px; padding: 9px 15px; }
+  .amaras-blog-modal-hero { height: 180px; }
+  .amaras-blog-modal-content { padding: 18px 18px 22px 18px; }
+  .amaras-blog-modal-content h3 { font-size: 18.5px; }
+  .amaras-blog-modal-cta,
+  .amaras-blog-modal-sec { flex: 1 1 100%; }
+  .amaras-contacts-card { padding: 20px 18px; }
+  .amaras-office-map { min-height: 260px; }
+  .amaras-cookie-banner {
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-width: none;
+    padding: 16px;
+  }
+}
