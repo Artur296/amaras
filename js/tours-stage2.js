@@ -32,29 +32,46 @@
       min: 1,
       max: 3,
       mult: 1.0,
-      names: { RU: '1–3 чел.', ENG: '1–3 pax', HY: '1–3 անձ' }
+      names: { RU: '1–3 чел.', ENG: '1–3 pax', HY: '1–3 անձ' },
+      typeNames: { RU: 'Седан', ENG: 'Sedan', HY: 'Սեդան', FR: 'Berline', DE: 'Limousine', IT: 'Berlina', ES: 'Sedán' }
     },
     {
       id: 'minivan',
       min: 4,
       max: 6,
       mult: 1.35,
-      names: { RU: '4–6 чел.', ENG: '4–6 pax', HY: '4–6 անձ' }
+      names: { RU: '4–6 чел.', ENG: '4–6 pax', HY: '4–6 անձ' },
+      typeNames: { RU: 'Минивэн', ENG: 'Minivan', HY: 'Մինիվեն', FR: 'Minivan', DE: 'Minivan', IT: 'Minivan', ES: 'Minivan' }
     },
     {
       id: 'minibus',
       min: 7,
       max: 14,
       mult: 1.85,
-      names: { RU: '7–14 чел.', ENG: '7–14 pax', HY: '7–14 անձ' }
+      names: { RU: '7–14 чел.', ENG: '7–14 pax', HY: '7–14 անձ' },
+      typeNames: { RU: 'Микроавтобус', ENG: 'Minibus', HY: 'Միկրոավտոբուս', FR: 'Minibus', DE: 'Minibus', IT: 'Minibus', ES: 'Minibús' }
     },
     {
       id: 'bus',
       min: 15,
       max: 18,
       mult: 2.35,
-      names: { RU: '15–18 чел.', ENG: '15–18 pax', HY: '15–18 անձ' }
+      names: { RU: '15–18 чел.', ENG: '15–18 pax', HY: '15–18 անձ' },
+      typeNames: { RU: 'Автобус', ENG: 'Coach Bus', HY: 'Ավտոբուս', FR: 'Autocar', DE: 'Reisebus', IT: 'Autobus', ES: 'Autobús' }
     }
+  ];
+
+  var GUIDE_LANGUAGES = [
+    { code: 'HY', names: { RU: 'Армянский', ENG: 'Armenian', HY: 'Հայերեն', FR: 'Arménien', DE: 'Armenisch', IT: 'Armeno', ES: 'Armenio' } },
+    { code: 'ENG', names: { RU: 'Английский', ENG: 'English', HY: 'Անգլերեն', FR: 'Anglais', DE: 'Englisch', IT: 'Inglese', ES: 'Inglés' } },
+    { code: 'RU', names: { RU: 'Русский', ENG: 'Russian', HY: 'Ռուսերեն', FR: 'Russe', DE: 'Russisch', IT: 'Russo', ES: 'Ruso' } },
+    { code: 'FR', names: { RU: 'Французский', ENG: 'French', HY: 'Ֆրանսերեն', FR: 'Français', DE: 'Französisch', IT: 'Francese', ES: 'Francés' } },
+    { code: 'DE', names: { RU: 'Немецкий', ENG: 'German', HY: 'Գերմաներեն', FR: 'Allemand', DE: 'Deutsch', IT: 'Tedesco', ES: 'Alemán' } },
+    { code: 'NL', names: { RU: 'Голландский', ENG: 'Dutch', HY: 'Հոլանդերեն', FR: 'Néerlandais', DE: 'Niederländisch', IT: 'Olandese', ES: 'Neerlandés' } },
+    { code: 'ZH', names: { RU: 'Китайский', ENG: 'Chinese', HY: 'Չինարեն', FR: 'Chinois', DE: 'Chinesisch', IT: 'Cinese', ES: 'Chino' } },
+    { code: 'FA', names: { RU: 'Персидский', ENG: 'Persian', HY: 'Պարսկերեն', FR: 'Persan', DE: 'Persisch', IT: 'Persiano', ES: 'Persa' } },
+    { code: 'IT', names: { RU: 'Итальянский', ENG: 'Italian', HY: 'Իտալերեն', FR: 'Italien', DE: 'Italienisch', IT: 'Italiano', ES: 'Italiano' } },
+    { code: 'AR', names: { RU: 'Арабский', ENG: 'Arabic', HY: 'Արաբերեն', FR: 'Arabe', DE: 'Arabisch', IT: 'Arabo', ES: 'Árabe' } }
   ];
 
   var STAGE2_I18N = {
@@ -812,10 +829,53 @@
 
     function getGuideDisplay(guideCode, lang) {
       var s = getStrings(lang);
-      if (guideCode === 'RU') return s.guideRu;
-      if (guideCode === 'ENG') return s.guideEng;
-      if (guideCode === 'HY') return s.guideHy;
+      if (!guideCode || guideCode === 'none') return s.guideNone;
+      for (var i = 0; i < GUIDE_LANGUAGES.length; i++) {
+        if (GUIDE_LANGUAGES[i].code === guideCode) {
+          return GUIDE_LANGUAGES[i].names[lang] || GUIDE_LANGUAGES[i].names.ENG || GUIDE_LANGUAGES[i].names.RU;
+        }
+      }
       return s.guideNone;
+    }
+
+    // Create auto-vehicle type badge inside pax block + 10-language guide selector
+    var autoVehBadge = document.getElementById('indAutoVehicleBadge');
+    if (!autoVehBadge) {
+      var paxField = paxValEl ? paxValEl.closest('.amaras-ind-calc-group') : null;
+      if (paxField) {
+        autoVehBadge = document.createElement('div');
+        autoVehBadge.id = 'indAutoVehicleBadge';
+        autoVehBadge.className = 'amaras-ind-auto-veh-badge';
+        paxField.appendChild(autoVehBadge);
+      }
+    }
+
+    var guideSelect = document.getElementById('indCalcGuideSelect');
+    if (!guideSelect) {
+      var guidePillsWrap = guidePills.length ? guidePills[0].parentElement : null;
+      if (guidePillsWrap) {
+        guideSelect = document.createElement('select');
+        guideSelect.id = 'indCalcGuideSelect';
+        guideSelect.className = 'amaras-ind-guide-select';
+        guideSelect.setAttribute('aria-label', 'Язык гида');
+        guidePillsWrap.innerHTML = '';
+        guidePillsWrap.appendChild(guideSelect);
+        guideSelect.addEventListener('change', function () {
+          state.guide = guideSelect.value || 'none';
+          updateCalculatorUI();
+        });
+      }
+    }
+
+    function populateGuideSelect(lang, s) {
+      if (!guideSelect) return;
+      var html = '<option value="none">' + s.guideNone + '</option>';
+      GUIDE_LANGUAGES.forEach(function (g) {
+        var label = g.names[lang] || g.names.ENG || g.names.RU;
+        html += '<option value="' + g.code + '">' + label + '</option>';
+      });
+      guideSelect.innerHTML = html;
+      guideSelect.value = state.guide;
     }
 
     function updateCalculatorUI() {
@@ -836,21 +896,21 @@
       if (paxMinus) paxMinus.disabled = state.pax <= 1;
       if (paxPlus) paxPlus.disabled = state.pax >= 18;
 
+      var curTier = getTierForPax(state.pax);
+      var curVehType = (curTier.typeNames && (curTier.typeNames[lang] || curTier.typeNames.ENG)) || 'Sedan';
+      var curTierRange = (curTier.names && (curTier.names[lang] || curTier.names.ENG)) || (state.pax + ' ' + s.paxShort);
+      if (autoVehBadge) {
+        autoVehBadge.textContent = curVehType + ' (' + curTierRange + ')';
+      }
+
       classPills.forEach(function (pill) {
         var cId = pill.getAttribute('data-vclass') || 'standard';
         var cObj = getVehicleClassObj(cId);
         pill.classList.toggle('is-active', cId === state.vclass);
-        pill.textContent = cObj.names[lang] || cObj.names.RU;
+        pill.textContent = cObj.names[lang] || cObj.names.ENG || cObj.names.RU;
       });
 
-      guidePills.forEach(function (pill) {
-        var g = pill.getAttribute('data-guide') || 'none';
-        pill.classList.toggle('is-active', g === state.guide);
-        if (g === 'none') pill.textContent = s.guideNone;
-        else if (g === 'RU') pill.textContent = s.guideRu;
-        else if (g === 'ENG') pill.textContent = s.guideEng;
-        else if (g === 'HY') pill.textContent = s.guideHy;
-      });
+      populateGuideSelect(lang, s);
 
       if (guideNoteEl) {
         guideNoteEl.textContent = state.guide === 'none'
@@ -882,8 +942,9 @@
         }
 
         var gDisplay = getGuideDisplay(state.guide, lang);
-        var clsDisplay = res.vehicleClass.names[lang] || res.vehicleClass.names.RU;
-        var metaText = clsDisplay + ' (' + res.pax + ' ' + s.paxShort + ') • ' +
+        var clsDisplay = res.vehicleClass.names[lang] || res.vehicleClass.names.ENG || res.vehicleClass.names.RU;
+        var vTypeDisplay = (res.tier && res.tier.typeNames && (res.tier.typeNames[lang] || res.tier.typeNames.ENG)) || curVehType;
+        var metaText = vTypeDisplay + ' • ' + clsDisplay + ' (' + res.pax + ' ' + s.paxShort + ') • ' +
           (state.guide === 'none' ? s.guideNone : (s.guideLabelShort + ': ' + gDisplay));
         if (cfgPill) cfgPill.textContent = metaText;
 
@@ -894,6 +955,7 @@
           var tourTitle = titleEl ? titleEl.textContent.trim() : 'Индивидуальный тур';
           var waText = 'Здравствуйте! Хочу забронировать индивидуальный тур: «' + tourTitle + '».' +
             '\n• Участников: ' + res.pax + ' чел.' +
+            '\n• Тип авто: ' + ((res.tier && res.tier.typeNames && res.tier.typeNames.RU) || 'Седан') +
             '\n• Класс авто: ' + res.vehicleClass.names.RU +
             '\n• Гид: ' + (state.guide === 'none' ? 'Без гида' : getGuideDisplay(state.guide, 'RU')) +
             '\n• Стоимость за тур: ' + formatMoney(res.totalAmd) + ' (≈ ' + formatMoney(res.perPersonAmd) + ' / чел.)';
@@ -937,6 +999,9 @@
 
     global.addEventListener('amarasCurrencyChanged', updateCalculatorUI);
     global.addEventListener('amarasLanguageChanged', function () {
+      setTimeout(updateCalculatorUI, 30);
+    });
+    global.addEventListener('amarasLangChanged', function () {
       setTimeout(updateCalculatorUI, 30);
     });
     document.addEventListener('click', function (e) {

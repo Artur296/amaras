@@ -17042,3 +17042,375 @@ a[href*="tawk.to"],
     padding: 16px;
   }
 }
+
+/* ==========================================================================
+   Tour Catalogs Parity: 5 Inclusion Icons, Landmark Search & Chips,
+   Inline Quick-Book Drawer, Auto Vehicle Type, 10 Guide Languages, Packages
+   ========================================================================== */
+
+.amaras-cat-tour-card.is-qf-hidden {
+  display: none !important;
+}
+
+/* 5 Inclusion Advantage Icons Strip */
+.amaras-cat-inc-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 24px 0;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: #FFFFFF;
+  border: 1px solid rgba(49, 47, 47, 0.08);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+}
+
+.amaras-cat-inc-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 6px 8px;
+}
+
+.amaras-cat-inc-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(88, 110, 255, 0.09);
+  color: #586EFF;
+}
+
+.amaras-cat-inc-text {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #312F2F;
+}
+
+/* Landmark Search + Quick Chips Bar */
+.amaras-cat-quick-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0 0 26px 0;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: #FFFFFF;
+  border: 1px solid rgba(49, 47, 47, 0.08);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+}
+
+.amaras-cat-qf-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.amaras-cat-qf-search-wrap svg {
+  position: absolute;
+  left: 14px;
+  color: #6B7280;
+  pointer-events: none;
+}
+
+.amaras-cat-qf-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px 10px 42px;
+  border-radius: 12px;
+  border: 1px solid rgba(49, 47, 47, 0.14);
+  background: #F9FAFB;
+  color: #312F2F;
+  font-size: 14.5px;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.amaras-cat-qf-input:focus {
+  border-color: #586EFF;
+  background: #FFFFFF;
+}
+
+.amaras-cat-qf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.amaras-cat-qf-chip {
+  min-height: 38px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(49, 47, 47, 0.14);
+  background: #FFFFFF;
+  color: #312F2F;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.amaras-cat-qf-chip:hover {
+  border-color: #586EFF;
+  color: #586EFF;
+}
+
+.amaras-cat-qf-chip.is-active {
+  background: #586EFF;
+  border-color: #586EFF;
+  color: #FFFFFF;
+}
+
+/* Auto Vehicle Type Badge & 10-Language Guide Select (Individual Tours) */
+.amaras-ind-auto-veh-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(88, 110, 255, 0.1);
+  color: #485DE0;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.amaras-ind-guide-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(49, 47, 47, 0.16);
+  background: #FFFFFF;
+  color: #312F2F;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Inline Quick-Book Drawer on Group Cards */
+.amaras-qb-toggle-btn {
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(88, 110, 255, 0.35);
+  background: rgba(88, 110, 255, 0.08);
+  color: #485DE0;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.amaras-qb-toggle-btn:hover,
+.amaras-qb-toggle-btn.is-open {
+  background: #586EFF;
+  color: #FFFFFF;
+}
+
+.amaras-qb-drawer {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #F8F9FF;
+  border: 1px solid rgba(88, 110, 255, 0.2);
+}
+
+.amaras-qb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(49, 47, 47, 0.07);
+}
+
+.amaras-qb-row.is-select {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.amaras-qb-lbl {
+  font-size: 13px;
+  font-weight: 700;
+  color: #312F2F;
+}
+
+.amaras-qb-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.amaras-qb-stepper button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(49, 47, 47, 0.18);
+  background: #FFFFFF;
+  color: #312F2F;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.amaras-qb-stepper button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.amaras-qb-stepper span {
+  min-width: 22px;
+  text-align: center;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #312F2F;
+}
+
+.amaras-qb-select {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(49, 47, 47, 0.16);
+  background: #FFFFFF;
+  color: #312F2F;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.amaras-qb-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.amaras-qb-total-wrap {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  color: #6B7280;
+}
+
+.amaras-qb-total-wrap strong {
+  font-size: 17px;
+  font-weight: 900;
+  color: #312F2F;
+}
+
+.amaras-qb-add-btn {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+  background: #C7FF32;
+  color: #1F1F24;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.amaras-qb-add-btn.is-added {
+  background: #16A34A;
+  color: #FFFFFF;
+}
+
+/* Tour Packages Bar & ✓/✕ Checklist */
+.amaras-pkg-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0 0 28px 0;
+  padding: 20px;
+  border-radius: 18px;
+  background: #FFFFFF;
+  border: 1px solid rgba(49, 47, 47, 0.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+.amaras-pkg-controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+
+.amaras-pkg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.amaras-pkg-field label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #4B5563;
+}
+
+.amaras-pkg-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(49, 47, 47, 0.16);
+  background: #F9FAFB;
+  color: #312F2F;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.amaras-pkg-checklist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 14px 0;
+}
+
+.amaras-pkg-cl-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.amaras-pkg-cl-item.is-inc {
+  background: rgba(22, 163, 74, 0.1);
+  color: #15803D;
+}
+
+.amaras-pkg-cl-item.is-exc {
+  background: rgba(239, 68, 68, 0.08);
+  color: #B91C1C;
+}
+
+/* Tablet & Mobile Adaptation (Android / iOS) */
+@media (max-width: 991px) {
+  .amaras-cat-inc-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .amaras-pkg-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 575px) {
+  .amaras-cat-inc-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px; }
+  .amaras-cat-quick-filter,
+  .amaras-pkg-bar { padding: 16px 14px; }
+  .amaras-pkg-controls { grid-template-columns: 1fr; }
+  .amaras-cat-qf-input,
+  .amaras-ind-guide-select,
+  .amaras-qb-select,
+  .amaras-pkg-input { font-size: 16px !important; }
+  .amaras-qb-add-btn { width: 100%; }
+}
