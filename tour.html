@@ -1460,10 +1460,24 @@
             tap: true
           });
 
-          L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-            attribution: '&copy; OpenStreetMap &copy; CARTO',
-            maxZoom: 18
+          const primaryTiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+            maxZoom: 19
           }).addTo(routeMapInstance);
+
+          let fallbackTilesAdded = false;
+          let tileErrorCount = 0;
+          primaryTiles.on('tileerror', () => {
+            tileErrorCount += 1;
+            if (!fallbackTilesAdded && tileErrorCount >= 2 && routeMapInstance) {
+              fallbackTilesAdded = true;
+              routeMapInstance.removeLayer(primaryTiles);
+              L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{x}/{y}', {
+                attribution: 'Tiles &copy; Esri',
+                maxZoom: 18
+              }).addTo(routeMapInstance);
+            }
+          });
 
           const latLngs = uniqueWaypoints.map(p => p.coords);
           if (latLngs.length >= 2) {
