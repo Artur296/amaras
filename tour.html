@@ -75,7 +75,7 @@
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;family=Noto+Sans+Armenian:wght@400;500;600;700;800;900&amp;display=swap"
     rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" />
-  <link href="css/custom.css?v=96" rel="stylesheet" />
+  <link href="css/custom.css?v=97" rel="stylesheet" />
 </head>
 
 <body class="rebrand-body">
@@ -529,8 +529,7 @@
                 <polygon
                   points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
               </svg>
-              <strong id="tourDetailRating">4.9</strong>
-              <span id="tourDetailReviews" data-i18n="reviews_count_short">(120+ отзывов)</span>
+              <strong id="tourDetailRating">5.0</strong>
             </span>
             <span class="amaras-tour-meta-item">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -774,53 +773,6 @@
                 <p class="amaras-tour-text" id="tourWearText"></p>
               </div>
             </div>
-          </section>
-
-          <!-- Tour Reviews -->
-          <section class="amaras-tour-section" id="tourReviewsSection">
-            <div class="amaras-tour-reviews-head">
-              <div class="amaras-tour-reviews-title-wrap">
-                <h2 class="amaras-tour-section-title" id="tourReviewsTitle">Отзывы об экскурсии</h2>
-                <span class="amaras-tour-reviews-badge" id="tourReviewsAvgBadge">★ 5.0</span>
-              </div>
-              <button type="button" class="amaras-tour-leave-rev-btn" id="tourToggleReviewFormBtn">
-                <span id="tourToggleReviewFormLabel">Оставить отзыв</span>
-              </button>
-            </div>
-
-            <form class="amaras-tour-review-form" id="tourReviewForm" style="display: none;">
-              <div class="amaras-tour-rev-form-grid">
-                <div>
-                  <label for="tourRevName" id="tourRevNameLabel">Ваше имя *</label>
-                  <input type="text" id="tourRevName" class="amaras-tour-rev-input" required placeholder="Анна" />
-                </div>
-                <div>
-                  <label for="tourRevLocation" id="tourRevLocationLabel">Город / Страна</label>
-                  <input type="text" id="tourRevLocation" class="amaras-tour-rev-input" placeholder="Москва" />
-                </div>
-              </div>
-              <div class="amaras-tour-rev-stars-row">
-                <span id="tourRevRatingLabel">Оценка:</span>
-                <div class="amaras-tour-star-picker" id="tourRevStars" role="radiogroup" aria-label="Оценка">
-                  <button type="button" class="amaras-tour-star-btn is-active" data-val="1" aria-label="1">★</button>
-                  <button type="button" class="amaras-tour-star-btn is-active" data-val="2" aria-label="2">★</button>
-                  <button type="button" class="amaras-tour-star-btn is-active" data-val="3" aria-label="3">★</button>
-                  <button type="button" class="amaras-tour-star-btn is-active" data-val="4" aria-label="4">★</button>
-                  <button type="button" class="amaras-tour-star-btn is-active" data-val="5" aria-label="5">★</button>
-                </div>
-              </div>
-              <div>
-                <label for="tourRevText" id="tourRevTextLabel">Ваш отзыв *</label>
-                <textarea id="tourRevText" class="amaras-tour-rev-textarea" rows="3" required
-                  placeholder="Поделитесь впечатлениями о туре..."></textarea>
-              </div>
-              <div class="amaras-tour-rev-form-actions">
-                <button type="submit" class="amaras-tour-rev-submit-btn" id="tourRevSubmitBtn">Отправить отзыв</button>
-              </div>
-            </form>
-            <div class="amaras-tour-rev-success" id="tourRevSuccessMsg" style="display: none;"></div>
-
-            <div class="amaras-tour-reviews-grid" id="tourReviewsGrid"></div>
           </section>
         </div>
 
@@ -1086,7 +1038,6 @@
       let infantsCount = 0;
       let guideLang = ((window.currentLang || localStorage.getItem('amaras_preferred_lang') || 'RU').toUpperCase());
       if (!['RU', 'ENG', 'HY'].includes(guideLang)) guideLang = 'RU';
-      let selectedReviewRating = 5;
       let routeMapInstance = null;
 
       const basePrice = Number(tour.priceAmd || tour.price || 13000) || 13000;
@@ -1538,92 +1489,6 @@
         }
       }
 
-      function renderTourReviews() {
-        const grid = document.getElementById('tourReviewsGrid');
-        if (!grid) return;
-        const lang = getLang();
-
-        let userReviews = [];
-        try {
-          const raw = JSON.parse(localStorage.getItem('amaras_user_reviews') || '[]');
-          if (Array.isArray(raw)) userReviews = raw;
-        } catch (e) {}
-
-        const matchingUser = userReviews.filter(r => !r.tourId || r.tourId === tour.id);
-        const builtIn = typeof AMARAS_REVIEWS_DATA !== 'undefined' && Array.isArray(AMARAS_REVIEWS_DATA)
-          ? AMARAS_REVIEWS_DATA
-          : [];
-
-        const kwSource = ((tour.title || '') + ' ' + (tour.locations || '')).toLowerCase();
-        const keywords = kwSource.split(/[\s,→—-]+/).filter(w => w.length >= 4);
-
-        const matchedBuiltIn = builtIn.filter(r => {
-          const hay = ((r.tour || '') + ' ' + (r.paragraphs || []).join(' ')).toLowerCase();
-          return keywords.some(k => hay.includes(k));
-        });
-
-        const selectedBuiltIn = matchedBuiltIn.slice(0, 4);
-        if (selectedBuiltIn.length < 4) {
-          builtIn.forEach(r => {
-            if (selectedBuiltIn.length < 4 && !selectedBuiltIn.includes(r)) {
-              selectedBuiltIn.push(r);
-            }
-          });
-        }
-
-        const readMoreLabel = lang === 'ENG' ? 'Read more' : (lang === 'HY' ? 'Կարդալ ավելին' : 'Развернуть');
-
-        const userCards = matchingUser.map(r => {
-          const stars = '★'.repeat(Math.max(1, Math.min(5, Number(r.rating) || 5)));
-          return '<article class="amaras-tour-rev-card is-user">' +
-            '<div class="amaras-tour-rev-top">' +
-              '<div class="amaras-tour-rev-avatar">' + escHtml((r.author || 'A')[0].toUpperCase()) + '</div>' +
-              '<div>' +
-                '<div class="amaras-tour-rev-author">' + escHtml(r.author) + '</div>' +
-                '<div class="amaras-tour-rev-sub">' + escHtml([r.location, r.date].filter(Boolean).join(' • ')) + '</div>' +
-              '</div>' +
-              '<div class="amaras-tour-rev-stars">' + stars + '</div>' +
-            '</div>' +
-            '<p class="amaras-tour-rev-body">' + escHtml(r.text) + '</p>' +
-          '</article>';
-        });
-
-        const builtInCards = selectedBuiltIn.map(r => {
-          const preview = (r.paragraphs || []).join(' ');
-          const truncated = preview.length > 220 ? preview.slice(0, 217) + '...' : preview;
-          return '<article class="amaras-tour-rev-card is-clickable" data-rev-idx="' + r.index + '" tabindex="0" role="button">' +
-            '<div class="amaras-tour-rev-top">' +
-              '<div class="amaras-tour-rev-avatar">' + escHtml((r.author || 'A')[0].toUpperCase()) + '</div>' +
-              '<div>' +
-                '<div class="amaras-tour-rev-author">' + escHtml(r.author) + '</div>' +
-                '<div class="amaras-tour-rev-sub">' + escHtml([r.location, r.date].filter(Boolean).join(' • ')) + '</div>' +
-              '</div>' +
-              '<div class="amaras-tour-rev-stars">★★★★★</div>' +
-            '</div>' +
-            '<p class="amaras-tour-rev-body">' + escHtml(truncated) + '</p>' +
-            (preview.length > 220 ? '<span class="amaras-tour-rev-more">' + escHtml(readMoreLabel) + '</span>' : '') +
-          '</article>';
-        });
-
-        grid.innerHTML = userCards.concat(builtInCards).join('');
-
-        grid.querySelectorAll('.amaras-tour-rev-card.is-clickable').forEach(card => {
-          const openFn = () => {
-            const idx = parseInt(card.getAttribute('data-rev-idx'), 10);
-            if (typeof window.openAmarasReviewModal === 'function') {
-              window.openAmarasReviewModal(idx);
-            }
-          };
-          card.addEventListener('click', openFn);
-          card.addEventListener('keydown', e => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              openFn();
-            }
-          });
-        });
-      }
-
       function renderSimilarTours() {
         const grid = document.getElementById('tourSimilarGrid');
         const sec = document.getElementById('tourSimilarSection');
@@ -1720,8 +1585,7 @@
         document.getElementById('tourFactDeparture').textContent = dep;
         document.getElementById('tourDetailRoute').textContent = route;
 
-        if (tour.rating) document.getElementById('tourDetailRating').textContent = tour.rating;
-        if (tour.reviews) document.getElementById('tourDetailReviews').textContent = tour.reviews;
+        document.getElementById('tourDetailRating').textContent = '5.0';
 
         const shortDesc = tour.shortDescription || tour.desc || '';
         const fullDesc = tour.fullDescription || '';
@@ -1964,13 +1828,6 @@
             note: 'Бесплатная отмена за 24 часа. Поддержка 24/7.',
             share: 'Поделиться',
             gmaps: 'Открыть в Google Maps',
-            revTitle: 'Отзывы об экскурсии',
-            leaveRev: 'Оставить отзыв',
-            revName: 'Ваше имя *',
-            revLoc: 'Город / Страна',
-            revRating: 'Оценка:',
-            revText: 'Ваш отзыв *',
-            revSubmit: 'Отправить отзыв',
             similar: 'Вам также может понравиться',
             mobileBtn: 'Выбрать дату'
           },
@@ -2018,13 +1875,6 @@
             note: 'Free cancellation up to 24 hours in advance. 24/7 support.',
             share: 'Share',
             gmaps: 'Open in Google Maps',
-            revTitle: 'Tour reviews',
-            leaveRev: 'Write a review',
-            revName: 'Your name *',
-            revLoc: 'City / Country',
-            revRating: 'Rating:',
-            revText: 'Your review *',
-            revSubmit: 'Submit review',
             similar: 'You may also like',
             mobileBtn: 'Select date'
           },
@@ -2072,13 +1922,6 @@
             note: 'Անվճար չեղարկում 24 ժամ առաջ: Աջակցություն 24/7:',
             share: 'Կիսվել',
             gmaps: 'Բացել Google Maps-ում',
-            revTitle: 'Կարծիքներ տուրի մասին',
-            leaveRev: 'Թողնել կարծիք',
-            revName: 'Ձեր անունը *',
-            revLoc: 'Քաղաք / Երկիր',
-            revRating: 'Գնահատական՝',
-            revText: 'Ձեր կարծիքը *',
-            revSubmit: 'Ուղարկել կարծիքը',
             similar: 'Ձեզ կարող է դուր գալ նաև',
             mobileBtn: 'Ընտրել օրը'
           }
@@ -2118,19 +1961,11 @@
         document.getElementById('tourBookingNote').textContent = l.note;
         document.getElementById('tourShareCopyLabel').textContent = l.share;
         document.getElementById('tourGoogleMapsLabel').textContent = l.gmaps;
-        document.getElementById('tourReviewsTitle').textContent = l.revTitle;
-        document.getElementById('tourToggleReviewFormLabel').textContent = l.leaveRev;
-        document.getElementById('tourRevNameLabel').textContent = l.revName;
-        document.getElementById('tourRevLocationLabel').textContent = l.revLoc;
-        document.getElementById('tourRevRatingLabel').textContent = l.revRating;
-        document.getElementById('tourRevTextLabel').textContent = l.revText;
-        document.getElementById('tourRevSubmitBtn').textContent = l.revSubmit;
         document.getElementById('tourSimilarTitle').textContent = l.similar;
         document.getElementById('tourMobileBarBtn').textContent = l.mobileBtn;
 
         renderRouteMapAndTimeline();
         renderSimilarTours();
-        renderTourReviews();
         updateTotalAndLinks();
       }
 
@@ -2199,68 +2034,6 @@
           } catch (e) {}
         }
       });
-
-      // Review form toggle & submission
-      const revForm = document.getElementById('tourReviewForm');
-      const toggleRevBtn = document.getElementById('tourToggleReviewFormBtn');
-      if (toggleRevBtn && revForm) {
-        toggleRevBtn.addEventListener('click', function () {
-          const isHidden = revForm.style.display === 'none' || !revForm.style.display;
-          revForm.style.display = isHidden ? 'block' : 'none';
-          const msg = document.getElementById('tourRevSuccessMsg');
-          if (msg) msg.style.display = 'none';
-        });
-      }
-
-      document.querySelectorAll('#tourRevStars .amaras-tour-star-btn').forEach(starBtn => {
-        starBtn.addEventListener('click', function () {
-          selectedReviewRating = parseInt(this.getAttribute('data-val'), 10) || 5;
-          document.querySelectorAll('#tourRevStars .amaras-tour-star-btn').forEach(b => {
-            b.classList.toggle('is-active', parseInt(b.getAttribute('data-val'), 10) <= selectedReviewRating);
-          });
-        });
-      });
-
-      if (revForm) {
-        revForm.addEventListener('submit', function (e) {
-          e.preventDefault();
-          const author = (document.getElementById('tourRevName').value || '').trim();
-          const location = (document.getElementById('tourRevLocation').value || '').trim();
-          const text = (document.getElementById('tourRevText').value || '').trim();
-          if (!author || !text) return;
-
-          const newRev = {
-            tourId: tour.id || '',
-            tourTitle: tour.title || '',
-            author: author,
-            location: location,
-            rating: selectedReviewRating,
-            text: text,
-            date: new Date().toISOString().split('T')[0]
-          };
-
-          try {
-            const list = JSON.parse(localStorage.getItem('amaras_user_reviews') || '[]');
-            list.unshift(newRev);
-            localStorage.setItem('amaras_user_reviews', JSON.stringify(list));
-          } catch (err) {}
-
-          revForm.reset();
-          selectedReviewRating = 5;
-          document.querySelectorAll('#tourRevStars .amaras-tour-star-btn').forEach(b => b.classList.add('is-active'));
-          revForm.style.display = 'none';
-
-          const msgEl = document.getElementById('tourRevSuccessMsg');
-          if (msgEl) {
-            const lang = getLang();
-            msgEl.textContent = lang === 'ENG'
-              ? 'Thank you! Your review has been published.'
-              : (lang === 'HY' ? 'Շնորհակալություն։ Ձեր կարծիքը հրապարակվեց։' : 'Спасибо! Ваш отзыв добавлен.');
-            msgEl.style.display = 'block';
-          }
-          renderTourReviews();
-        });
-      }
 
       // Mobile sticky bottom bar
       const mobileBarBtn = document.getElementById('tourMobileBarBtn');
@@ -2335,11 +2108,6 @@
 
       renderTour();
       applyTourPageLabels();
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', renderTourReviews);
-      } else {
-        setTimeout(renderTourReviews, 0);
-      }
     })();
   </script>
 

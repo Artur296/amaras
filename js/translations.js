@@ -585,7 +585,7 @@ const AMARAS_I18N = {
     "rev_subtitle": "Искренние впечатления путешественников, открывших для себя Армению вместе с нашими гидами и водителями.",
     "rev_title": "Что говорят о поездках с AMARAS",
     "reviews_count": "отзывов",
-    "reviews_count_short": "отзыва",
+    "reviews_count_short": "(120+ отзывов)",
     "search_label": "Поиск",
     "search_placeholder": "Поиск туров, достопримечательностей, направлений...",
     "srv_guide_desc": "Лицензированный гид на вашем языке, увлекательные легенды и факты",
@@ -1643,7 +1643,7 @@ const AMARAS_I18N = {
     "rev_subtitle": "Genuine impressions of travelers who discovered Armenia with our guides and drivers.",
     "rev_title": "What travelers say about trips with AMARAS",
     "reviews_count": "reviews",
-    "reviews_count_short": "reviews",
+    "reviews_count_short": "(120+ reviews)",
     "search_label": "Search",
     "search_placeholder": "Search tours, attractions, destinations...",
     "srv_guide_desc": "Licensed guide fluent in your language, engaging stories and deep facts",
@@ -2701,7 +2701,7 @@ const AMARAS_I18N = {
     "rev_subtitle": "Ճանապարհորդների անկեղծ տպավորությունները, ովքեր բացահայտեցին Հայաստանը մեր գիդերի և վարորդների հետ:",
     "rev_title": "Ինչ են ասում AMARAS-ի հետ ճանապարհորդությունների մասին",
     "reviews_count": "կարծիք",
-    "reviews_count_short": "կարծիք",
+    "reviews_count_short": "(120+ կարծիք)",
     "search_label": "Որոնում",
     "search_placeholder": "Որոնել տուրեր, տեսարժան վայրեր, ուղղություններ...",
     "srv_guide_desc": "Լիցենզավորված գիդ Ձեր լեզվով, պատմական փաստեր և հետաքրքիր պատմություններ",
@@ -4574,7 +4574,7 @@ document.addEventListener('click', (e) => {
   const image = imgEl ? (imgEl.getAttribute('src') || 'assets/hero/tour-1-khorvirap.webp') : 'assets/hero/tour-1-khorvirap.webp';
   const duration = durEl ? durEl.textContent.trim() : '8–9 ч.';
   const route = routeEl ? routeEl.textContent.trim() : 'Ереван';
-  const rating = ratingEl ? ratingEl.textContent.trim() : '4.9';
+  const rating = '5.0';
   const reviews = reviewsEl ? reviewsEl.textContent.trim() : '';
 
   let tourId = card.getAttribute('data-tour-id') || '';
