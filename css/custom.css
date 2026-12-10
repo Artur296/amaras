@@ -14626,3 +14626,774 @@ a[href*="tawk.to"],
     padding: 0 10px;
   }
 }
+
+/* ==========================================================================
+   STAGE 3: TRANSPORT UPGRADES (Mode Switcher, Search, Round-trip, Hourly, FAQ)
+   ========================================================================== */
+
+/* Mode Switcher Bar */
+.amaras-tr-mode-switch {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 28px auto;
+  max-width: 680px;
+  background: #FFFFFF;
+  padding: 6px;
+  border-radius: 16px;
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+}
+
+.amaras-tr-mode-btn {
+  flex: 1;
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  color: #4B5563;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: all 0.2s ease;
+}
+
+.amaras-tr-mode-btn:hover {
+  color: #312F2F;
+  background: #F3F4F6;
+}
+
+.amaras-tr-mode-btn.is-active {
+  background: #312F2F;
+  color: #C7FF32;
+  box-shadow: 0 4px 14px rgba(49, 47, 47, 0.22);
+}
+
+/* One-way vs Round-trip Switch */
+.amaras-tr-trip-switch {
+  display: inline-flex;
+  justify-content: center;
+  gap: 6px;
+  background: #F3F4F6;
+  padding: 4px;
+  border-radius: 12px;
+  margin: 0 auto 18px auto;
+}
+
+.amaras-transfer-calc-card .amaras-tr-trip-switch {
+  display: flex;
+  max-width: 420px;
+}
+
+.amaras-tr-trip-btn {
+  flex: 1;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #4B5563;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: all 0.2s ease;
+}
+
+.amaras-tr-trip-btn.is-active {
+  background: #586EFF;
+  color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(88, 110, 255, 0.28);
+}
+
+/* Quick Destination Search */
+.amaras-tr-search-wrap {
+  margin-bottom: 18px;
+}
+
+.amaras-tr-search-input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.amaras-tr-search-input-box svg {
+  position: absolute;
+  left: 14px;
+  color: #6B7280;
+  pointer-events: none;
+}
+
+.amaras-tr-search-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px 10px 42px;
+  border: 1.5px solid #E5E7EB;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #1F2937;
+  background: #F9FAFB;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.amaras-tr-search-input:focus {
+  outline: none;
+  border-color: #586EFF;
+  background: #FFFFFF;
+}
+
+.amaras-tr-search-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.amaras-tr-search-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #EEF2FF;
+  border: 1px solid rgba(88, 110, 255, 0.22);
+  border-radius: 10px;
+  padding: 4px 8px 4px 10px;
+  font-size: 13px;
+}
+
+.amaras-tr-search-chip-name {
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.amaras-tr-search-chip-btn {
+  min-height: 30px;
+  padding: 3px 8px;
+  border: 1px solid rgba(49, 47, 47, 0.16);
+  border-radius: 7px;
+  background: #FFFFFF;
+  color: #312F2F;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.amaras-tr-search-chip-btn.is-to {
+  background: #586EFF;
+  border-color: #586EFF;
+  color: #FFFFFF;
+}
+
+/* Custom Route Box */
+.amaras-tr-custom-wrap {
+  margin-top: 16px;
+}
+
+.amaras-tr-custom-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1.5px solid #586EFF;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14.5px;
+  color: #1F2937;
+  background: #FFFFFF;
+  box-sizing: border-box;
+}
+
+/* Free Checkboxes Row (Child seat & Meet & greet) */
+.amaras-tr-options-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  justify-content: center;
+}
+
+.amaras-tr-check-pill {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 11px;
+  border: 1px solid #E5E7EB;
+  background: #F9FAFB;
+  cursor: pointer;
+  user-select: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1F2937;
+  box-sizing: border-box;
+  touch-action: manipulation;
+}
+
+.amaras-tr-check-pill input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #586EFF;
+  cursor: pointer;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.amaras-tr-free-tag {
+  background: rgba(199, 255, 50, 0.35);
+  color: #312F2F;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* 3-Class Badge & Round-trip Badge inside Transfer Cards */
+.amaras-tr-class-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
+}
+
+.amaras-tr-class-tag.is-standard {
+  background: #EEF2FF;
+  color: #4338CA;
+}
+
+.amaras-tr-class-tag.is-comfort {
+  background: #ECFDF5;
+  color: #047857;
+}
+
+.amaras-tr-class-tag.is-premium {
+  background: #312F2F;
+  color: #C7FF32;
+}
+
+.amaras-tr-rt-note {
+  font-size: 11px;
+  font-weight: 700;
+  color: #047857;
+  background: #ECFDF5;
+  padding: 2px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.amaras-modal-badge.is-opt {
+  background: #EEF2FF;
+  color: #4338CA;
+}
+
+/* Hourly Car Rental Pane */
+.amaras-hr-pane {
+  max-width: 1080px;
+  margin: 0 auto 56px auto;
+}
+
+.amaras-hr-controls-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  padding: 32px;
+  margin-bottom: 28px;
+}
+
+.amaras-hr-subtitle {
+  max-width: 720px;
+  margin: 0 auto 24px auto;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #4B5563;
+}
+
+.amaras-hr-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  align-items: end;
+  margin-bottom: 20px;
+}
+
+.amaras-hr-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1.5px solid #D1D5DB;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  color: #1F2937;
+  background: #FFFFFF;
+  box-sizing: border-box;
+}
+
+.amaras-hr-zone-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.amaras-tr-check-pill.is-zone {
+  width: 100%;
+  background: #F3F4F6;
+}
+
+.amaras-hr-zone-hint {
+  font-size: 12px;
+  font-weight: 600;
+  color: #586EFF;
+  padding-left: 4px;
+}
+
+.amaras-hr-dur-block {
+  margin-top: 8px;
+}
+
+.amaras-hr-dur-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.amaras-hr-dur-btn {
+  min-height: 44px;
+  min-width: 56px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #E5E7EB;
+  background: #F9FAFB;
+  color: #1F2937;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: all 0.2s ease;
+}
+
+.amaras-hr-dur-btn:hover {
+  border-color: #586EFF;
+  color: #586EFF;
+}
+
+.amaras-hr-dur-btn.is-active {
+  background: #312F2F;
+  border-color: #312F2F;
+  color: #C7FF32;
+}
+
+.amaras-hr-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.amaras-hr-class-card {
+  background: #FFFFFF;
+  border: 1.5px solid #E5E7EB;
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.amaras-hr-class-card:hover {
+  transform: translateY(-2px);
+  border-color: #586EFF;
+}
+
+.amaras-hr-class-card.is-premium {
+  border-color: rgba(49, 47, 47, 0.25);
+}
+
+.amaras-hr-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.amaras-hr-dur-pill {
+  font-size: 12px;
+  font-weight: 700;
+  color: #4B5563;
+  background: #F3F4F6;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.amaras-hr-card-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: #1F2937;
+}
+
+.amaras-hr-card-models {
+  margin: 0;
+  font-size: 13px;
+  color: #6B7280;
+  line-height: 1.45;
+  min-height: 38px;
+}
+
+.amaras-hr-card-specs {
+  display: flex;
+  gap: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.amaras-hr-card-specs span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.amaras-hr-card-meta {
+  font-size: 12px;
+  font-weight: 600;
+  color: #586EFF;
+}
+
+.amaras-hr-card-price {
+  font-size: 24px;
+  font-weight: 900;
+  color: #1F2937;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.amaras-hr-card-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.amaras-hr-btn-book {
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  background: #C7FF32;
+  color: #1C1C1E;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.amaras-hr-btn-cart {
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #D1D5DB;
+  background: #FFFFFF;
+  color: #1F2937;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Hourly Tariff Table */
+.amaras-hr-table-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+}
+
+.amaras-hr-table-title {
+  margin: 0 0 14px 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #1F2937;
+}
+
+.amaras-hr-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.amaras-hr-tariff-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 720px;
+}
+
+.amaras-hr-tariff-table th,
+.amaras-hr-tariff-table td {
+  padding: 10px 8px;
+  text-align: center;
+  border-bottom: 1px solid #F3F4F6;
+  white-space: nowrap;
+}
+
+.amaras-hr-tariff-table thead th {
+  font-weight: 700;
+  color: #4B5563;
+  background: #F9FAFB;
+}
+
+.amaras-hr-tariff-table thead th.is-col-active {
+  background: #312F2F;
+  color: #C7FF32;
+}
+
+.amaras-hr-sticky-col {
+  position: sticky;
+  left: 0;
+  background: #FFFFFF;
+  text-align: left !important;
+  z-index: 2;
+  padding-right: 14px !important;
+}
+
+.amaras-hr-table-cell-btn {
+  min-height: 36px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #1F2937;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.amaras-hr-tariff-table td.is-cell-active .amaras-hr-table-cell-btn {
+  background: #EEF2FF;
+  border-color: #586EFF;
+  color: #4338CA;
+}
+
+/* Transfer & Hourly FAQ Accordion */
+.amaras-tr-faq-section {
+  max-width: 1080px;
+  margin: 56px auto 0 auto;
+}
+
+.amaras-tr-faq-sub {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 28px auto;
+  font-size: 14.5px;
+  color: #4B5563;
+}
+
+.amaras-tr-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.amaras-tr-faq-item {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.amaras-tr-faq-item.is-open {
+  border-color: #586EFF;
+}
+
+.amaras-tr-faq-q {
+  width: 100%;
+  min-height: 54px;
+  padding: 16px 20px;
+  border: none;
+  background: #FFFFFF;
+  color: #1F2937;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 700;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.amaras-tr-faq-chevron {
+  flex-shrink: 0;
+  color: #586EFF;
+  transition: transform 0.25s ease;
+}
+
+.amaras-tr-faq-item.is-open .amaras-tr-faq-chevron {
+  transform: rotate(180deg);
+}
+
+.amaras-tr-faq-a {
+  display: none;
+  padding: 0 20px 18px 20px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #4B5563;
+}
+
+.amaras-tr-faq-item.is-open .amaras-tr-faq-a {
+  display: block;
+}
+
+/* Fleet Quick Cross-Links */
+.amaras-fleet-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 22px 0;
+}
+
+.amaras-fleet-quick-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  color: #1F2937;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+}
+
+.amaras-fleet-quick-link:hover {
+  border-color: #586EFF;
+  color: #586EFF;
+}
+
+.amaras-fleet-quick-link.is-accent {
+  background: #312F2F;
+  border-color: #312F2F;
+  color: #C7FF32;
+}
+
+.amaras-fleet-quick-link.is-accent:hover {
+  background: #1C1B1B;
+  color: #C7FF32;
+}
+
+/* Mobile Adaptation (Android & iOS) */
+@media (max-width: 900px) {
+  .amaras-hr-controls-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .amaras-hr-zone-box {
+    grid-column: 1 / -1;
+  }
+
+  .amaras-hr-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .amaras-tr-mode-switch {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .amaras-tr-mode-btn {
+    width: 100%;
+  }
+
+  .amaras-tr-options-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .amaras-tr-check-pill {
+    width: 100%;
+  }
+
+  .amaras-hr-controls-card,
+  .amaras-hr-table-card {
+    padding: 20px 16px;
+  }
+
+  .amaras-hr-controls-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .amaras-transfer-select,
+  .amaras-tr-search-input,
+  .amaras-tr-custom-input,
+  .amaras-hr-input,
+  .amaras-form-input {
+    font-size: 16px !important;
+  }
+
+  .amaras-transfer-select-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+  }
+
+  .amaras-tr-faq-q {
+    padding: 14px 16px;
+    font-size: 14.5px;
+  }
+
+  .amaras-tr-faq-a {
+    padding: 0 16px 16px 16px;
+    font-size: 14px;
+  }
+
+  .amaras-fleet-quick-links {
+    flex-direction: column;
+  }
+
+  .amaras-fleet-quick-link {
+    width: 100%;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 480px) {
+  .amaras-tr-trip-switch {
+    flex-direction: column;
+  }
+
+  .amaras-hr-card-actions {
+    grid-template-columns: 1fr;
+  }
+}
