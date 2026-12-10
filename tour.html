@@ -74,7 +74,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;family=Noto+Sans+Armenian:wght@400;500;600;700;800;900&amp;display=swap"
     rel="stylesheet" />
-  <link href="css/custom.css?v=95" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" />
+  <link href="css/custom.css?v=96" rel="stylesheet" />
 </head>
 
 <body class="rebrand-body">
@@ -521,31 +522,63 @@
       <!-- Header -->
       <header class="amaras-tour-detail-header">
         <h1 class="amaras-tour-detail-title" id="tourDetailTitle">Загрузка...</h1>
-        <div class="amaras-tour-detail-meta">
-          <span class="amaras-tour-meta-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#586EFF" stroke="#586EFF" stroke-width="1.5">
-              <polygon
-                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-            </svg>
-            <strong id="tourDetailRating">4.9</strong>
-            <span id="tourDetailReviews" data-i18n="reviews_count_short">(120+ отзывов)</span>
-          </span>
-          <span class="amaras-tour-meta-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10" />
-              <polyline points="12 6 12 12 16 14" />
-            </svg>
-            <span id="tourDetailDuration">8–9 ч.</span>
-          </span>
-          <span class="amaras-tour-meta-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-              <circle cx="9" cy="7" r="4" />
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-            </svg>
-            <span id="tourDetailGroupSize">до 19 чел.</span>
-          </span>
+        <div class="amaras-tour-header-row">
+          <div class="amaras-tour-detail-meta">
+            <span class="amaras-tour-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#586EFF" stroke="#586EFF" stroke-width="1.5">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <strong id="tourDetailRating">4.9</strong>
+              <span id="tourDetailReviews" data-i18n="reviews_count_short">(120+ отзывов)</span>
+            </span>
+            <span class="amaras-tour-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <span id="tourDetailDuration">8–9 ч.</span>
+            </span>
+            <span class="amaras-tour-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+              <span id="tourDetailGroupSize">до 19 чел.</span>
+            </span>
+          </div>
+          <div class="amaras-tour-share-bar">
+            <button type="button" class="amaras-tour-share-btn" id="tourShareCopyBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+              <span id="tourShareCopyLabel">Поделиться</span>
+            </button>
+            <a href="#" target="_blank" rel="noopener" class="amaras-tour-share-btn is-icon" id="tourShareWa"
+              aria-label="WhatsApp" title="WhatsApp">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+                </path>
+              </svg>
+            </a>
+            <a href="#" target="_blank" rel="noopener" class="amaras-tour-share-btn is-icon" id="tourShareTg"
+              aria-label="Telegram" title="Telegram">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.56 8.16l-1.92 9.07c-.14.65-.53.81-1.07.51l-2.95-2.18-1.42 1.37c-.16.16-.29.29-.6.29l.21-3.01 5.48-4.95c.24-.21-.05-.33-.37-.12l-6.77 4.26-2.92-.91c-.63-.2-.64-.63.13-.94l11.41-4.4c.53-.19.99.13.82.91z">
+                </path>
+              </svg>
+            </a>
+          </div>
         </div>
       </header>
 
@@ -595,6 +628,22 @@
               </svg>
               <span id="tourDetailRoute">Ереван</span>
             </div>
+
+            <div class="amaras-tour-map-card" id="tourMapCard">
+              <div id="tourRouteMap" class="amaras-tour-map" aria-label="Карта маршрута"></div>
+              <div class="amaras-tour-map-footer">
+                <span class="amaras-tour-map-stops-count" id="tourMapStopsCount"></span>
+                <a href="https://maps.google.com" target="_blank" rel="noopener" class="amaras-tour-gmaps-link"
+                  id="tourGoogleMapsLink">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+                  </svg>
+                  <span id="tourGoogleMapsLabel">Открыть в Google Maps</span>
+                </a>
+              </div>
+            </div>
+
+            <div id="tourItineraryTimeline" class="amaras-tour-timeline"></div>
           </section>
 
           <!-- Key Facts -->
@@ -726,11 +775,58 @@
               </div>
             </div>
           </section>
+
+          <!-- Tour Reviews -->
+          <section class="amaras-tour-section" id="tourReviewsSection">
+            <div class="amaras-tour-reviews-head">
+              <div class="amaras-tour-reviews-title-wrap">
+                <h2 class="amaras-tour-section-title" id="tourReviewsTitle">Отзывы об экскурсии</h2>
+                <span class="amaras-tour-reviews-badge" id="tourReviewsAvgBadge">★ 5.0</span>
+              </div>
+              <button type="button" class="amaras-tour-leave-rev-btn" id="tourToggleReviewFormBtn">
+                <span id="tourToggleReviewFormLabel">Оставить отзыв</span>
+              </button>
+            </div>
+
+            <form class="amaras-tour-review-form" id="tourReviewForm" style="display: none;">
+              <div class="amaras-tour-rev-form-grid">
+                <div>
+                  <label for="tourRevName" id="tourRevNameLabel">Ваше имя *</label>
+                  <input type="text" id="tourRevName" class="amaras-tour-rev-input" required placeholder="Анна" />
+                </div>
+                <div>
+                  <label for="tourRevLocation" id="tourRevLocationLabel">Город / Страна</label>
+                  <input type="text" id="tourRevLocation" class="amaras-tour-rev-input" placeholder="Москва" />
+                </div>
+              </div>
+              <div class="amaras-tour-rev-stars-row">
+                <span id="tourRevRatingLabel">Оценка:</span>
+                <div class="amaras-tour-star-picker" id="tourRevStars" role="radiogroup" aria-label="Оценка">
+                  <button type="button" class="amaras-tour-star-btn is-active" data-val="1" aria-label="1">★</button>
+                  <button type="button" class="amaras-tour-star-btn is-active" data-val="2" aria-label="2">★</button>
+                  <button type="button" class="amaras-tour-star-btn is-active" data-val="3" aria-label="3">★</button>
+                  <button type="button" class="amaras-tour-star-btn is-active" data-val="4" aria-label="4">★</button>
+                  <button type="button" class="amaras-tour-star-btn is-active" data-val="5" aria-label="5">★</button>
+                </div>
+              </div>
+              <div>
+                <label for="tourRevText" id="tourRevTextLabel">Ваш отзыв *</label>
+                <textarea id="tourRevText" class="amaras-tour-rev-textarea" rows="3" required
+                  placeholder="Поделитесь впечатлениями о туре..."></textarea>
+              </div>
+              <div class="amaras-tour-rev-form-actions">
+                <button type="submit" class="amaras-tour-rev-submit-btn" id="tourRevSubmitBtn">Отправить отзыв</button>
+              </div>
+            </form>
+            <div class="amaras-tour-rev-success" id="tourRevSuccessMsg" style="display: none;"></div>
+
+            <div class="amaras-tour-reviews-grid" id="tourReviewsGrid"></div>
+          </section>
         </div>
 
         <!-- Right Column: Sticky Booking Sidebar -->
         <aside class="amaras-tour-detail-sidebar">
-          <div class="amaras-tour-booking-card">
+          <div class="amaras-tour-booking-card" id="tourBookingCard">
             <div class="amaras-tour-booking-price-row">
               <span class="amaras-tour-booking-from" data-i18n="pop_price_from">от</span>
               <span class="amaras-tour-booking-price" id="tourDetailPrice" data-base-price="13000">13 000 ֏</span>
@@ -745,16 +841,67 @@
               </div>
 
               <div class="amaras-tour-booking-field">
-                <label id="tourBookingGuestsLabel">Количество гостей</label>
-                <div class="amaras-tour-stepper">
-                  <button type="button" class="amaras-tour-step-btn" id="tourGuestsMinus"
-                    aria-label="Уменьшить">-</button>
-                  <span class="amaras-tour-step-val" id="tourGuestsVal">1</span>
-                  <button type="button" class="amaras-tour-step-btn" id="tourGuestsPlus"
-                    aria-label="Увеличить">+</button>
+                <label id="tourBookingGuestsLabel">Участники</label>
+                <div class="amaras-tour-guests-box">
+                  <div class="amaras-tour-guest-row">
+                    <div class="amaras-tour-guest-info">
+                      <span class="amaras-tour-guest-title" id="tourAdultsLabel">Взрослые</span>
+                      <span class="amaras-tour-guest-sub" id="tourAdultsAgeLabel">8+ лет</span>
+                    </div>
+                    <div class="amaras-tour-mini-stepper">
+                      <button type="button" class="amaras-tour-step-btn" id="tourAdultsMinus"
+                        aria-label="Уменьшить взрослых">−</button>
+                      <span class="amaras-tour-step-val" id="tourAdultsVal">1</span>
+                      <button type="button" class="amaras-tour-step-btn" id="tourAdultsPlus"
+                        aria-label="Увеличить взрослых">+</button>
+                    </div>
+                  </div>
+                  <div class="amaras-tour-guest-row">
+                    <div class="amaras-tour-guest-info">
+                      <span class="amaras-tour-guest-title">
+                        <span id="tourChildrenLabel">Дети</span>
+                        <span class="amaras-tour-guest-badge">-50%</span>
+                      </span>
+                      <span class="amaras-tour-guest-sub" id="tourChildrenAgeLabel">3–8 лет</span>
+                    </div>
+                    <div class="amaras-tour-mini-stepper">
+                      <button type="button" class="amaras-tour-step-btn" id="tourChildrenMinus"
+                        aria-label="Уменьшить детей">−</button>
+                      <span class="amaras-tour-step-val" id="tourChildrenVal">0</span>
+                      <button type="button" class="amaras-tour-step-btn" id="tourChildrenPlus"
+                        aria-label="Увеличить детей">+</button>
+                    </div>
+                  </div>
+                  <div class="amaras-tour-guest-row">
+                    <div class="amaras-tour-guest-info">
+                      <span class="amaras-tour-guest-title">
+                        <span id="tourInfantsLabel">Младенцы</span>
+                        <span class="amaras-tour-guest-badge is-free" id="tourInfantsFreeBadge">Бесплатно</span>
+                      </span>
+                      <span class="amaras-tour-guest-sub" id="tourInfantsAgeLabel">0–3 года</span>
+                    </div>
+                    <div class="amaras-tour-mini-stepper">
+                      <button type="button" class="amaras-tour-step-btn" id="tourInfantsMinus"
+                        aria-label="Уменьшить младенцев">−</button>
+                      <span class="amaras-tour-step-val" id="tourInfantsVal">0</span>
+                      <button type="button" class="amaras-tour-step-btn" id="tourInfantsPlus"
+                        aria-label="Увеличить младенцев">+</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="amaras-tour-booking-field">
+                <label id="tourGuideLangLabel">Язык экскурсии</label>
+                <div class="amaras-tour-lang-pills" id="tourGuideLangGroup">
+                  <button type="button" class="amaras-tour-lang-pill is-active" data-glang="RU">Русский</button>
+                  <button type="button" class="amaras-tour-lang-pill" data-glang="ENG">English</button>
+                  <button type="button" class="amaras-tour-lang-pill" data-glang="HY">Հայերեն</button>
                 </div>
               </div>
             </div>
+
+            <div class="amaras-tour-booking-breakdown" id="tourBookingBreakdown" style="display: none;"></div>
 
             <div class="amaras-tour-booking-total-row">
               <span id="tourBookingTotalLabel">Итого:</span>
@@ -782,8 +929,25 @@
           </div>
         </aside>
       </div>
+
+      <!-- Similar Tours -->
+      <section class="amaras-tour-similar-section" id="tourSimilarSection">
+        <h2 class="amaras-tour-section-title" id="tourSimilarTitle">Вам также может понравиться</h2>
+        <div class="amaras-tour-similar-grid" id="tourSimilarGrid"></div>
+      </section>
+    </div>
+
+    <!-- Mobile Sticky Bottom Booking Bar (Android & iOS) -->
+    <div class="amaras-tour-mobile-bar" id="tourMobileStickyBar">
+      <div class="amaras-tour-mobile-bar-info">
+        <strong class="amaras-tour-mobile-bar-price" id="tourMobileBarPrice">13 000 ֏</strong>
+        <span class="amaras-tour-mobile-bar-meta" id="tourMobileBarMeta">1 гость</span>
+      </div>
+      <button type="button" class="amaras-tour-mobile-bar-btn" id="tourMobileBarBtn">Выбрать дату</button>
     </div>
   </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 
   <script>
     (function () {
@@ -917,14 +1081,619 @@
       }
 
       const tour = resolveTourData();
-      let guestCount = 1;
+      let adultsCount = 1;
+      let childrenCount = 0;
+      let infantsCount = 0;
+      let guideLang = ((window.currentLang || localStorage.getItem('amaras_preferred_lang') || 'RU').toUpperCase());
+      if (!['RU', 'ENG', 'HY'].includes(guideLang)) guideLang = 'RU';
+      let selectedReviewRating = 5;
+      let routeMapInstance = null;
+
       const basePrice = Number(tour.priceAmd || tour.price || 13000) || 13000;
+
+      const ARMENIA_STOPS_DB = [
+        {
+          keys: ['ереван', 'yerevan', 'երևան'],
+          coords: [40.1792, 44.4991],
+          img: 'assets/armenia/cafe-panoramic.jpg',
+          dur: { RU: 'Старт / Финиш', ENG: 'Start / Finish', HY: 'Մեկնարկ / Ավարտ' },
+          desc: {
+            RU: 'Выезд из центра Еревана (или сбор из отеля по договорённости) на комфортабельном транспорте.',
+            ENG: 'Departure from central Yerevan (or hotel pickup upon arrangement) in comfortable transport.',
+            HY: 'Մեկնում Երևանի կենտրոնից (կամ հյուրանոցից՝ նախնական պայմանավորվածությամբ) հարմարավետ տրանսպորտով։'
+          }
+        },
+        {
+          keys: ['хор вирап', 'khor virap', 'խոր վիրապ'],
+          coords: [39.8783, 44.5761],
+          img: 'assets/hero/tour-1-khorvirap.webp',
+          dur: { RU: '50–60 мин.', ENG: '50–60 min', HY: '50–60 րոպե' },
+          desc: {
+            RU: 'Древний монастырь у подножия библейской горы Арарат — одна из самых фотогеничных святынь Армении.',
+            ENG: 'Ancient monastery at the foot of biblical Mount Ararat with iconic panoramic views.',
+            HY: 'Հնագույն վանք բիբլիական Արարատ լեռան ստորոտին՝ Հայաստանի ամենահայտնի տեսարաններից մեկով։'
+          }
+        },
+        {
+          keys: ['арени', 'пещера птиц', 'винный завод', 'areni', 'արենի'],
+          coords: [39.7317, 45.2036],
+          img: 'assets/armenia/fest-winedays.jpg',
+          dur: { RU: '45–60 мин.', ENG: '45–60 min', HY: '45–60 րոպե' },
+          desc: {
+            RU: 'Колыбель мирового виноделия: древняя пещера Арени-1 и дегустация автохтонных армянских вин.',
+            ENG: 'Cradle of winemaking: Areni-1 cave complex and local Armenian wine tasting.',
+            HY: 'Գինեգործության բնօրրան․ Արենի-1 քարանձավ և տեղական գինիների համտես։'
+          }
+        },
+        {
+          keys: ['нораванк', 'noravank', 'նորավանք'],
+          coords: [39.6844, 45.2328],
+          img: 'assets/armenia/attr-tatev.jpg',
+          dur: { RU: '50–60 мин.', ENG: '50–60 min', HY: '50–60 րոպե' },
+          desc: {
+            RU: 'Шедевр XIII века среди отвесных красных скал ущелья Амагу с уникальной двухэтажной церковью.',
+            ENG: '13th-century architectural masterpiece nestled among dramatic red cliffs of Amaghu Gorge.',
+            HY: 'XIII դարի ճարտարապետական գլուխգործոց Ամաղուի կիրճի կարմիր ժայռերի մեջ։'
+          }
+        },
+        {
+          keys: ['чаренц', 'арка', 'charents', 'չարենց'],
+          coords: [40.1743, 44.6368],
+          img: 'assets/hero/tour-1-khorvirap.jpg',
+          dur: { RU: '15–20 мин.', ENG: '15–20 min', HY: '15–20 րոպե' },
+          desc: {
+            RU: 'Панорамная смотровая площадка с захватывающим видом на Араратскую долину и вершину Арарата.',
+            ENG: 'Scenic viewpoint framing Mount Ararat and the sweeping Ararat Valley.',
+            HY: 'Հիասքանչ դիտակետ՝ բացվող դեպի Արարատյան դաշտ և Արարատ լեռ։'
+          }
+        },
+        {
+          keys: ['гарни', 'garni', 'գառնի'],
+          coords: [40.1124, 44.7303],
+          img: 'assets/armenia/attr-garni.jpg',
+          dur: { RU: '50–60 мин.', ENG: '50–60 min', HY: '50–60 րոպե' },
+          desc: {
+            RU: 'Единственный сохранившийся эллинистический языческий храм I века в регионе и руины царских бань.',
+            ENG: 'The only surviving 1st-century Hellenistic pagan temple in the region.',
+            HY: 'Տարածաշրջանում պահպանված միակ հեթանոսական տաճարը (I դար)՝ բաղնիքի խճանկարով։'
+          }
+        },
+        {
+          keys: ['симфония камней', 'symphony of stones', 'քարերի սիմֆոնիա'],
+          coords: [40.1112, 44.7426],
+          img: 'assets/armenia/attr-garni.jpg',
+          dur: { RU: '30–40 мин.', ENG: '30–40 min', HY: '30–40 րոպե' },
+          desc: {
+            RU: 'Природный памятник в ущелье реки Азат — гигантские шестигранные базальтовые колонны, похожие на орган.',
+            ENG: 'Natural basalt organ-pipe rock formations towering inside the Azat River Gorge.',
+            HY: 'Ազատ գետի կիրճի հսկայական բազալտե սյուները՝ նման հսկա երգեհոնի։'
+          }
+        },
+        {
+          keys: ['гегард', 'geghard', 'գեղարդ'],
+          coords: [40.1406, 44.8185],
+          img: 'assets/armenia/attr-geghard.jpg',
+          dur: { RU: '50–60 мин.', ENG: '50–60 min', HY: '50–60 րոպե' },
+          desc: {
+            RU: 'Скальный монастырский комплекс IV–XIII веков из списка ЮНЕСКО с потрясающей акустикой пещерных залов.',
+            ENG: 'UNESCO-listed rock-carved monastery complex famed for its extraordinary cave acoustics.',
+            HY: 'ՅՈՒՆԵՍԿՕ-ի ժառանգության ժայռափոր վանական համալիր՝ անկրկնելի ակուստիկայով։'
+          }
+        },
+        {
+          keys: ['севан', 'севанаванк', 'sevan', 'սևան'],
+          coords: [40.5639, 45.0108],
+          img: 'assets/hero/tour-2-sevan.jpg',
+          dur: { RU: '50–60 мин.', ENG: '50–60 min', HY: '50–60 րոպե' },
+          desc: {
+            RU: 'Высокогорная жемчужина Армении на высоте 1900 м и древний монастырь Севанаванк на полуострове.',
+            ENG: 'Armenia’s alpine freshwater lake at 1,900m altitude and historic Sevanavank Monastery.',
+            HY: 'Հայաստանի լեռնային գեղեցկուհին (1900 մ) և Սևանավանքը թերակղզու վրա։'
+          }
+        },
+        {
+          keys: ['дилижан', 'dilijan', 'դիլիջան'],
+          coords: [40.7410, 44.8636],
+          img: 'assets/armenia/card-attractions.jpg',
+          dur: { RU: '40–50 мин.', ENG: '40–50 min', HY: '40–50 րոպե' },
+          desc: {
+            RU: 'Зелёный курорт в густых лесах Тавуша, известный как «Армянская Швейцария», с колоритной улицей Шарамбеяна.',
+            ENG: 'Lush forested resort town often called “Armenian Switzerland” with artisan Old Street.',
+            HY: 'Տավուշի անտառապատ առողջարանը՝ հայկական Շվեյցարիան և հին Շարամբեյան փողոցը։'
+          }
+        },
+        {
+          keys: ['агарцин', 'haghartsin', 'հաղարծին'],
+          coords: [40.8017, 44.8906],
+          img: 'assets/armenia/attr-geghard.jpg',
+          dur: { RU: '45–50 мин.', ENG: '45–50 min', HY: '45–50 րոպե' },
+          desc: {
+            RU: 'Спрятанный среди буковых лесов средневековый монастырский ансамбль с белоснежными стенами.',
+            ENG: 'Medieval monastery ensemble tucked away in peaceful Tavush beech forests.',
+            HY: 'Միջնադարյան վանական համալիր՝ թաքնված Տավուշի խիտ անտառների գրկում։'
+          }
+        },
+        {
+          keys: ['гошаванк', 'goshavank', 'գոշավանք'],
+          coords: [40.7299, 44.9977],
+          img: 'assets/armenia/trad-khachkar.jpg',
+          dur: { RU: '40–50 мин.', ENG: '40–50 min', HY: '40–50 րոպե' },
+          desc: {
+            RU: 'Духовный центр XII века с тончайшими кружевными хачкарами мастера Погоса.',
+            ENG: '12th-century scholarly monastery famous for its intricate lace-carved khachkars.',
+            HY: 'XII դարի հոգևոր կենտրոն՝ Պողոս վարպետի նուրբ ասեղնագործ խաչքարերով։'
+          }
+        },
+        {
+          keys: ['цахкадзор', 'кечарис', 'tsaghkadzor', 'ծաղկաձոր'],
+          coords: [40.5332, 44.7166],
+          img: 'assets/hero/tour-2-sevan.webp',
+          dur: { RU: '60–75 мин.', ENG: '60–75 min', HY: '60–75 րոպե' },
+          desc: {
+            RU: 'Горный курорт: подъём по канатной дороге с видом на вершины и посещение монастыря Кечарис XI века.',
+            ENG: 'Mountain resort with scenic ropeway ascent and the 11th-century Kecharis Monastery.',
+            HY: 'Լեռնային առողջարան՝ ճոպանուղի դեպի Թեղենիս և XI դարի Կեչառիսի վանք։'
+          }
+        },
+        {
+          keys: ['татев', 'крылья татева', 'tatev', 'տաթև'],
+          coords: [39.3794, 46.2500],
+          img: 'assets/armenia/attr-tatev.jpg',
+          dur: { RU: '90–120 мин.', ENG: '90–120 min', HY: '90–120 րոպե' },
+          desc: {
+            RU: 'Полёт над Воротанским ущельем на самой длинной реверсивной канатной дороге мира к монастырю IX века.',
+            ENG: 'Ride the world’s longest reversible aerial tramway over Vorotan Gorge to the 9th-century monastery.',
+            HY: 'Թռիչք աշխարհի ամենաերկար հետադարձելի ճոպանուղով՝ դեպի IX դարի Տաթևի վանք։'
+          }
+        },
+        {
+          keys: ['аждаак', 'гегамск', 'ванк', 'azhdahak', 'աժդահակ'],
+          coords: [40.2261, 44.9506],
+          img: 'assets/hero/tour-3-jeep.jpg',
+          dur: { RU: '2–3 ч.', ENG: '2–3 hrs', HY: '2–3 ժամ' },
+          desc: {
+            RU: 'Экспедиция по бездорожью Гегамского хребта: древние петроглифы, вишапакары и кратерное озеро (3597 м).',
+            ENG: 'Off-road expedition across the Geghama Ridge to ancient petroglyphs and crater lake (3,597m).',
+            HY: 'Արտաճանապարհային արշավ Գեղամա լեռներում՝ ժայռապատկերներ և խառնարանային լիճ (3597 մ)։'
+          }
+        },
+        {
+          keys: ['арагац', 'амберд', 'кари', 'бюракан', 'гехарот', 'aragats', 'amberd', 'արագած'],
+          coords: [40.4714, 44.1817],
+          img: 'assets/hero/tour-3-jeep.webp',
+          dur: { RU: '45–60 мин.', ENG: '45–60 min', HY: '45–60 րոպե' },
+          desc: {
+            RU: 'Склоны высочайшей горы Армении: средневековая крепость Амберд, высокогорное озеро Кари (3200 м) и водопады.',
+            ENG: 'Slopes of Armenia’s highest peak: medieval Amberd Fortress and alpine Lake Kari (3,200m).',
+            HY: 'Հայաստանի ամենաբարձր լեռան լանջերը՝ Ամբերդ բերդը և բարձրլեռնային Քարի լիճը (3200 մ)։'
+          }
+        },
+        {
+          keys: ['гюмри', 'gyumri', 'գյումրի'],
+          coords: [40.7894, 43.8475],
+          img: 'assets/armenia/trad-hospitality.jpg',
+          dur: { RU: '2–3 ч.', ENG: '2–3 hrs', HY: '2–3 ժամ' },
+          desc: {
+            RU: 'Культурная столица Армении с архитектурой из чёрного туфа, Чёрной крепостью и музеями XIX века.',
+            ENG: 'Armenia’s cultural capital famed for black-tuff architecture, Black Fortress and artisan streets.',
+            HY: 'Հայաստանի մշակութային մայրաքաղաքը՝ սև տուֆից ճարտարապետությամբ և Սև բերդով։'
+          }
+        },
+        {
+          keys: ['эчмиадзин', 'звартноц', 'etchmiadzin', 'zvartnots', 'էջմիածին'],
+          coords: [40.1619, 44.2911],
+          img: 'assets/armenia/trad-khachkar.jpg',
+          dur: { RU: '50–60 мин.', ENG: '50–60 min', HY: '50–60 րոպե' },
+          desc: {
+            RU: 'Духовный центр Армянской Апостольской Церкви (IV век) и величественные руины храма Звартноц (ЮНЕСКО).',
+            ENG: 'Spiritual heart of Armenia (4th century) and UNESCO ruins of Zvartnots Cathedral.',
+            HY: 'Հայ Առաքելական Եկեղեցու հոգևոր կենտրոնը և Զվարթնոց տաճարի ավերակները։'
+          }
+        },
+        {
+          keys: ['лаваш', 'мастер-класс', 'гастро', 'lavash', 'լավաշ'],
+          coords: [40.1150, 44.7320],
+          img: 'assets/armenia/dish-lavash.jpg',
+          dur: { RU: '40–50 мин.', ENG: '40–50 min', HY: '40–50 րոպե' },
+          desc: {
+            RU: 'Традиционный мастер-класс по выпечке армянского лаваша в подземном тонире с сыром и свежей зеленью.',
+            ENG: 'Hands-on traditional Armenian lavash baking workshop in a clay tonir oven.',
+            HY: 'Հայկական ավանդական լավաշի թխման վարպետաց դաս թոնրում՝ պանրով և կանաչիով։'
+          }
+        },
+        {
+          keys: ['джермук', 'jermuk', 'ջերմուկ'],
+          coords: [39.8417, 45.6694],
+          img: 'assets/hero/tour-2-sevan.jpg',
+          dur: { RU: '60–90 мин.', ENG: '60–90 min', HY: '60–90 րոպե' },
+          desc: {
+            RU: 'Бальнеологический курорт с минеральными источниками и живописным 70-метровым водопадом.',
+            ENG: 'Spa resort town famed for warm mineral springs and the 70-meter Jermuk Waterfall.',
+            HY: 'Հանքային ջրերով հայտնի առողջարանային քաղաք և 70-մետրանոց Ջերմուկի ջրվեժը։'
+          }
+        }
+      ];
+
+      function escHtml(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getLang() {
+        const raw = (window.currentLang || localStorage.getItem('amaras_preferred_lang') || 'RU').toUpperCase();
+        return ['RU', 'ENG', 'HY'].includes(raw) ? raw : 'RU';
+      }
 
       function formatPrice(amd) {
         if (typeof window.formatCurrencyPrice === 'function') {
           return window.formatCurrencyPrice(amd);
         }
         return Math.round(amd).toLocaleString('ru-RU') + ' ֏';
+      }
+
+      function getGuideLangName(code, uiLang) {
+        const c = (code || 'RU').toUpperCase();
+        if (uiLang === 'ENG') return c === 'ENG' ? 'English' : (c === 'HY' ? 'Armenian' : 'Russian');
+        if (uiLang === 'HY') return c === 'ENG' ? 'Անգլերեն' : (c === 'HY' ? 'Հայերեն' : 'Ռուսերեն');
+        return c === 'ENG' ? 'English' : (c === 'HY' ? 'Հայերեն' : 'Русский');
+      }
+
+      function calculateTotalAmd() {
+        return Math.round(basePrice * adultsCount + basePrice * 0.5 * childrenCount);
+      }
+
+      function findStopMeta(stopName) {
+        const lower = (stopName || '').toLowerCase();
+        return ARMENIA_STOPS_DB.find(entry => entry.keys.some(k => lower.includes(k))) || null;
+      }
+
+      function parseRouteStops(routeStr) {
+        const rawParts = (routeStr || 'Ереван')
+          .split(/\s*(?:→|->|—)\s*|\s*,\s*/)
+          .map(s => s.trim())
+          .filter(Boolean);
+        const stops = [];
+        const yerevanMeta = ARMENIA_STOPS_DB[0];
+        const firstIsYerevan = rawParts.length > 0 && /ереван|yerevan|երևան/i.test(rawParts[0]);
+        const depTime = tour.departureTime || '09:00';
+
+        stops.push({
+          title: firstIsYerevan ? rawParts[0] : 'Ереван',
+          meta: yerevanMeta,
+          isEndpoint: true,
+          endpointType: 'start',
+          timeLabel: depTime
+        });
+
+        const middleParts = firstIsYerevan ? rawParts.slice(1) : rawParts;
+        middleParts.forEach(part => {
+          stops.push({
+            title: part,
+            meta: findStopMeta(part),
+            isEndpoint: false
+          });
+        });
+
+        const last = stops[stops.length - 1];
+        if (!last || !/ереван|yerevan|երևան/i.test(last.title) || stops.length === 1) {
+          stops.push({
+            title: 'Ереван',
+            meta: yerevanMeta,
+            isEndpoint: true,
+            endpointType: 'end'
+          });
+        }
+        return stops;
+      }
+
+      function renderRouteMapAndTimeline() {
+        const lang = getLang();
+        const routeStr = tour.locations || tour.route || 'Ереван';
+        const stops = parseRouteStops(routeStr);
+        const timelineEl = document.getElementById('tourItineraryTimeline');
+        const mapCardEl = document.getElementById('tourMapCard');
+        const stopsCountEl = document.getElementById('tourMapStopsCount');
+        const gmapsLinkEl = document.getElementById('tourGoogleMapsLink');
+
+        const startLabels = {
+          RU: 'Старт программы',
+          ENG: 'Tour departure',
+          HY: 'Մեկնարկ'
+        };
+        const endLabels = {
+          RU: 'Возвращение в Ереван',
+          ENG: 'Return to Yerevan',
+          HY: 'Վերադարձ Երևան'
+        };
+        const defaultStopDesc = {
+          RU: 'Остановка по программе маршрута с временем для осмотра и фотографий.',
+          ENG: 'Scheduled route stop with time for sightseeing and photos.',
+          HY: 'Երթուղու կանգառ՝ տեսարժան վայրերի դիտման և լուսանկարվելու համար։'
+        };
+
+        if (timelineEl) {
+          let stopNum = 0;
+          timelineEl.innerHTML = stops.map(stop => {
+            const meta = stop.meta;
+            let badgeText = '•';
+            let durText = '';
+            let descText = '';
+            let thumbHtml = '';
+
+            if (stop.endpointType === 'start') {
+              badgeText = 'A';
+              durText = stop.timeLabel || '09:00';
+              descText = (meta && meta.desc[lang]) || startLabels[lang];
+            } else if (stop.endpointType === 'end') {
+              badgeText = 'B';
+              durText = endLabels[lang];
+              descText = lang === 'ENG' ? 'Arrival back at your drop-off point in Yerevan.' : (lang === 'HY' ? 'Վերադարձ Երևան՝ մեկնարկի կետ կամ հյուրանոց։' : 'Прибытие обратно в Ереван.');
+            } else {
+              stopNum++;
+              badgeText = String(stopNum);
+              durText = (meta && meta.dur[lang]) || (lang === 'ENG' ? '40–50 min' : (lang === 'HY' ? '40–50 րոպե' : '40–50 мин.'));
+              descText = (meta && meta.desc[lang]) || defaultStopDesc[lang];
+              if (meta && meta.img) {
+                thumbHtml = '<div class="amaras-tour-stop-thumb"><img src="' + escHtml(meta.img) + '" alt="' + escHtml(stop.title) + '" loading="lazy" /></div>';
+              }
+            }
+
+            return '<div class="amaras-tour-stop' + (stop.isEndpoint ? ' is-endpoint' : '') + '">' +
+              '<div class="amaras-tour-stop-num">' + escHtml(badgeText) + '</div>' +
+              '<div class="amaras-tour-stop-card">' +
+                thumbHtml +
+                '<div class="amaras-tour-stop-body">' +
+                  '<div class="amaras-tour-stop-head">' +
+                    '<h3 class="amaras-tour-stop-title">' + escHtml(stop.title) + '</h3>' +
+                    (durText ? '<span class="amaras-tour-stop-dur">' + escHtml(durText) + '</span>' : '') +
+                  '</div>' +
+                  '<p class="amaras-tour-stop-desc">' + escHtml(descText) + '</p>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        }
+
+        const geoStops = [];
+        stops.forEach((s, idx) => {
+          if (s.meta && Array.isArray(s.meta.coords)) {
+            geoStops.push({
+              label: s.endpointType === 'start' ? 'A' : (s.endpointType === 'end' ? 'B' : String(idx)),
+              title: s.title,
+              coords: s.meta.coords
+            });
+          }
+        });
+
+        // Deduplicate identical consecutive coords except closing loop
+        const uniqueWaypoints = geoStops.filter((p, idx) => {
+          if (idx === 0 || idx === geoStops.length - 1) return true;
+          const prev = geoStops[idx - 1];
+          return prev.coords[0] !== p.coords[0] || prev.coords[1] !== p.coords[1];
+        });
+
+        if (stopsCountEl) {
+          const midCount = stops.filter(s => !s.isEndpoint).length || 1;
+          if (lang === 'ENG') stopsCountEl.textContent = midCount + ' stops along route';
+          else if (lang === 'HY') stopsCountEl.textContent = midCount + ' կանգառ երթուղում';
+          else stopsCountEl.textContent = 'Остановок по маршруту: ' + midCount;
+        }
+
+        if (gmapsLinkEl && uniqueWaypoints.length >= 2) {
+          const dirStr = uniqueWaypoints.map(p => p.coords[0] + ',' + p.coords[1]).join('/');
+          gmapsLinkEl.href = 'https://www.google.com/maps/dir/' + dirStr;
+        }
+
+        const mapEl = document.getElementById('tourRouteMap');
+        if (mapCardEl && mapEl && typeof L !== 'undefined' && uniqueWaypoints.length >= 1) {
+          mapCardEl.style.display = 'block';
+          if (routeMapInstance) {
+            routeMapInstance.remove();
+            routeMapInstance = null;
+          }
+          routeMapInstance = L.map(mapEl, {
+            scrollWheelZoom: false,
+            dragging: true,
+            tap: true
+          });
+
+          L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; OpenStreetMap &copy; CARTO',
+            maxZoom: 18
+          }).addTo(routeMapInstance);
+
+          const latLngs = uniqueWaypoints.map(p => p.coords);
+          if (latLngs.length >= 2) {
+            L.polyline(latLngs, {
+              color: '#586EFF',
+              weight: 3.5,
+              opacity: 0.85,
+              dashArray: '6, 8'
+            }).addTo(routeMapInstance);
+          }
+
+          let midMarkerIdx = 0;
+          const markerPoints = uniqueWaypoints.slice(0, uniqueWaypoints.length > 2 && uniqueWaypoints[0].coords[0] === uniqueWaypoints[uniqueWaypoints.length - 1].coords[0] ? -1 : undefined);
+          markerPoints.forEach((p, idx) => {
+            const isStart = idx === 0;
+            if (!isStart) midMarkerIdx++;
+            const badge = isStart ? 'A' : String(midMarkerIdx);
+            const icon = L.divIcon({
+              className: 'amaras-tour-map-pin-wrap',
+              html: '<div class="amaras-tour-map-marker' + (isStart ? ' is-start' : '') + '">' + escHtml(badge) + '</div>',
+              iconSize: [28, 28],
+              iconAnchor: [14, 14]
+            });
+            L.marker(p.coords, { icon }).addTo(routeMapInstance).bindPopup('<strong>' + escHtml(p.title) + '</strong>');
+          });
+
+          const bounds = L.latLngBounds(latLngs);
+          routeMapInstance.fitBounds(bounds, { padding: [30, 30], maxZoom: 12 });
+        } else if (mapCardEl) {
+          mapCardEl.style.display = 'none';
+        }
+      }
+
+      function renderTourReviews() {
+        const grid = document.getElementById('tourReviewsGrid');
+        if (!grid) return;
+        const lang = getLang();
+
+        let userReviews = [];
+        try {
+          const raw = JSON.parse(localStorage.getItem('amaras_user_reviews') || '[]');
+          if (Array.isArray(raw)) userReviews = raw;
+        } catch (e) {}
+
+        const matchingUser = userReviews.filter(r => !r.tourId || r.tourId === tour.id);
+        const builtIn = typeof AMARAS_REVIEWS_DATA !== 'undefined' && Array.isArray(AMARAS_REVIEWS_DATA)
+          ? AMARAS_REVIEWS_DATA
+          : [];
+
+        const kwSource = ((tour.title || '') + ' ' + (tour.locations || '')).toLowerCase();
+        const keywords = kwSource.split(/[\s,→—-]+/).filter(w => w.length >= 4);
+
+        const matchedBuiltIn = builtIn.filter(r => {
+          const hay = ((r.tour || '') + ' ' + (r.paragraphs || []).join(' ')).toLowerCase();
+          return keywords.some(k => hay.includes(k));
+        });
+
+        const selectedBuiltIn = matchedBuiltIn.slice(0, 4);
+        if (selectedBuiltIn.length < 4) {
+          builtIn.forEach(r => {
+            if (selectedBuiltIn.length < 4 && !selectedBuiltIn.includes(r)) {
+              selectedBuiltIn.push(r);
+            }
+          });
+        }
+
+        const readMoreLabel = lang === 'ENG' ? 'Read more' : (lang === 'HY' ? 'Կարդալ ավելին' : 'Развернуть');
+
+        const userCards = matchingUser.map(r => {
+          const stars = '★'.repeat(Math.max(1, Math.min(5, Number(r.rating) || 5)));
+          return '<article class="amaras-tour-rev-card is-user">' +
+            '<div class="amaras-tour-rev-top">' +
+              '<div class="amaras-tour-rev-avatar">' + escHtml((r.author || 'A')[0].toUpperCase()) + '</div>' +
+              '<div>' +
+                '<div class="amaras-tour-rev-author">' + escHtml(r.author) + '</div>' +
+                '<div class="amaras-tour-rev-sub">' + escHtml([r.location, r.date].filter(Boolean).join(' • ')) + '</div>' +
+              '</div>' +
+              '<div class="amaras-tour-rev-stars">' + stars + '</div>' +
+            '</div>' +
+            '<p class="amaras-tour-rev-body">' + escHtml(r.text) + '</p>' +
+          '</article>';
+        });
+
+        const builtInCards = selectedBuiltIn.map(r => {
+          const preview = (r.paragraphs || []).join(' ');
+          const truncated = preview.length > 220 ? preview.slice(0, 217) + '...' : preview;
+          return '<article class="amaras-tour-rev-card is-clickable" data-rev-idx="' + r.index + '" tabindex="0" role="button">' +
+            '<div class="amaras-tour-rev-top">' +
+              '<div class="amaras-tour-rev-avatar">' + escHtml((r.author || 'A')[0].toUpperCase()) + '</div>' +
+              '<div>' +
+                '<div class="amaras-tour-rev-author">' + escHtml(r.author) + '</div>' +
+                '<div class="amaras-tour-rev-sub">' + escHtml([r.location, r.date].filter(Boolean).join(' • ')) + '</div>' +
+              '</div>' +
+              '<div class="amaras-tour-rev-stars">★★★★★</div>' +
+            '</div>' +
+            '<p class="amaras-tour-rev-body">' + escHtml(truncated) + '</p>' +
+            (preview.length > 220 ? '<span class="amaras-tour-rev-more">' + escHtml(readMoreLabel) + '</span>' : '') +
+          '</article>';
+        });
+
+        grid.innerHTML = userCards.concat(builtInCards).join('');
+
+        grid.querySelectorAll('.amaras-tour-rev-card.is-clickable').forEach(card => {
+          const openFn = () => {
+            const idx = parseInt(card.getAttribute('data-rev-idx'), 10);
+            if (typeof window.openAmarasReviewModal === 'function') {
+              window.openAmarasReviewModal(idx);
+            }
+          };
+          card.addEventListener('click', openFn);
+          card.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openFn();
+            }
+          });
+        });
+      }
+
+      function renderSimilarTours() {
+        const grid = document.getElementById('tourSimilarGrid');
+        const sec = document.getElementById('tourSimilarSection');
+        if (!grid || !sec) return;
+
+        const lang = getLang();
+        const stored = getAllStoredTours();
+        const pool = [];
+        const seenIds = new Set([tour.id]);
+
+        stored.concat(FALLBACK_CATALOG).forEach(t => {
+          if (t && t.id && !seenIds.has(t.id) && normalizeTitle(t.title) !== normalizeTitle(tour.title)) {
+            seenIds.add(t.id);
+            pool.push(t);
+          }
+        });
+
+        const similar = pool.slice(0, 4);
+        if (similar.length === 0) {
+          sec.style.display = 'none';
+          return;
+        }
+        sec.style.display = 'block';
+
+        const fromLbl = lang === 'ENG' ? 'from' : (lang === 'HY' ? 'սկսած' : 'от');
+        const perPersonLbl = lang === 'ENG' ? '/ person' : (lang === 'HY' ? '/ անձ' : '/ чел.');
+
+        grid.innerHTML = similar.map((item, idx) => {
+          const img = (Array.isArray(item.images) && item.images[0]) || item.image || 'assets/hero/tour-1-khorvirap.webp';
+          const price = Number(item.priceAmd || item.price || 12000) || 12000;
+          const dur = item.duration || '8–9 ч.';
+          return '<a href="tour.html?id=' + encodeURIComponent(item.id) + '" class="amaras-tour-similar-card" data-sim-idx="' + idx + '">' +
+            '<div class="amaras-tour-similar-img-wrap">' +
+              '<img src="' + escHtml(img) + '" alt="' + escHtml(item.title) + '" loading="lazy" />' +
+              '<span class="amaras-tour-similar-dur">' + escHtml(dur) + '</span>' +
+            '</div>' +
+            '<div class="amaras-tour-similar-body">' +
+              '<h3 class="amaras-tour-similar-title">' + escHtml(item.title) + '</h3>' +
+              '<p class="amaras-tour-similar-route">' + escHtml(item.locations || item.route || '') + '</p>' +
+              '<div class="amaras-tour-similar-price">' +
+                '<span class="amaras-tour-similar-from">' + escHtml(fromLbl) + '</span> ' +
+                '<strong>' + escHtml(formatPrice(price)) + '</strong> ' +
+                '<span class="amaras-tour-similar-unit">' + escHtml(perPersonLbl) + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</a>';
+        }).join('');
+
+        grid.querySelectorAll('.amaras-tour-similar-card').forEach(cardEl => {
+          cardEl.addEventListener('click', function () {
+            const idx = parseInt(this.getAttribute('data-sim-idx'), 10);
+            const chosen = similar[idx];
+            if (chosen) {
+              try {
+                sessionStorage.setItem('amaras_selected_tour', JSON.stringify(Object.assign({}, chosen, {
+                  sourceUrl: tour.sourceUrl || 'tours-group.html'
+                })));
+              } catch (e) {}
+            }
+          });
+        });
+      }
+
+      function updateShareLinks() {
+        const url = window.location.href;
+        const shareText = (tour.title || 'Amaras Tour') + ' — ' + url;
+        const waEl = document.getElementById('tourShareWa');
+        const tgEl = document.getElementById('tourShareTg');
+        if (waEl) waEl.href = 'https://wa.me/?text=' + encodeURIComponent(shareText);
+        if (tgEl) tgEl.href = 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(tour.title || 'Amaras Tour');
       }
 
       function renderTour() {
@@ -1024,7 +1793,7 @@
           dotsEl.style.display = 'flex';
           thumbsEl.innerHTML = images.map((imgSrc, idx) =>
             '<button type="button" class="amaras-tour-thumb-btn' + (idx === 0 ? ' is-active' : '') + '" data-idx="' + idx + '">' +
-            '<img src="' + imgSrc + '" alt="" loading="lazy" />' +
+            '<img src="' + escHtml(imgSrc) + '" alt="" loading="lazy" />' +
             '</button>'
           ).join('');
           dotsEl.innerHTML = images.map((_, idx) =>
@@ -1071,27 +1840,85 @@
           dateInp.min = new Date().toISOString().split('T')[0];
         }
 
+        document.querySelectorAll('#tourGuideLangGroup .amaras-tour-lang-pill').forEach(pill => {
+          pill.classList.toggle('is-active', pill.getAttribute('data-glang') === guideLang);
+        });
+
+        updateShareLinks();
         updateTotalAndLinks();
+        renderRouteMapAndTimeline();
+        renderSimilarTours();
       }
 
       function updateTotalAndLinks() {
-        document.getElementById('tourGuestsVal').textContent = guestCount;
+        const lang = getLang();
+        const totalAmd = calculateTotalAmd();
+        const totalGuests = adultsCount + childrenCount + infantsCount;
+
+        document.getElementById('tourAdultsVal').textContent = adultsCount;
+        document.getElementById('tourChildrenVal').textContent = childrenCount;
+        document.getElementById('tourInfantsVal').textContent = infantsCount;
+
+        document.getElementById('tourAdultsMinus').disabled = adultsCount <= 1;
+        document.getElementById('tourAdultsPlus').disabled = adultsCount >= 20;
+        document.getElementById('tourChildrenMinus').disabled = childrenCount <= 0;
+        document.getElementById('tourChildrenPlus').disabled = childrenCount >= 10;
+        document.getElementById('tourInfantsMinus').disabled = infantsCount <= 0;
+        document.getElementById('tourInfantsPlus').disabled = infantsCount >= 6;
+
         document.getElementById('tourDetailPrice').textContent = formatPrice(basePrice);
-        document.getElementById('tourBookingTotalPrice').textContent = formatPrice(basePrice * guestCount);
+        document.getElementById('tourBookingTotalPrice').textContent = formatPrice(totalAmd);
+
+        const breakdownEl = document.getElementById('tourBookingBreakdown');
+        if (breakdownEl) {
+          if (childrenCount > 0 || infantsCount > 0) {
+            const parts = [adultsCount + ' × ' + formatPrice(basePrice)];
+            if (childrenCount > 0) parts.push(childrenCount + ' × ' + formatPrice(Math.round(basePrice * 0.5)));
+            if (infantsCount > 0) {
+              const freeLbl = lang === 'ENG' ? 'free' : (lang === 'HY' ? 'անվճար' : 'бесплатно');
+              parts.push(infantsCount + ' × ' + freeLbl);
+            }
+            breakdownEl.textContent = parts.join(' + ');
+            breakdownEl.style.display = 'block';
+          } else {
+            breakdownEl.style.display = 'none';
+          }
+        }
 
         const oldPriceEl = document.getElementById('tourDetailOldPrice');
         if (oldPriceEl && oldPriceEl.getAttribute('data-base-price')) {
           oldPriceEl.textContent = formatPrice(Number(oldPriceEl.getAttribute('data-base-price')));
         }
 
+        const mobilePriceEl = document.getElementById('tourMobileBarPrice');
+        const mobileMetaEl = document.getElementById('tourMobileBarMeta');
+        if (mobilePriceEl) mobilePriceEl.textContent = formatPrice(totalAmd);
+        if (mobileMetaEl) {
+          if (lang === 'ENG') {
+            mobileMetaEl.textContent = totalGuests === 1 ? '1 guest' : totalGuests + ' guests';
+          } else if (lang === 'HY') {
+            mobileMetaEl.textContent = totalGuests + ' հյուր';
+          } else {
+            mobileMetaEl.textContent = adultsCount + ' взр.' +
+              (childrenCount ? ', ' + childrenCount + ' дет.' : '') +
+              (infantsCount ? ', ' + infantsCount + ' мл.' : '');
+          }
+        }
+
         const dateVal = document.getElementById('tourBookingDate').value || '';
+        const gLangName = getGuideLangName(guideLang, 'RU');
         const waMsg = 'Здравствуйте! Хочу забронировать тур: «' + (tour.title || 'Тур') + '»' +
-          (dateVal ? ', дата: ' + dateVal : '') + ', гостей: ' + guestCount + '.';
+          (dateVal ? ', дата: ' + dateVal : '') +
+          ', язык гида: ' + gLangName +
+          ', взрослых: ' + adultsCount +
+          (childrenCount ? ', детей (3–8): ' + childrenCount : '') +
+          (infantsCount ? ', младенцев (0–3): ' + infantsCount : '') +
+          '. Итого: ' + formatPrice(totalAmd) + '.';
         document.getElementById('tourPageBookWa').href = 'https://wa.me/37499250525?text=' + encodeURIComponent(waMsg);
       }
 
       function applyTourPageLabels() {
-        const lang = (window.currentLang || localStorage.getItem('amaras_preferred_lang') || 'RU').toUpperCase();
+        const lang = getLang();
         const labels = {
           RU: {
             about: 'О туре',
@@ -1124,9 +1951,28 @@
             bring: 'Что взять с собой',
             wear: 'Что надеть',
             date: 'Дата поездки',
-            guests: 'Количество гостей',
+            guests: 'Участники',
+            adults: 'Взрослые',
+            adultsAge: '8+ лет',
+            children: 'Дети',
+            childrenAge: '3–8 лет',
+            infants: 'Младенцы',
+            infantsAge: '0–3 года',
+            infantsFree: 'Бесплатно',
+            guideLang: 'Язык экскурсии',
             total: 'Итого:',
-            note: 'Бесплатная отмена за 24 часа. Поддержка 24/7.'
+            note: 'Бесплатная отмена за 24 часа. Поддержка 24/7.',
+            share: 'Поделиться',
+            gmaps: 'Открыть в Google Maps',
+            revTitle: 'Отзывы об экскурсии',
+            leaveRev: 'Оставить отзыв',
+            revName: 'Ваше имя *',
+            revLoc: 'Город / Страна',
+            revRating: 'Оценка:',
+            revText: 'Ваш отзыв *',
+            revSubmit: 'Отправить отзыв',
+            similar: 'Вам также может понравиться',
+            mobileBtn: 'Выбрать дату'
           },
           ENG: {
             about: 'About this tour',
@@ -1160,8 +2006,27 @@
             wear: 'What to wear',
             date: 'Travel date',
             guests: 'Guests',
+            adults: 'Adults',
+            adultsAge: '8+ yrs',
+            children: 'Children',
+            childrenAge: '3–8 yrs',
+            infants: 'Infants',
+            infantsAge: '0–3 yrs',
+            infantsFree: 'Free',
+            guideLang: 'Tour language',
             total: 'Total:',
-            note: 'Free cancellation up to 24 hours in advance. 24/7 support.'
+            note: 'Free cancellation up to 24 hours in advance. 24/7 support.',
+            share: 'Share',
+            gmaps: 'Open in Google Maps',
+            revTitle: 'Tour reviews',
+            leaveRev: 'Write a review',
+            revName: 'Your name *',
+            revLoc: 'City / Country',
+            revRating: 'Rating:',
+            revText: 'Your review *',
+            revSubmit: 'Submit review',
+            similar: 'You may also like',
+            mobileBtn: 'Select date'
           },
           HY: {
             about: 'Տուրի մասին',
@@ -1194,9 +2059,28 @@
             bring: 'Ինչ վերցնել ձեզ հետ',
             wear: 'Ինչ հագնել',
             date: 'Ուղևորության ամսաթիվը',
-            guests: 'Հյուրերի քանակը',
+            guests: 'Մասնակիցներ',
+            adults: 'Մեծահասակներ',
+            adultsAge: '8+ տարեկան',
+            children: 'Երեխաներ',
+            childrenAge: '3–8 տարեկան',
+            infants: 'Մանուկներ',
+            infantsAge: '0–3 տարեկան',
+            infantsFree: 'Անվճար',
+            guideLang: 'Էքսկուրսիայի լեզուն',
             total: 'Ընդամենը՝',
-            note: 'Անվճար չեղարկում 24 ժամ առաջ: Աջակցություն 24/7:'
+            note: 'Անվճար չեղարկում 24 ժամ առաջ: Աջակցություն 24/7:',
+            share: 'Կիսվել',
+            gmaps: 'Բացել Google Maps-ում',
+            revTitle: 'Կարծիքներ տուրի մասին',
+            leaveRev: 'Թողնել կարծիք',
+            revName: 'Ձեր անունը *',
+            revLoc: 'Քաղաք / Երկիր',
+            revRating: 'Գնահատական՝',
+            revText: 'Ձեր կարծիքը *',
+            revSubmit: 'Ուղարկել կարծիքը',
+            similar: 'Ձեզ կարող է դուր գալ նաև',
+            mobileBtn: 'Ընտրել օրը'
           }
         };
         const l = labels[lang] || labels.RU;
@@ -1222,37 +2106,198 @@
         document.getElementById('tourWearTitle').textContent = l.wear;
         document.getElementById('tourBookingDateLabel').textContent = l.date;
         document.getElementById('tourBookingGuestsLabel').textContent = l.guests;
+        document.getElementById('tourAdultsLabel').textContent = l.adults;
+        document.getElementById('tourAdultsAgeLabel').textContent = l.adultsAge;
+        document.getElementById('tourChildrenLabel').textContent = l.children;
+        document.getElementById('tourChildrenAgeLabel').textContent = l.childrenAge;
+        document.getElementById('tourInfantsLabel').textContent = l.infants;
+        document.getElementById('tourInfantsAgeLabel').textContent = l.infantsAge;
+        document.getElementById('tourInfantsFreeBadge').textContent = l.infantsFree;
+        document.getElementById('tourGuideLangLabel').textContent = l.guideLang;
         document.getElementById('tourBookingTotalLabel').textContent = l.total;
         document.getElementById('tourBookingNote').textContent = l.note;
+        document.getElementById('tourShareCopyLabel').textContent = l.share;
+        document.getElementById('tourGoogleMapsLabel').textContent = l.gmaps;
+        document.getElementById('tourReviewsTitle').textContent = l.revTitle;
+        document.getElementById('tourToggleReviewFormLabel').textContent = l.leaveRev;
+        document.getElementById('tourRevNameLabel').textContent = l.revName;
+        document.getElementById('tourRevLocationLabel').textContent = l.revLoc;
+        document.getElementById('tourRevRatingLabel').textContent = l.revRating;
+        document.getElementById('tourRevTextLabel').textContent = l.revText;
+        document.getElementById('tourRevSubmitBtn').textContent = l.revSubmit;
+        document.getElementById('tourSimilarTitle').textContent = l.similar;
+        document.getElementById('tourMobileBarBtn').textContent = l.mobileBtn;
+
+        renderRouteMapAndTimeline();
+        renderSimilarTours();
+        renderTourReviews();
+        updateTotalAndLinks();
       }
 
-      document.getElementById('tourGuestsMinus').addEventListener('click', function () {
-        if (guestCount > 1) {
-          guestCount--;
-          updateTotalAndLinks();
-        }
+      document.getElementById('tourAdultsMinus').addEventListener('click', function () {
+        if (adultsCount > 1) { adultsCount--; updateTotalAndLinks(); }
+      });
+      document.getElementById('tourAdultsPlus').addEventListener('click', function () {
+        if (adultsCount < 20) { adultsCount++; updateTotalAndLinks(); }
+      });
+      document.getElementById('tourChildrenMinus').addEventListener('click', function () {
+        if (childrenCount > 0) { childrenCount--; updateTotalAndLinks(); }
+      });
+      document.getElementById('tourChildrenPlus').addEventListener('click', function () {
+        if (childrenCount < 10) { childrenCount++; updateTotalAndLinks(); }
+      });
+      document.getElementById('tourInfantsMinus').addEventListener('click', function () {
+        if (infantsCount > 0) { infantsCount--; updateTotalAndLinks(); }
+      });
+      document.getElementById('tourInfantsPlus').addEventListener('click', function () {
+        if (infantsCount < 6) { infantsCount++; updateTotalAndLinks(); }
       });
 
-      document.getElementById('tourGuestsPlus').addEventListener('click', function () {
-        if (guestCount < 20) {
-          guestCount++;
+      document.querySelectorAll('#tourGuideLangGroup .amaras-tour-lang-pill').forEach(pill => {
+        pill.addEventListener('click', function () {
+          guideLang = this.getAttribute('data-glang') || 'RU';
+          document.querySelectorAll('#tourGuideLangGroup .amaras-tour-lang-pill').forEach(p => {
+            p.classList.toggle('is-active', p === this);
+          });
           updateTotalAndLinks();
-        }
+        });
       });
 
       document.getElementById('tourBookingDate').addEventListener('change', updateTotalAndLinks);
 
+      document.getElementById('tourShareCopyBtn').addEventListener('click', function () {
+        const shareUrl = window.location.href;
+        const shareTitle = tour.title || 'Amaras Tour';
+        const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+        if (isTouch && navigator.share) {
+          navigator.share({ title: shareTitle, url: shareUrl }).catch(() => {});
+          return;
+        }
+        const labelEl = document.getElementById('tourShareCopyLabel');
+        const lang = getLang();
+        const copiedTxt = lang === 'ENG' ? 'Copied!' : (lang === 'HY' ? 'Պատճենված է' : 'Скопировано!');
+        const origTxt = lang === 'ENG' ? 'Share' : (lang === 'HY' ? 'Կիսվել' : 'Поделиться');
+
+        const doneCopy = () => {
+          if (labelEl) {
+            labelEl.textContent = copiedTxt;
+            setTimeout(() => { labelEl.textContent = origTxt; }, 1800);
+          }
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(doneCopy).catch(() => {});
+        } else {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = shareUrl;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+            doneCopy();
+          } catch (e) {}
+        }
+      });
+
+      // Review form toggle & submission
+      const revForm = document.getElementById('tourReviewForm');
+      const toggleRevBtn = document.getElementById('tourToggleReviewFormBtn');
+      if (toggleRevBtn && revForm) {
+        toggleRevBtn.addEventListener('click', function () {
+          const isHidden = revForm.style.display === 'none' || !revForm.style.display;
+          revForm.style.display = isHidden ? 'block' : 'none';
+          const msg = document.getElementById('tourRevSuccessMsg');
+          if (msg) msg.style.display = 'none';
+        });
+      }
+
+      document.querySelectorAll('#tourRevStars .amaras-tour-star-btn').forEach(starBtn => {
+        starBtn.addEventListener('click', function () {
+          selectedReviewRating = parseInt(this.getAttribute('data-val'), 10) || 5;
+          document.querySelectorAll('#tourRevStars .amaras-tour-star-btn').forEach(b => {
+            b.classList.toggle('is-active', parseInt(b.getAttribute('data-val'), 10) <= selectedReviewRating);
+          });
+        });
+      });
+
+      if (revForm) {
+        revForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const author = (document.getElementById('tourRevName').value || '').trim();
+          const location = (document.getElementById('tourRevLocation').value || '').trim();
+          const text = (document.getElementById('tourRevText').value || '').trim();
+          if (!author || !text) return;
+
+          const newRev = {
+            tourId: tour.id || '',
+            tourTitle: tour.title || '',
+            author: author,
+            location: location,
+            rating: selectedReviewRating,
+            text: text,
+            date: new Date().toISOString().split('T')[0]
+          };
+
+          try {
+            const list = JSON.parse(localStorage.getItem('amaras_user_reviews') || '[]');
+            list.unshift(newRev);
+            localStorage.setItem('amaras_user_reviews', JSON.stringify(list));
+          } catch (err) {}
+
+          revForm.reset();
+          selectedReviewRating = 5;
+          document.querySelectorAll('#tourRevStars .amaras-tour-star-btn').forEach(b => b.classList.add('is-active'));
+          revForm.style.display = 'none';
+
+          const msgEl = document.getElementById('tourRevSuccessMsg');
+          if (msgEl) {
+            const lang = getLang();
+            msgEl.textContent = lang === 'ENG'
+              ? 'Thank you! Your review has been published.'
+              : (lang === 'HY' ? 'Շնորհակալություն։ Ձեր կարծիքը հրապարակվեց։' : 'Спасибо! Ваш отзыв добавлен.');
+            msgEl.style.display = 'block';
+          }
+          renderTourReviews();
+        });
+      }
+
+      // Mobile sticky bottom bar
+      const mobileBarBtn = document.getElementById('tourMobileBarBtn');
+      const bookingCardEl = document.getElementById('tourBookingCard');
+      const mobileStickyBar = document.getElementById('tourMobileStickyBar');
+      if (mobileBarBtn && bookingCardEl) {
+        mobileBarBtn.addEventListener('click', function () {
+          bookingCardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+      if (mobileStickyBar && bookingCardEl && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            mobileStickyBar.classList.toggle('is-hidden', entry.isIntersecting);
+          });
+        }, { threshold: 0.15 });
+        observer.observe(bookingCardEl);
+      }
+
       document.getElementById('tourPageAddToCart').addEventListener('click', function () {
         const btn = this;
         const images = Array.isArray(tour.images) && tour.images.length > 0 ? tour.images : [tour.image || 'assets/hero/tour-1-khorvirap.webp'];
+        const tourSlug = tour.id || (tour.title || 'tour').toLowerCase().replace(/[^a-zа-яё0-9]/gi, '_');
+        const travelDate = document.getElementById('tourBookingDate').value || '';
         const item = {
-          id: tour.id || (tour.title || 'tour').toLowerCase().replace(/[^a-zа-яё0-9]/gi, '_'),
+          id: tourSlug,
+          tourId: tourSlug,
           title: tour.title || 'Экскурсионный тур',
           price: basePrice,
           image: images[0],
           route: tour.locations || tour.route || '',
-          date: document.getElementById('tourBookingDate').value || '',
-          quantity: guestCount
+          date: travelDate,
+          guideLang: guideLang,
+          adults: adultsCount,
+          children: childrenCount,
+          infants: infantsCount,
+          quantity: adultsCount + childrenCount + infantsCount
         };
 
         if (typeof window.addToCart === 'function') {
@@ -1266,7 +2311,7 @@
         }
 
         const span = document.getElementById('tourAddToCartText');
-        const lang = (window.currentLang || localStorage.getItem('amaras_preferred_lang') || 'RU').toUpperCase();
+        const lang = getLang();
         const dict = (window.AMARAS_I18N && window.AMARAS_I18N[lang]) || {};
         btn.classList.add('is-added');
         if (span) span.textContent = dict.btn_added_to_cart || 'Добавлено';
@@ -1277,7 +2322,10 @@
         }, 1600);
       });
 
-      window.addEventListener('amarasCurrencyChanged', updateTotalAndLinks);
+      window.addEventListener('amarasCurrencyChanged', function () {
+        updateTotalAndLinks();
+        renderSimilarTours();
+      });
       window.addEventListener('amarasLanguageChanged', applyTourPageLabels);
       document.addEventListener('click', function (e) {
         if (e.target.closest('.amaras-lang-btn, .amaras-mobile-lang-item, .amaras-drawer-lang-tab')) {
@@ -1287,6 +2335,11 @@
 
       renderTour();
       applyTourPageLabels();
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', renderTourReviews);
+      } else {
+        setTimeout(renderTourReviews, 0);
+      }
     })();
   </script>
 

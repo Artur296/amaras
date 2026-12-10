@@ -3591,20 +3591,110 @@ function updateCartBadges() {
   });
 }
 
+function escapeCartHtml(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function calcCartItemSubtotal(item) {
+  const unitPrice = item.price || 0;
+  if (typeof item.adults === 'number') {
+    return Math.round(unitPrice * item.adults + unitPrice * 0.5 * (item.children || 0));
+  }
+  return unitPrice * (item.quantity || 1);
+}
+
+function calcCartItemGuests(item) {
+  if (typeof item.adults === 'number') {
+    return item.adults + (item.children || 0) + (item.infants || 0);
+  }
+  return item.quantity || 1;
+}
+
+function formatCartGuideLang(code, curLang) {
+  const c = (code || '').toUpperCase();
+  if (curLang === 'ENG') {
+    if (c === 'ENG') return 'English';
+    if (c === 'HY') return 'Armenian';
+    return 'Russian';
+  }
+  if (curLang === 'HY') {
+    if (c === 'ENG') return 'Անգլերեն';
+    if (c === 'HY') return 'Հայերեն';
+    return 'Ռուսերեն';
+  }
+  if (c === 'ENG') return 'English';
+  if (c === 'HY') return 'Հայերեն';
+  return 'Русский';
+}
+
+function formatCartItemMeta(item, curLang) {
+  const parts = [];
+  if (item.date) parts.push(item.date);
+  if (item.guideLang) parts.push(formatCartGuideLang(item.guideLang, curLang));
+  if (typeof item.adults === 'number') {
+    const c = item.children || 0;
+    const inf = item.infants || 0;
+    if (curLang === 'ENG') {
+      const g = [`Adults: ${item.adults}`];
+      if (c > 0) g.push(`Children (-50%): ${c}`);
+      if (inf > 0) g.push(`Infants: ${inf}`);
+      parts.push(g.join(', '));
+    } else if (curLang === 'HY') {
+      const g = [`Մեծահասակներ՝ ${item.adults}`];
+      if (c > 0) g.push(`Երեխաներ (-50%)՝ ${c}`);
+      if (inf > 0) g.push(`Մանուկներ՝ ${inf}`);
+      parts.push(g.join(', '));
+    } else {
+      const g = [`Взр: ${item.adults}`];
+      if (c > 0) g.push(`Дет (-50%): ${c}`);
+      if (inf > 0) g.push(`Млад: ${inf}`);
+      parts.push(g.join(', '));
+    }
+  }
+  return parts.join(' • ');
+}
+
 function addToCart(item) {
   const cart = getCart();
-  const existing = cart.find(i => i.id === item.id);
+  const baseId = item.id || ('tour_' + Date.now());
+  const cartId = item.cartKey
+    ? String(item.cartKey)
+    : ((item.date || item.guideLang) ? `${baseId}__${item.date || ''}__${item.guideLang || ''}` : baseId);
+  const existing = cart.find(i => i.id === cartId);
   if (existing) {
-    existing.quantity = (existing.quantity || 1) + (item.quantity || 1);
+    if (typeof item.adults === 'number' && typeof existing.adults === 'number') {
+      existing.adults = (existing.adults || 0) + item.adults;
+      existing.children = (existing.children || 0) + (item.children || 0);
+      existing.infants = (existing.infants || 0) + (item.infants || 0);
+      existing.quantity = calcCartItemGuests(existing);
+    } else {
+      existing.quantity = (existing.quantity || 1) + (item.quantity || 1);
+    }
   } else {
-    cart.push({
-      id: item.id || ('tour_' + Date.now()),
+    const newItem = {
+      id: cartId,
+      tourId: item.tourId || baseId,
       title: item.title || 'Экскурсионный тур',
       price: item.price || 12000,
       image: item.image || 'assets/hero/tour-1-khorvirap.jpg',
       route: item.route || '',
-      quantity: item.quantity || 1
-    });
+      date: item.date || '',
+      guideLang: item.guideLang || ''
+    };
+    if (typeof item.adults === 'number') {
+      newItem.adults = item.adults;
+      newItem.children = item.children || 0;
+      newItem.infants = item.infants || 0;
+      newItem.quantity = calcCartItemGuests(newItem);
+    } else {
+      newItem.quantity = item.quantity || 1;
+    }
+    cart.push(newItem);
   }
   saveCart(cart);
 
@@ -3620,9 +3710,18 @@ function updateCartItemQty(id, delta) {
   let cart = getCart();
   const item = cart.find(i => i.id === id);
   if (item) {
-    item.quantity = (item.quantity || 1) + delta;
-    if (item.quantity <= 0) {
-      cart = cart.filter(i => i.id !== id);
+    if (typeof item.adults === 'number') {
+      item.adults = Math.max(0, item.adults + delta);
+      if (item.adults <= 0 && (item.children || 0) <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      } else {
+        item.quantity = calcCartItemGuests(item);
+      }
+    } else {
+      item.quantity = (item.quantity || 1) + delta;
+      if (item.quantity <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
     }
   }
   saveCart(cart);
@@ -3675,30 +3774,39 @@ function renderCartPage() {
   if (itemsList) {
     itemsList.innerHTML = '';
     cart.forEach(item => {
-      const itemSubtotal = (item.price || 0) * (item.quantity || 1);
-      totalGuests += (item.quantity || 1);
+      const itemSubtotal = calcCartItemSubtotal(item);
+      const itemGuests = calcCartItemGuests(item);
+      totalGuests += itemGuests;
       totalPrice += itemSubtotal;
+
+      const metaText = formatCartItemMeta(item, curLang);
+      const safeId = escapeCartHtml(item.id);
+      const safeTitle = escapeCartHtml(item.title || '');
+      const safeRoute = escapeCartHtml(item.route || '');
+      const safeImg = escapeCartHtml(item.image || 'assets/hero/tour-1-khorvirap.jpg');
+      const displayQty = typeof item.adults === 'number' ? item.adults : (item.quantity || 1);
 
       const itemRow = document.createElement('div');
       itemRow.className = 'amaras-cart-item-row';
       itemRow.innerHTML = `
         <div class="amaras-cart-item-thumb">
-          <img src="${item.image || 'assets/hero/tour-1-khorvirap.jpg'}" alt="${item.title}" loading="lazy" />
+          <img src="${safeImg}" alt="${safeTitle}" loading="lazy" />
         </div>
         <div class="amaras-cart-item-info">
-          <div class="amaras-cart-item-title">${item.title}</div>
-          ${item.route ? `<div class="amaras-cart-item-route">${item.route}</div>` : ''}
+          <div class="amaras-cart-item-title">${safeTitle}</div>
+          ${safeRoute ? `<div class="amaras-cart-item-route">${safeRoute}</div>` : ''}
+          ${metaText ? `<div class="amaras-cart-item-meta">${escapeCartHtml(metaText)}</div>` : ''}
           <div class="amaras-cart-item-price-unit">${formatPrice(item.price || 0)} ${dict.per_person || '/ чел.'}</div>
         </div>
         <div class="amaras-cart-item-qty-ctrl">
-          <button type="button" class="amaras-qty-btn" onclick="updateCartItemQty('${item.id}', -1)" aria-label="Меньше">−</button>
-          <span class="amaras-qty-val">${item.quantity || 1}</span>
-          <button type="button" class="amaras-qty-btn" onclick="updateCartItemQty('${item.id}', 1)" aria-label="Больше">+</button>
+          <button type="button" class="amaras-qty-btn" onclick="updateCartItemQty('${safeId}', -1)" aria-label="Меньше">−</button>
+          <span class="amaras-qty-val">${displayQty}</span>
+          <button type="button" class="amaras-qty-btn" onclick="updateCartItemQty('${safeId}', 1)" aria-label="Больше">+</button>
         </div>
         <div class="amaras-cart-item-subtotal">
           ${formatPrice(itemSubtotal)}
         </div>
-        <button type="button" class="amaras-cart-item-remove" onclick="removeCartItem('${item.id}')" title="Удалить" aria-label="Удалить тур">
+        <button type="button" class="amaras-cart-item-remove" onclick="removeCartItem('${safeId}')" title="Удалить" aria-label="Удалить тур">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
         </button>
       `;
@@ -3724,8 +3832,11 @@ function renderCartPage() {
     const comment = commentInput && commentInput.value.trim() ? `\nПожелания: ${commentInput.value.trim()}` : '';
 
     let itemsText = cart.map((item, idx) => {
-      const sub = (item.price || 0) * (item.quantity || 1);
-      return `${idx + 1}. «${item.title}» — ${item.quantity} чел. × ${formatPrice(item.price || 0)} = ${formatPrice(sub)}`;
+      const sub = calcCartItemSubtotal(item);
+      const guests = calcCartItemGuests(item);
+      const meta = formatCartItemMeta(item, curLang);
+      const metaSuffix = meta ? ` (${meta})` : '';
+      return `${idx + 1}. «${item.title}»${metaSuffix} — ${guests} чел. = ${formatPrice(sub)}`;
     }).join('\n');
 
     let waText = '';
