@@ -191,9 +191,10 @@ a.rebrand-button.secondary---md:hover {
 
 @media (max-width: 480px) {
   .headingh3.rebrand-section-hero-frame-title {
-    font-size: 20px !important;
-    left: 20px !important;
-    max-width: calc(100% - 32px) !important;
+    font-size: clamp(19px, 5.4vw, 26px) !important;
+    left: 7.13% !important;
+    width: calc(100% - 14.26%) !important;
+    max-width: calc(100% - 14.26%) !important;
   }
 }
 
@@ -11143,8 +11144,8 @@ body.amaras-modal-locked {
 
 
 /* ==========================================================================
-   AMARAS HERO SHOWCASE TICKET (AUTHENTIC TICKET FROM SCREENSHOT)
-   Rounded corners, side cutouts, tilted angle, neon lime stars & "Ваш"
+   AMARAS HERO SHOWCASE TICKET (UPRIGHT 90deg, ENLARGED PROPORTIONAL CARD)
+   Rounded corners, side cutouts, upright 0deg angle, neon lime stars & "Ваш"
    ========================================================================== */
 
 .rebrand-section-hero-right {
@@ -11163,10 +11164,11 @@ body.amaras-modal-locked {
 }
 
 .rebrand-section-hero-frame-container {
-  width: 449px !important;
-  height: 634px !important;
+  width: 494px !important;
+  height: 698px !important;
+  aspect-ratio: 449 / 634 !important;
   position: relative !important;
-  transform: rotate(6.24deg);
+  transform: rotate(0deg);
   transform-origin: 50% 50% !important;
   will-change: transform !important;
   border-radius: 27px !important;
@@ -11182,12 +11184,18 @@ body.amaras-modal-locked {
   pointer-events: none !important;
 }
 
+.rebrand-section-hero-svg-frame svg {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
 .rebrand-section-hero-image-container {
   position: absolute !important;
-  top: 10px !important;
-  left: 10px !important;
-  width: 429px !important;
-  height: 428px !important;
+  top: 1.58% !important;
+  left: 2.23% !important;
+  width: 95.55% !important;
+  height: 67.51% !important;
   overflow: hidden !important;
   border-radius: 22px !important;
   z-index: 0 !important;
@@ -11205,21 +11213,24 @@ body.amaras-modal-locked {
 
 .rebrand-section-hero-frame-stars {
   position: absolute !important;
-  top: 512px !important;
-  left: 32px !important;
-  width: 134px !important;
-  height: 22px !important;
+  top: 80.76% !important;
+  left: 7.13% !important;
+  width: 29.84% !important;
+  height: auto !important;
   color: #C7FF32 !important;
   fill: #C7FF32 !important;
   z-index: 2 !important;
 }
 
-.rebrand-section-hero-frame-title {
+.rebrand-section-hero-frame-title,
+.headingh3.rebrand-section-hero-frame-title {
   position: absolute !important;
-  top: 548px !important;
-  left: 32px !important;
+  top: 86.44% !important;
+  left: 7.13% !important;
+  width: calc(100% - 14.26%) !important;
+  max-width: calc(100% - 14.26%) !important;
   z-index: 2 !important;
-  font-size: 32px !important;
+  font-size: 34px !important;
   font-weight: 800 !important;
   line-height: 1.15 !important;
   display: flex !important;
@@ -11231,13 +11242,13 @@ body.amaras-modal-locked {
 .rebrand-section-hero-title-fixed {
   color: #C7FF32 !important;
   font-weight: 800 !important;
-  font-size: 32px !important;
+  font-size: inherit !important;
 }
 
 .rebrand-section-hero-title-dynamic {
   color: #FFFFFF !important;
   font-weight: 800 !important;
-  font-size: 32px !important;
+  font-size: inherit !important;
 }
 
 /* Tablet and mobile scaling for the hero showcase card */
@@ -11265,30 +11276,57 @@ body.amaras-modal-locked {
   }
 
   .rebrand-section-hero-frame-container {
-    transform: rotate(3deg) scale(0.78);
+    width: min(420px, calc(100vw - 32px)) !important;
+    height: auto !important;
+    aspect-ratio: 449 / 634 !important;
+    transform: none !important;
     transform-origin: center center !important;
-    margin: -40px auto -30px !important;
+    margin: 0 auto !important;
+  }
+
+  .headingh3.rebrand-section-hero-frame-title,
+  .rebrand-section-hero-frame-title {
+    font-size: clamp(22px, 5.6vw, 31px) !important;
   }
 }
 
 @media (max-width: 480px) {
   .rebrand-section-hero-right {
-    margin: 4px auto 14px !important;
+    margin: 4px auto 18px !important;
     padding: 0 12px !important;
   }
 
   .rebrand-section-hero-frame-container {
-    transform: rotate(2.2deg) scale(0.68);
+    width: min(370px, calc(100vw - 24px)) !important;
+    height: auto !important;
+    aspect-ratio: 449 / 634 !important;
+    transform: none !important;
     transform-origin: center center !important;
-    margin: -60px auto -50px !important;
+    margin: 0 auto !important;
+  }
+
+  .headingh3.rebrand-section-hero-frame-title,
+  .rebrand-section-hero-frame-title {
+    font-size: clamp(19px, 5.4vw, 26px) !important;
+    left: 7.13% !important;
+    width: calc(100% - 14.26%) !important;
+    max-width: calc(100% - 14.26%) !important;
   }
 }
 
 @media (max-width: 360px) {
   .rebrand-section-hero-frame-container {
-    transform: rotate(1.8deg) scale(0.62);
+    width: calc(100vw - 20px) !important;
+    height: auto !important;
+    aspect-ratio: 449 / 634 !important;
+    transform: none !important;
     transform-origin: center center !important;
-    margin: -75px auto -65px !important;
+    margin: 0 auto !important;
+  }
+
+  .headingh3.rebrand-section-hero-frame-title,
+  .rebrand-section-hero-frame-title {
+    font-size: clamp(18px, 5.2vw, 23px) !important;
   }
 }
 

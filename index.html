@@ -72,7 +72,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Noto+Sans+Armenian:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link href="css/custom.css?v=98" rel="stylesheet" />
+  <link href="css/custom.css?v=102" rel="stylesheet" />
 </head>
 
 <body class="rebrand-body">
@@ -527,6 +527,11 @@
                   const pin = document.querySelector('[data-gsap="section-hero-pin"]');
                   if (!box) return;
 
+                  if (window.matchMedia('(hover: none)').matches || window.innerWidth <= 991) {
+                    box.style.transform = '';
+                    return;
+                  }
+
                   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
                   if (reduceMotion.matches) return;
 
@@ -535,7 +540,7 @@
                     transformOrigin: '50% 50%',
                     rotationX: 0,
                     rotationY: 0,
-                    rotationZ: 6.24,
+                    rotationZ: 0,
                   });
 
                   const rotateXTo = gsap.quickTo(box, 'rotationX', {
