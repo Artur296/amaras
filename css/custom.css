@@ -13265,6 +13265,7 @@ a[href*="tawk.to"],
 
 .amaras-tour-share-bar {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
@@ -13297,6 +13298,24 @@ a[href*="tawk.to"],
   border-color: #586EFF;
   color: #586EFF;
   background: rgba(88, 110, 255, 0.06);
+}
+
+.amaras-tour-share-btn.is-wa:hover {
+  border-color: #25D366;
+  color: #25D366;
+  background: rgba(37, 211, 102, 0.08);
+}
+
+.amaras-tour-share-btn.is-tg:hover {
+  border-color: #229ED9;
+  color: #229ED9;
+  background: rgba(34, 158, 217, 0.08);
+}
+
+.amaras-tour-share-btn.is-ig:hover {
+  border-color: #E1306C;
+  color: #E1306C;
+  background: rgba(225, 48, 108, 0.08);
 }
 
 /* Interactive Route Map & Step-by-Step Timeline */
@@ -13817,6 +13836,11 @@ a[href*="tawk.to"],
 
   .amaras-tour-lang-pills {
     grid-template-columns: 1fr;
+  }
+
+  .amaras-tour-share-btn.is-icon {
+    width: 40px;
+    min-height: 40px;
   }
 }
 
