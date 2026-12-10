@@ -630,6 +630,13 @@
       btn.classList.toggle('is-active', btn.getAttribute('data-mode') === state.mode);
     });
 
+    document.querySelectorAll('.amaras-dropdown-item[data-i18n="nav_transfers"], .amaras-mobile-sublink[data-i18n="nav_transfers"]').forEach(function (el) {
+      el.classList.toggle('is-active', state.mode !== 'hourly');
+    });
+    document.querySelectorAll('.amaras-dropdown-item[data-i18n="nav_hourly"], .amaras-mobile-sublink[data-i18n="nav_hourly"]').forEach(function (el) {
+      el.classList.toggle('is-active', state.mode === 'hourly');
+    });
+
     if (updateHash !== false && typeof history !== 'undefined' && history.replaceState) {
       try {
         var nextHash = (state.mode === 'hourly') ? '#hourly' : '';
@@ -1254,6 +1261,18 @@
       var bPrice = document.getElementById('modalBadgePrice');
       if (b && modal && modal.style.display === 'flex' && bPrice && !b.isCustom) {
         bPrice.textContent = formatMoney(b.price);
+      }
+    });
+
+    // Sync mode when clicking Почасовая аренда (#hourly) while already on transfers.html
+    global.addEventListener('hashchange', function () {
+      var hashHourly = (global.location && (global.location.hash === '#hourly' || String(global.location.search).indexOf('mode=hourly') !== -1));
+      switchTransportMode(hashHourly ? 'hourly' : 'transfer', false);
+      if (hashHourly) {
+        var sw = document.getElementById('transportModeSwitch');
+        if (sw && typeof sw.scrollIntoView === 'function') {
+          sw.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       }
     });
   }
