@@ -63,7 +63,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;family=Noto+Sans+Armenian:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
-<link href="css/custom.css?v=98" rel="stylesheet"/>
+<link href="css/custom.css?v=101" rel="stylesheet"/>
 </head>
 <body class="rebrand-body">
 <!-- Amaras Luxury Travel Preloader -->
@@ -414,7 +414,7 @@
       <span data-i18n="nav_fleet">Наш автопарк</span>
     </div>
     <h1 class="amaras-cat-title" data-i18n="fleet_hero_title">Автопарк Amaras Tour</h1>
-    <p class="amaras-cat-subtitle" data-i18n="fleet_hero_sub">Собственный автопарк премиум- и комфорт-класса для экскурсий, индивидуальных маршрутов и трансферов по всей Армении с опытными водителями.</p>
+    <p class="amaras-cat-subtitle" data-i18n="fleet_hero_sub">Собственный автопарк стандарт-, комфорт- и премиум-класса для экскурсий, индивидуальных маршрутов и трансферов по всей Армении с опытными водителями.</p>
   </div>
 </div>
 
@@ -469,26 +469,14 @@
         <button type="button" class="amaras-fleet-tab is-active" data-filter="all" onclick="filterFleetCategory('all')">
           <span data-i18n="fleet_tab_all">Все автомобили</span> <span class="amaras-tab-cnt">40</span>
         </button>
-        <button type="button" class="amaras-fleet-tab" data-filter="minibus" onclick="filterFleetCategory('minibus')">
-          <span data-i18n="fleet_tab_minibus">Микроавтобусы</span> <span class="amaras-tab-cnt">3</span>
-        </button>
-        <button type="button" class="amaras-fleet-tab" data-filter="minivan" onclick="filterFleetCategory('minivan')">
-          <span data-i18n="fleet_tab_minivan">Минивэны</span> <span class="amaras-tab-cnt">6</span>
-        </button>
-        <button type="button" class="amaras-fleet-tab" data-filter="premium" onclick="filterFleetCategory('premium')">
-          <span data-i18n="fleet_tab_premium">Премиум-класс</span> <span class="amaras-tab-cnt">9</span>
+        <button type="button" class="amaras-fleet-tab" data-filter="standard" onclick="filterFleetCategory('standard')">
+          <span data-i18n="fleet_tab_standard">Стандарт</span> <span class="amaras-tab-cnt">11</span>
         </button>
         <button type="button" class="amaras-fleet-tab" data-filter="comfort" onclick="filterFleetCategory('comfort')">
-          <span data-i18n="fleet_tab_comfort">Комфорт-класс</span> <span class="amaras-tab-cnt">5</span>
+          <span data-i18n="fleet_tab_comfort">Комфорт</span> <span class="amaras-tab-cnt">12</span>
         </button>
-        <button type="button" class="amaras-fleet-tab" data-filter="suv" onclick="filterFleetCategory('suv')">
-          <span data-i18n="fleet_tab_suv">Внедорожники 4×4</span> <span class="amaras-tab-cnt">8</span>
-        </button>
-        <button type="button" class="amaras-fleet-tab" data-filter="cabrio" onclick="filterFleetCategory('cabrio')">
-          <span data-i18n="fleet_tab_cabrio">Кабриолеты</span> <span class="amaras-tab-cnt">3</span>
-        </button>
-        <button type="button" class="amaras-fleet-tab" data-filter="luxe" onclick="filterFleetCategory('luxe')">
-          <span data-i18n="fleet_tab_luxe">Класс люкс</span> <span class="amaras-tab-cnt">6</span>
+        <button type="button" class="amaras-fleet-tab" data-filter="premium" onclick="filterFleetCategory('premium')">
+          <span data-i18n="fleet_tab_premium">Премиум</span> <span class="amaras-tab-cnt">17</span>
         </button>
       </div>
     </div>
@@ -509,10 +497,10 @@
     <!-- FLEET CARDS GRID -->
     <div class="amaras-fleet-grid" id="fleetGrid">
     <!-- VEHICLE 1: Mercedes-Benz V-Class -->
-    <div class="amaras-fleet-card" data-category="minibus" data-seats="7">
+    <div class="amaras-fleet-card" data-category="comfort" data-seats="7">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/mercedes_benz_v_class.jpg" alt="Mercedes-Benz V-Class" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-comfort">Микроавтобусы</span>
+        <span class="amaras-fleet-badge badge-comfort" data-i18n="fleet_tab_comfort">Комфорт</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -560,10 +548,10 @@
     </div>
 
     <!-- VEHICLE 2: Mercedes-Benz Sprinter — 15 -->
-    <div class="amaras-fleet-card" data-category="minibus" data-seats="15">
+    <div class="amaras-fleet-card" data-category="standard" data-seats="15">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/mercedes_benz_sprinter_15.jpg" alt="Mercedes-Benz Sprinter — 15" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-comfort">Микроавтобусы</span>
+        <span class="amaras-fleet-badge badge-standard" data-i18n="fleet_tab_standard">Стандарт</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -611,10 +599,10 @@
     </div>
 
     <!-- VEHICLE 3: Mercedes-Benz Sprinter — 19 -->
-    <div class="amaras-fleet-card" data-category="minibus" data-seats="19">
+    <div class="amaras-fleet-card" data-category="standard" data-seats="19">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/mercedes_benz_sprinter_19.jpg" alt="Mercedes-Benz Sprinter — 19" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-comfort">Микроавтобусы</span>
+        <span class="amaras-fleet-badge badge-standard" data-i18n="fleet_tab_standard">Стандарт</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -662,10 +650,10 @@
     </div>
 
     <!-- VEHICLE 4: Toyota Alphard -->
-    <div class="amaras-fleet-card" data-category="minivan" data-seats="6">
+    <div class="amaras-fleet-card" data-category="comfort" data-seats="6">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/toyota_alphard.png" alt="Toyota Alphard" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-vip">Минивэны</span>
+        <span class="amaras-fleet-badge badge-comfort" data-i18n="fleet_tab_comfort">Комфорт</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -713,10 +701,10 @@
     </div>
 
     <!-- VEHICLE 5: Toyota Sienna -->
-    <div class="amaras-fleet-card" data-category="minivan" data-seats="7">
+    <div class="amaras-fleet-card" data-category="comfort" data-seats="7">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/toyota_sienna.jpg" alt="Toyota Sienna" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-vip">Минивэны</span>
+        <span class="amaras-fleet-badge badge-comfort" data-i18n="fleet_tab_comfort">Комфорт</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -764,10 +752,10 @@
     </div>
 
     <!-- VEHICLE 6: Nissan Elgrand -->
-    <div class="amaras-fleet-card" data-category="minivan" data-seats="7">
+    <div class="amaras-fleet-card" data-category="comfort" data-seats="7">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/nissan_elgrand.png" alt="Nissan Elgrand" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-vip">Минивэны</span>
+        <span class="amaras-fleet-badge badge-comfort" data-i18n="fleet_tab_comfort">Комфорт</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -815,10 +803,10 @@
     </div>
 
     <!-- VEHICLE 7: Honda Odyssey -->
-    <div class="amaras-fleet-card" data-category="minivan" data-seats="7">
+    <div class="amaras-fleet-card" data-category="standard" data-seats="7">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/honda_odyssey.jpg" alt="Honda Odyssey" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-vip">Минивэны</span>
+        <span class="amaras-fleet-badge badge-standard" data-i18n="fleet_tab_standard">Стандарт</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -866,10 +854,10 @@
     </div>
 
     <!-- VEHICLE 8: BAW M7 -->
-    <div class="amaras-fleet-card" data-category="minivan" data-seats="8">
+    <div class="amaras-fleet-card" data-category="standard" data-seats="8">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/baw_m7.png" alt="BAW M7" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-vip">Минивэны</span>
+        <span class="amaras-fleet-badge badge-standard" data-i18n="fleet_tab_standard">Стандарт</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -917,10 +905,10 @@
     </div>
 
     <!-- VEHICLE 9: BAW M8 -->
-    <div class="amaras-fleet-card" data-category="minivan" data-seats="8">
+    <div class="amaras-fleet-card" data-category="standard" data-seats="8">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/baw_m8.jpg" alt="BAW M8" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-vip">Минивэны</span>
+        <span class="amaras-fleet-badge badge-standard" data-i18n="fleet_tab_standard">Стандарт</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -971,7 +959,7 @@
     <div class="amaras-fleet-card" data-category="premium" data-seats="4">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/mercedes_benz_s_class_w222.png" alt="Mercedes-Benz S-Class W222" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-vip">Автомобили премиум-класса</span>
+        <span class="amaras-fleet-badge badge-vip" data-i18n="fleet_tab_premium">Премиум</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -1022,7 +1010,7 @@
     <div class="amaras-fleet-card" data-category="premium" data-seats="4">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/mercedes_benz_s_class_w223.jpg" alt="Mercedes-Benz S-Class W223" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-vip">Автомобили премиум-класса</span>
+        <span class="amaras-fleet-badge badge-vip" data-i18n="fleet_tab_premium">Премиум</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -1073,7 +1061,7 @@
     <div class="amaras-fleet-card" data-category="premium" data-seats="4">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/bmw_7_series.jpg" alt="BMW 7 Series" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-vip">Автомобили премиум-класса</span>
+        <span class="amaras-fleet-badge badge-vip" data-i18n="fleet_tab_premium">Премиум</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -1124,7 +1112,7 @@
     <div class="amaras-fleet-card" data-category="premium" data-seats="5">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/bmw_x5.jpg" alt="BMW X5" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-vip">Автомобили премиум-класса</span>
+        <span class="amaras-fleet-badge badge-vip" data-i18n="fleet_tab_premium">Премиум</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -1175,7 +1163,7 @@
     <div class="amaras-fleet-card" data-category="premium" data-seats="5">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/bmw_x6.png" alt="BMW X6" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-vip">Автомобили премиум-класса</span>
+        <span class="amaras-fleet-badge badge-vip" data-i18n="fleet_tab_premium">Премиум</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -1226,7 +1214,7 @@
     <div class="amaras-fleet-card" data-category="premium" data-seats="5">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/lixiang_l7_ultra.jpg" alt="LiXiang L7 Ultra" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-vip">Автомобили премиум-класса</span>
+        <span class="amaras-fleet-badge badge-vip" data-i18n="fleet_tab_premium">Премиум</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -1274,10 +1262,10 @@
     </div>
 
     <!-- VEHICLE 16: Tesla Model 3 -->
-    <div class="amaras-fleet-card" data-category="premium" data-seats="5">
+    <div class="amaras-fleet-card" data-category="comfort" data-seats="5">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/tesla_model_3.png" alt="Tesla Model 3" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-vip">Автомобили премиум-класса</span>
+        <span class="amaras-fleet-badge badge-comfort" data-i18n="fleet_tab_comfort">Комфорт</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -1328,7 +1316,7 @@
     <div class="amaras-fleet-card" data-category="premium" data-seats="5">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/tesla_model_s.jpg" alt="Tesla Model S" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-vip">Автомобили премиум-класса</span>
+        <span class="amaras-fleet-badge badge-vip" data-i18n="fleet_tab_premium">Премиум</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -1376,10 +1364,10 @@
     </div>
 
     <!-- VEHICLE 18: Tesla Model Y -->
-    <div class="amaras-fleet-card" data-category="premium" data-seats="5">
+    <div class="amaras-fleet-card" data-category="comfort" data-seats="5">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/tesla_model_y.jpg" alt="Tesla Model Y" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-vip">Автомобили премиум-класса</span>
+        <span class="amaras-fleet-badge badge-comfort" data-i18n="fleet_tab_comfort">Комфорт</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -1430,7 +1418,7 @@
     <div class="amaras-fleet-card" data-category="comfort" data-seats="4">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/toyota_camry.png" alt="Toyota Camry" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-comfort">Комфорт-класс</span>
+        <span class="amaras-fleet-badge badge-comfort" data-i18n="fleet_tab_comfort">Комфорт</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -1478,10 +1466,10 @@
     </div>
 
     <!-- VEHICLE 20: Nissan Sentra -->
-    <div class="amaras-fleet-card" data-category="comfort" data-seats="4">
+    <div class="amaras-fleet-card" data-category="standard" data-seats="4">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/nissan_sentra.png" alt="Nissan Sentra" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-comfort">Комфорт-класс</span>
+        <span class="amaras-fleet-badge badge-standard" data-i18n="fleet_tab_standard">Стандарт</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -1529,10 +1517,10 @@
     </div>
 
     <!-- VEHICLE 21: Nissan Rogue -->
-    <div class="amaras-fleet-card" data-category="comfort" data-seats="4">
+    <div class="amaras-fleet-card" data-category="standard" data-seats="4">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/nissan_rogue.jpg" alt="Nissan Rogue" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-comfort">Комфорт-класс</span>
+        <span class="amaras-fleet-badge badge-standard" data-i18n="fleet_tab_standard">Стандарт</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -1580,10 +1568,10 @@
     </div>
 
     <!-- VEHICLE 22: BYD -->
-    <div class="amaras-fleet-card" data-category="comfort" data-seats="4">
+    <div class="amaras-fleet-card" data-category="standard" data-seats="4">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/byd.png" alt="BYD" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-comfort">Комфорт-класс</span>
+        <span class="amaras-fleet-badge badge-standard" data-i18n="fleet_tab_standard">Стандарт</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -1634,7 +1622,7 @@
     <div class="amaras-fleet-card" data-category="comfort" data-seats="4">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/hongqi.jpg" alt="Hongqi" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-comfort">Комфорт-класс</span>
+        <span class="amaras-fleet-badge badge-comfort" data-i18n="fleet_tab_comfort">Комфорт</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -1682,10 +1670,10 @@
     </div>
 
     <!-- VEHICLE 24: Toyota 4Runner -->
-    <div class="amaras-fleet-card" data-category="suv" data-seats="6">
+    <div class="amaras-fleet-card" data-category="standard" data-seats="6">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/toyota_4runner.jpg" alt="Toyota 4Runner" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-adventure">Внедорожники и автомобили 4×4</span>
+        <span class="amaras-fleet-badge badge-standard" data-i18n="fleet_tab_standard">Стандарт</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -1733,10 +1721,10 @@
     </div>
 
     <!-- VEHICLE 25: Mitsubishi Pajero -->
-    <div class="amaras-fleet-card" data-category="suv" data-seats="6">
+    <div class="amaras-fleet-card" data-category="standard" data-seats="6">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/mitsubishi_pajero.png" alt="Mitsubishi Pajero" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-adventure">Внедорожники и автомобили 4×4</span>
+        <span class="amaras-fleet-badge badge-standard" data-i18n="fleet_tab_standard">Стандарт</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -1784,10 +1772,10 @@
     </div>
 
     <!-- VEHICLE 26: Lexus LX 570 -->
-    <div class="amaras-fleet-card" data-category="suv" data-seats="6">
+    <div class="amaras-fleet-card" data-category="premium" data-seats="6">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/lexus_lx_570.png" alt="Lexus LX 570" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-adventure">Внедорожники и автомобили 4×4</span>
+        <span class="amaras-fleet-badge badge-vip" data-i18n="fleet_tab_premium">Премиум</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -1835,10 +1823,10 @@
     </div>
 
     <!-- VEHICLE 27: Lexus LX 470 -->
-    <div class="amaras-fleet-card" data-category="suv" data-seats="6">
+    <div class="amaras-fleet-card" data-category="comfort" data-seats="6">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/lexus_lx_470.png" alt="Lexus LX 470" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-adventure">Внедорожники и автомобили 4×4</span>
+        <span class="amaras-fleet-badge badge-comfort" data-i18n="fleet_tab_comfort">Комфорт</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -1886,10 +1874,10 @@
     </div>
 
     <!-- VEHICLE 28: Toyota Land Cruiser Prado -->
-    <div class="amaras-fleet-card" data-category="suv" data-seats="6">
+    <div class="amaras-fleet-card" data-category="comfort" data-seats="6">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/toyota_land_cruiser_prado.png" alt="Toyota Land Cruiser Prado" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-adventure">Внедорожники и автомобили 4×4</span>
+        <span class="amaras-fleet-badge badge-comfort" data-i18n="fleet_tab_comfort">Комфорт</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -1937,10 +1925,10 @@
     </div>
 
     <!-- VEHICLE 29: Dodge Durango -->
-    <div class="amaras-fleet-card" data-category="suv" data-seats="7">
+    <div class="amaras-fleet-card" data-category="standard" data-seats="7">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/dodge_durango.png" alt="Dodge Durango" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-adventure">Внедорожники и автомобили 4×4</span>
+        <span class="amaras-fleet-badge badge-standard" data-i18n="fleet_tab_standard">Стандарт</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -1988,10 +1976,10 @@
     </div>
 
     <!-- VEHICLE 30: Mercedes-Benz G-Class -->
-    <div class="amaras-fleet-card" data-category="suv" data-seats="5">
+    <div class="amaras-fleet-card" data-category="premium" data-seats="5">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/mercedes_benz_g_class.png" alt="Mercedes-Benz G-Class" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-adventure">Внедорожники и автомобили 4×4</span>
+        <span class="amaras-fleet-badge badge-vip" data-i18n="fleet_tab_premium">Премиум</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -2039,10 +2027,10 @@
     </div>
 
     <!-- VEHICLE 31: Mercedes-Benz GLE -->
-    <div class="amaras-fleet-card" data-category="suv" data-seats="5">
+    <div class="amaras-fleet-card" data-category="premium" data-seats="5">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/mercedes_benz_gle.jpg" alt="Mercedes-Benz GLE" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-adventure">Внедорожники и автомобили 4×4</span>
+        <span class="amaras-fleet-badge badge-vip" data-i18n="fleet_tab_premium">Премиум</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -2090,10 +2078,10 @@
     </div>
 
     <!-- VEHICLE 32: BMW M8 -->
-    <div class="amaras-fleet-card" data-category="cabrio" data-seats="4">
+    <div class="amaras-fleet-card" data-category="premium" data-seats="4">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/bmw_m8.jpg" alt="BMW M8" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-luxe">Кабриолеты</span>
+        <span class="amaras-fleet-badge badge-vip" data-i18n="fleet_tab_premium">Премиум</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -2141,10 +2129,10 @@
     </div>
 
     <!-- VEHICLE 33: Ford Mustang -->
-    <div class="amaras-fleet-card" data-category="cabrio" data-seats="4">
+    <div class="amaras-fleet-card" data-category="comfort" data-seats="4">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/ford_mustang.jpg" alt="Ford Mustang" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-luxe">Кабриолеты</span>
+        <span class="amaras-fleet-badge badge-comfort" data-i18n="fleet_tab_comfort">Комфорт</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -2192,10 +2180,10 @@
     </div>
 
     <!-- VEHICLE 34: Chevrolet Camaro -->
-    <div class="amaras-fleet-card" data-category="cabrio" data-seats="4">
+    <div class="amaras-fleet-card" data-category="comfort" data-seats="4">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/chevrolet_camaro.png" alt="Chevrolet Camaro" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-luxe">Кабриолеты</span>
+        <span class="amaras-fleet-badge badge-comfort" data-i18n="fleet_tab_comfort">Комфорт</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -2243,10 +2231,10 @@
     </div>
 
     <!-- VEHICLE 35: Rolls-Royce Phantom -->
-    <div class="amaras-fleet-card" data-category="luxe" data-seats="4">
+    <div class="amaras-fleet-card" data-category="premium" data-seats="4">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/rolls_royce_phantom.jpg" alt="Rolls-Royce Phantom" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-luxe">Автомобили класса люкс</span>
+        <span class="amaras-fleet-badge badge-vip" data-i18n="fleet_tab_premium">Премиум</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -2294,10 +2282,10 @@
     </div>
 
     <!-- VEHICLE 36: Rolls-Royce Cullinan -->
-    <div class="amaras-fleet-card" data-category="luxe" data-seats="4">
+    <div class="amaras-fleet-card" data-category="premium" data-seats="4">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/rolls_royce_cullinan.jpg" alt="Rolls-Royce Cullinan" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-luxe">Автомобили класса люкс</span>
+        <span class="amaras-fleet-badge badge-vip" data-i18n="fleet_tab_premium">Премиум</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -2345,10 +2333,10 @@
     </div>
 
     <!-- VEHICLE 37: Mercedes-Maybach -->
-    <div class="amaras-fleet-card" data-category="luxe" data-seats="4">
+    <div class="amaras-fleet-card" data-category="premium" data-seats="4">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/mercedes_maybach.jpg" alt="Mercedes-Maybach" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-luxe">Автомобили класса люкс</span>
+        <span class="amaras-fleet-badge badge-vip" data-i18n="fleet_tab_premium">Премиум</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -2396,10 +2384,10 @@
     </div>
 
     <!-- VEHICLE 38: Mercedes-Benz V-Class Maybach — 4 -->
-    <div class="amaras-fleet-card" data-category="luxe" data-seats="4">
+    <div class="amaras-fleet-card" data-category="premium" data-seats="4">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/mercedes_benz_v_class_maybach_4.png" alt="Mercedes-Benz V-Class Maybach — 4" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-luxe">Автомобили класса люкс</span>
+        <span class="amaras-fleet-badge badge-vip" data-i18n="fleet_tab_premium">Премиум</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -2447,10 +2435,10 @@
     </div>
 
     <!-- VEHICLE 39: Mercedes-Benz Sprinter Maybach — 8 -->
-    <div class="amaras-fleet-card" data-category="luxe" data-seats="8">
+    <div class="amaras-fleet-card" data-category="premium" data-seats="8">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/mercedes_benz_sprinter_maybach_8.png" alt="Mercedes-Benz Sprinter Maybach — 8" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-luxe">Автомобили класса люкс</span>
+        <span class="amaras-fleet-badge badge-vip" data-i18n="fleet_tab_premium">Премиум</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -2498,10 +2486,10 @@
     </div>
 
     <!-- VEHICLE 40: Mercedes-Maybach GLS -->
-    <div class="amaras-fleet-card" data-category="luxe" data-seats="4">
+    <div class="amaras-fleet-card" data-category="premium" data-seats="4">
       <div class="amaras-fleet-img-wrap">
         <img src="assets/fleet/mercedes_maybach_gls.png" alt="Mercedes-Maybach GLS" class="amaras-fleet-img" loading="lazy" />
-        <span class="amaras-fleet-badge badge-luxe">Автомобили класса люкс</span>
+        <span class="amaras-fleet-badge badge-vip" data-i18n="fleet_tab_premium">Премиум</span>
       </div>
       <div class="amaras-fleet-content">
         <div class="amaras-fleet-header">
@@ -2724,7 +2712,7 @@
 <svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.56 8.16l-1.92 9.07c-.14.65-.53.81-1.07.51l-2.95-2.18-1.42 1.37c-.16.16-.29.29-.6.29l.21-3.01 5.48-4.95c.24-.21-.05-.33-.37-.12l-6.77 4.26-2.92-.91c-.63-.2-.64-.63.13-.94l11.41-4.4c.53-.19.99.13.82.91z"></path></svg>
 </a>
 <a aria-label="WhatsApp" class="amaras-footer-social-link is-wa" href="https://wa.me/37499250525" rel="noopener" target="_blank">
-<svg width="2" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.92.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>
+<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.92.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>
 </a>
 </div>
 <div class="rebrand-section-footer-bottom-policy"><a class="body-2 color-content-primary-inversed" href="https://www.getyourguide.com/de-de/c/supplier-privacy-policy?visitor-id=EPO948QIBH7QNR5NS2DE5TS05GLM81R3">Privacy

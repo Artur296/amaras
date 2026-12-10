@@ -697,12 +697,9 @@
 
               <select id="fleetCategoryFilter" class="amaras-admin-select" onchange="renderFleet()">
                 <option value="all">Все категории</option>
-                <option value="VIP Минивэны">VIP Минивэны</option>
-                <option value="Микроавтобусы">Микроавтобусы</option>
-                <option value="Внедорожники 4x4">Внедорожники 4x4</option>
-                <option value="Представительский класс">Представительский класс</option>
-                <option value="Большие автобусы">Большие автобусы</option>
-                <option value="Комфорт Седаны">Комфорт Седаны</option>
+                <option value="Стандарт">Стандарт</option>
+                <option value="Комфорт">Комфорт</option>
+                <option value="Премиум">Премиум</option>
               </select>
             </div>
           </div>
@@ -1442,12 +1439,9 @@
           <div class="amaras-admin-form-group">
             <label class="amaras-admin-form-label">Категория</label>
             <select id="vehicleCategory" class="amaras-admin-form-select">
-              <option value="VIP Минивэны">VIP Минивэны</option>
-              <option value="Микроавтобусы">Микроавтобусы</option>
-              <option value="Внедорожники 4x4">Внедорожники 4x4</option>
-              <option value="Представительский класс">Представительский класс</option>
-              <option value="Большие автобусы">Большие автобусы</option>
-              <option value="Комфорт Седаны">Комфорт Седаны</option>
+              <option value="Стандарт">Стандарт</option>
+              <option value="Комфорт">Комфорт</option>
+              <option value="Премиум">Премиум</option>
             </select>
           </div>
 
@@ -2260,16 +2254,16 @@
     ];
 
     const DEFAULT_ADMIN_FLEET = [
-      { id: "fl-1", name: "Mercedes-Benz V-Class 250d VIP", category: "VIP Минивэны", plate: "01 AM 777", capacity: "6 мест", status: "available", driver: "Армен Саргсян", phone: "+374 91 112233", image: "assets/fleet/mercedes_benz_v_class.jpg" },
-      { id: "fl-2", name: "Mercedes-Benz V-Class Extra Long", category: "VIP Минивэны", plate: "02 AM 777", capacity: "7 мест", status: "route", driver: "Григор Манукян", phone: "+374 93 223344", image: "assets/fleet/mercedes_benz_v_class_maybach_4.png" },
-      { id: "fl-3", name: "Mercedes-Benz Sprinter 519 CDI VIP", category: "Микроавтобусы", plate: "05 AM 888", capacity: "19 мест", status: "available", driver: "Давид Аракелян", phone: "+374 94 334455", image: "assets/fleet/mercedes_benz_sprinter_19.jpg" },
-      { id: "fl-4", name: "Mercedes-Benz Sprinter Tourist", category: "Микроавтобусы", plate: "06 AM 888", capacity: "20 мест", status: "route", driver: "Карен Оганесян", phone: "+374 98 445566", image: "assets/fleet/mercedes_benz_sprinter_15.jpg" },
-      { id: "fl-5", name: "Toyota Land Cruiser 300 GR-Sport 4x4", category: "Внедорожники 4x4", plate: "10 AM 001", capacity: "4 места", status: "available", driver: "Ашот Петросян", phone: "+374 91 556677", image: "assets/fleet/toyota_4runner.jpg" },
-      { id: "fl-6", name: "Toyota Land Cruiser Prado 150 4x4", category: "Внедорожники 4x4", plate: "11 AM 002", capacity: "4 места", status: "route", driver: "Сурен Аветисян", phone: "+374 95 667788", image: "assets/fleet/toyota_land_cruiser_prado.png" },
-      { id: "fl-7", name: "Toyota Alphard Executive Lounge", category: "VIP Минивэны", plate: "12 AM 003", capacity: "6 мест", status: "available", driver: "Ваге Акопян", phone: "+374 99 778899", image: "assets/fleet/toyota_alphard.png" },
-      { id: "fl-8", name: "Mercedes-Benz S-Class W223 Maybach", category: "Представительский класс", plate: "77 AM 777", capacity: "3 места", status: "available", driver: "Артур Казарян", phone: "+374 91 889900", image: "assets/fleet/mercedes_benz_s_class_w223.jpg" },
-      { id: "fl-9", name: "Setra ComfortClass 515 HD", category: "Большие автобусы", plate: "50 AM 555", capacity: "49 мест", status: "route", driver: "Мкртич Торосян", phone: "+374 93 990011", image: "assets/fleet/coach.jpg" },
-      { id: "fl-10", name: "Mercedes-Benz Tourismo", category: "Большие автобусы", plate: "51 AM 555", capacity: "51 место", status: "service", driver: "Самвел Геворгян", phone: "+374 94 001122", image: "assets/fleet/bus.jpg" }
+      { id: "fl-1", name: "Mercedes-Benz V-Class 250d VIP", category: "Комфорт", plate: "01 AM 777", capacity: "6 мест", status: "available", driver: "Армен Саргсян", phone: "+374 91 112233", image: "assets/fleet/mercedes_benz_v_class.jpg" },
+      { id: "fl-2", name: "Mercedes-Benz V-Class Extra Long", category: "Премиум", plate: "02 AM 777", capacity: "7 мест", status: "route", driver: "Григор Манукян", phone: "+374 93 223344", image: "assets/fleet/mercedes_benz_v_class_maybach_4.png" },
+      { id: "fl-3", name: "Mercedes-Benz Sprinter 519 CDI", category: "Стандарт", plate: "05 AM 888", capacity: "19 мест", status: "available", driver: "Давид Аракелян", phone: "+374 94 334455", image: "assets/fleet/mercedes_benz_sprinter_19.jpg" },
+      { id: "fl-4", name: "Mercedes-Benz Sprinter Tourist", category: "Стандарт", plate: "06 AM 888", capacity: "15 мест", status: "route", driver: "Карен Оганесян", phone: "+374 98 445566", image: "assets/fleet/mercedes_benz_sprinter_15.jpg" },
+      { id: "fl-5", name: "Toyota 4Runner 4x4", category: "Стандарт", plate: "10 AM 001", capacity: "6 мест", status: "available", driver: "Ашот Петросян", phone: "+374 91 556677", image: "assets/fleet/toyota_4runner.jpg" },
+      { id: "fl-6", name: "Toyota Land Cruiser Prado 150", category: "Комфорт", plate: "11 AM 002", capacity: "6 мест", status: "route", driver: "Сурен Аветисян", phone: "+374 95 667788", image: "assets/fleet/toyota_land_cruiser_prado.png" },
+      { id: "fl-7", name: "Toyota Alphard Executive Lounge", category: "Комфорт", plate: "12 AM 003", capacity: "6 мест", status: "available", driver: "Ваге Акопян", phone: "+374 99 778899", image: "assets/fleet/toyota_alphard.png" },
+      { id: "fl-8", name: "Mercedes-Benz S-Class W223 Maybach", category: "Премиум", plate: "77 AM 777", capacity: "4 места", status: "available", driver: "Артур Казарян", phone: "+374 91 889900", image: "assets/fleet/mercedes_benz_s_class_w223.jpg" },
+      { id: "fl-9", name: "Setra ComfortClass 515 HD", category: "Комфорт", plate: "50 AM 555", capacity: "49 мест", status: "route", driver: "Мкртич Торосян", phone: "+374 93 990011", image: "assets/fleet/coach.jpg" },
+      { id: "fl-10", name: "Mercedes-Benz Tourismo", category: "Стандарт", plate: "51 AM 555", capacity: "51 место", status: "service", driver: "Самвел Геворгян", phone: "+374 94 001122", image: "assets/fleet/bus.jpg" }
     ];
 
     const DEFAULT_ADMIN_TRANSFERS = [
@@ -3103,7 +3097,7 @@
                   needUpdate = true;
                 } else {
                   v.image = v.image || 'assets/fleet/mercedes_benz_v_class.jpg';
-                  v.category = v.category || 'VIP Минивэны';
+                  v.category = v.category || 'Комфорт';
                   needUpdate = true;
                 }
               }
@@ -4416,7 +4410,7 @@
       document.getElementById('modalVehicleTitle').textContent = 'Добавить автомобиль';
       document.getElementById('vehicleEditId').value = '';
       document.getElementById('vehicleName').value = '';
-      document.getElementById('vehicleCategory').value = 'VIP Минивэны';
+      document.getElementById('vehicleCategory').value = 'Стандарт';
       document.getElementById('vehiclePhotoSelect').value = 'assets/fleet/mercedes_benz_v_class.jpg';
       document.getElementById('vehiclePhotoCustom').style.display = 'none';
       document.getElementById('vehiclePhotoCustom').value = '';
@@ -4436,7 +4430,7 @@
       document.getElementById('modalVehicleTitle').textContent = 'Редактировать автомобиль';
       document.getElementById('vehicleEditId').value = target.id;
       document.getElementById('vehicleName').value = target.name || '';
-      document.getElementById('vehicleCategory').value = target.category || 'VIP Минивэны';
+      document.getElementById('vehicleCategory').value = target.category || 'Стандарт';
 
       const photoSelect = document.getElementById('vehiclePhotoSelect');
       const customInput = document.getElementById('vehiclePhotoCustom');
@@ -4537,17 +4531,14 @@
     // FLEET CATEGORIES MANAGEMENT (Syncs with Individual Tour Builder & Site)
     // =========================================================================
     const DEFAULT_FLEET_CATEGORIES = [
-      { id: 'comfort', name: 'Седан Комфорт', desc: 'Идеально для пар и небольших семей (1–3 гостя). Мягкий плавный ход, кондиционер, просторный багажник.' },
-      { id: 'business', name: 'Бизнес-класс', desc: 'Премиальный уровень комфорта. Кожаный салон, климат-контроль, бесшумный ход и представительский статус.' },
-      { id: 'minivan', name: 'Минивэн Премиум', desc: 'Для семей и компаний (4–7 гостей). Капитанские кресла, панорамные окна, индивидуальный климат, вместительный багаж.' },
-      { id: 'suv', name: 'Внедорожник 4×4', desc: 'Повышенная проходимость для горных перевалов, каньонов, водопадов и труднодоступных вершин Армении.' },
-      { id: 'minibus', name: 'Микроавтобусы', desc: 'Для групп от 8 до 19 гостей с персональным комфортом.' },
-      { id: 'coach', name: 'Большие автобусы', desc: 'Туристический лайнер для больших организованных групп (20–50 гостей).' }
+      { id: 'standard', name: 'Стандарт', desc: 'Надёжные и практичные автомобили для комфортных поездок по Армении. Кондиционер, питьевая вода, Wi-Fi и опытный водитель.' },
+      { id: 'comfort', name: 'Комфорт', desc: 'Повышенный уровень удобства: просторный салон, мягкая подвеска, климат-контроль и максимум уюта на горных маршрутах.' },
+      { id: 'premium', name: 'Премиум', desc: 'Автомобили представительского и люкс-класса (Mercedes-Benz S-Class, V-Class, Maybach, Lexus LX). Безупречный сервис и статус.' }
     ];
 
     function getFleetCategories() {
       try {
-        const raw = localStorage.getItem('amaras_fleet_categories');
+        const raw = localStorage.getItem('amaras_fleet_categories_v2');
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed) && parsed.length > 0) return parsed;
@@ -4557,7 +4548,7 @@
     }
 
     function saveFleetCategories(cats) {
-      localStorage.setItem('amaras_fleet_categories', JSON.stringify(cats));
+      localStorage.setItem('amaras_fleet_categories_v2', JSON.stringify(cats));
       syncCategoryDropdowns();
       renderCategoriesList();
     }

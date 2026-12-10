@@ -131,15 +131,12 @@ const AMARAS_I18N = {
     "arm_apartments": "Квартиры в Ереване",
     "fleet_page_title": "Автопарк — Amaras Tour",
     "fleet_hero_title": "Автопарк Amaras Tour",
-    "fleet_hero_sub": "Собственный автопарк премиум- и комфорт-класса для экскурсий, индивидуальных маршрутов и трансферов по всей Армении с опытными водителями.",
+    "fleet_hero_sub": "Собственный автопарк стандарт-, комфорт- и премиум-класса для экскурсий, индивидуальных маршрутов и трансферов по всей Армении с опытными водителями.",
     "fleet_tab_all": "Все автомобили",
-    "fleet_tab_minibus": "Микроавтобусы",
-    "fleet_tab_minivan": "Минивэны",
-    "fleet_tab_premium": "Автомобили премиум-класса",
-    "fleet_tab_comfort": "Комфорт-класс",
-    "fleet_tab_suv": "Внедорожники и автомобили 4×4",
-    "fleet_tab_cabrio": "Кабриолеты",
-    "fleet_tab_luxe": "Автомобили класса люкс",
+    "fleet_tab_standard": "Стандарт",
+    "fleet_tab_comfort": "Комфорт",
+    "fleet_tab_premium": "Премиум",
+    "transfer_cls_all": "Все",
     "fleet_book_now": "Забронировать",
     "fleet_btn_order": "Заказать авто",
     "nav_transfers": "Трансферы",
@@ -160,16 +157,16 @@ const AMARAS_I18N = {
     "calc_results_label": "Results:",
     "calc_popular_title": "Popular transfers",
     "btn_select": "Select",
-    "meta_dist": "Distance:",
-    "meta_dur": "Duration:",
-    "veh_comfort_sedan": "Comfort Sedan",
-    "veh_elegant_sedan": "Elegant Sedan",
-    "veh_premium_sedan": "Premium Sedan",
-    "veh_suv": "SUV",
-    "veh_minivan": "Minivan",
-    "veh_minibus": "Minibus",
-    "veh_bus": "Bus",
-    "veh_coach_bus": "Coach Bus",
+    "meta_dist": "Расстояние:",
+    "meta_dur": "Время в пути:",
+    "veh_comfort_sedan": "Стандарт (Седан)",
+    "veh_elegant_sedan": "Комфорт (Седан)",
+    "veh_premium_sedan": "Премиум (Седан)",
+    "veh_suv": "Внедорожник (Комфорт)",
+    "veh_minivan": "Минивэн (Комфорт)",
+    "veh_minibus": "Микроавтобус (Стандарт)",
+    "veh_bus": "Автобус (Стандарт)",
+    "veh_coach_bus": "Туристический лайнер (Премиум)",
     "loc_yerevan": "Yerevan",
     "loc_airport": "Yerevan Airport (EVN)",
     "loc_aghveran": "Aghveran",
@@ -1189,15 +1186,12 @@ const AMARAS_I18N = {
     "arm_apartments": "Apartments in Yerevan",
     "fleet_page_title": "Our Fleet — Amaras Tour",
     "fleet_hero_title": "Amaras Tour Fleet",
-    "fleet_hero_sub": "Modern company-owned premium and comfort fleet for guided tours, custom trips, and transfers across Armenia with professional drivers.",
+    "fleet_hero_sub": "Modern company-owned standard, comfort, and premium fleet for guided tours, custom trips, and transfers across Armenia with professional drivers.",
     "fleet_tab_all": "All Vehicles",
-    "fleet_tab_minibus": "Minibuses",
-    "fleet_tab_minivan": "Minivans",
-    "fleet_tab_premium": "Premium Class",
-    "fleet_tab_comfort": "Comfort Class",
-    "fleet_tab_suv": "SUVs & 4×4",
-    "fleet_tab_cabrio": "Convertibles",
-    "fleet_tab_luxe": "Luxury Class",
+    "fleet_tab_standard": "Standard",
+    "fleet_tab_comfort": "Comfort",
+    "fleet_tab_premium": "Premium",
+    "transfer_cls_all": "All",
     "fleet_book_now": "Book Now",
     "fleet_btn_order": "Order Car",
     "nav_transfers": "Transfers",
@@ -1220,14 +1214,14 @@ const AMARAS_I18N = {
     "btn_select": "Select",
     "meta_dist": "Distance:",
     "meta_dur": "Duration:",
-    "veh_comfort_sedan": "Comfort Sedan",
-    "veh_elegant_sedan": "Elegant Sedan",
+    "veh_comfort_sedan": "Standard Sedan",
+    "veh_elegant_sedan": "Comfort Sedan",
     "veh_premium_sedan": "Premium Sedan",
-    "veh_suv": "SUV",
-    "veh_minivan": "Minivan",
-    "veh_minibus": "Minibus",
-    "veh_bus": "Bus",
-    "veh_coach_bus": "Coach Bus",
+    "veh_suv": "SUV (Comfort)",
+    "veh_minivan": "Minivan (Comfort)",
+    "veh_minibus": "Minibus (Standard)",
+    "veh_bus": "Bus (Standard)",
+    "veh_coach_bus": "Coach Bus (Premium)",
     "loc_yerevan": "Yerevan",
     "loc_airport": "Yerevan Airport (EVN)",
     "loc_aghveran": "Aghveran",
@@ -2247,15 +2241,12 @@ const AMARAS_I18N = {
     "arm_apartments": "Բնակարաններ Երևանում",
     "fleet_page_title": "Մեր ավտոպարկը — Amaras Tour",
     "fleet_hero_title": "Amaras Tour ավտոպարկ",
-    "fleet_hero_sub": "Սեփական պրեմիում և կոմֆորտ դասի ավտոպարկ էքսկուրսիաների, անհատական երթուղիների և տրանսֆերների համար ողջ Հայաստանով փորձառու վարորդներով:",
+    "fleet_hero_sub": "Սեփական ստանդարտ, կոմֆորտ և պրեմիում դասի ավտոպարկ էքսկուրսիաների, անհատական երթուղիների և տրանսֆերների համար ողջ Հայաստանով փորձառու վարորդներով:",
     "fleet_tab_all": "Բոլոր մեքենաները",
-    "fleet_tab_minibus": "Միկրոավտոբուսներ",
-    "fleet_tab_minivan": "Մինիվեններ",
-    "fleet_tab_premium": "Պրեմիում դաս",
-    "fleet_tab_comfort": "Կոմֆորտ դաս",
-    "fleet_tab_suv": "Ամենագնացներ և 4×4",
-    "fleet_tab_cabrio": "Կաբրիոլետներ",
-    "fleet_tab_luxe": "Լյուքս դաս",
+    "fleet_tab_standard": "Ստանդարտ",
+    "fleet_tab_comfort": "Կոմֆորտ",
+    "fleet_tab_premium": "Պրեմիում",
+    "transfer_cls_all": "Բոլորը",
     "fleet_book_now": "Ամրագրել",
     "fleet_btn_order": "Պատվիրել մեքենա",
     "nav_transfers": "Տրանսֆերներ",
@@ -2276,16 +2267,16 @@ const AMARAS_I18N = {
     "calc_results_label": "Results:",
     "calc_popular_title": "Popular transfers",
     "btn_select": "Select",
-    "meta_dist": "Distance:",
-    "meta_dur": "Duration:",
-    "veh_comfort_sedan": "Comfort Sedan",
-    "veh_elegant_sedan": "Elegant Sedan",
-    "veh_premium_sedan": "Premium Sedan",
-    "veh_suv": "SUV",
-    "veh_minivan": "Minivan",
-    "veh_minibus": "Minibus",
-    "veh_bus": "Bus",
-    "veh_coach_bus": "Coach Bus",
+    "meta_dist": "Հեռավորությունը՝",
+    "meta_dur": "Տևողությունը՝",
+    "veh_comfort_sedan": "Ստանդարտ սեդան",
+    "veh_elegant_sedan": "Կոմֆորտ սեդան",
+    "veh_premium_sedan": "Պրեմիում սեդան",
+    "veh_suv": "Ամենագնաց (Կոմֆորտ)",
+    "veh_minivan": "Մինիվեն (Կոմֆորտ)",
+    "veh_minibus": "Միկրոավտոբուս (Ստանդարտ)",
+    "veh_bus": "Ավտոբուս (Ստանդարտ)",
+    "veh_coach_bus": "Տուրիստական ավտոբուս (Պրեմիում)",
     "loc_yerevan": "Երևան",
     "loc_airport": "Զվարթնոց օդանավակայան",
     "loc_aghveran": "Աղվերան",
@@ -3174,7 +3165,8 @@ const AMARAS_I18N = {
     "fleet_desc_starex_mid": "Տարողունակ և գործնական մինիվեն մինչև 8 հոգանոց խմբերի համար՝ ընդարձակ բեռնախցիկով:",
     "fleet_desc_eclass_mid": "Էլեգանտ գերմանական բիզնես-սեդան՝ բարձր հարմարավետությամբ, անաղմուկ ընթացքով և սահուն վարմամբ:",
     "rev_author_default": "Հեղինակ",
-    "rev_meta_default": "Վայր • Ամսաթիվ",  }
+    "rev_meta_default": "Վայր • Ամսաթիվ",
+  }
 };
 
 const LANG_SHORT_LABELS = {
@@ -3576,7 +3568,7 @@ function getCart() {
 function saveCart(cart) {
   try {
     localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
-  } catch (e) {}
+  } catch (e) { }
   updateCartBadges();
 }
 
@@ -3911,7 +3903,7 @@ ${itemsText}
         };
         orders.unshift(newOrder);
         localStorage.setItem('amaras_admin_orders', JSON.stringify(orders));
-      } catch (err) {}
+      } catch (err) { }
     });
   }
 }
@@ -3945,6 +3937,7 @@ document.addEventListener('click', (e) => {
       const prefGuide = card.getAttribute('data-preferred-guide') || '';
       const metaNote = card.getAttribute('data-stage2-meta') || '';
 
+      addToCart({ id, title, price, image, route, quantity: 1 });
       addToCart({ id, title, price, image, route, quantity: 1, date: prefDate, guideLang: prefGuide, metaNote });
     }
   }
@@ -4020,18 +4013,18 @@ function closeAttractionDropdown() {
 
 function selectAttractionFilter(slug, el) {
   window.currentAttractionFilter = slug;
-  
+
   // Highlight active item
   document.querySelectorAll('.amaras-attr-item').forEach(item => {
     item.classList.toggle('is-active', item.getAttribute('data-attr-slug') === slug);
   });
-  
+
   // Update header label and pill
   const pill = document.getElementById('amarasAttrActivePill');
   const label = document.querySelector('.amaras-attr-toggle-label');
   const curLang = window.currentLang || localStorage.getItem('amaras_preferred_lang') || 'RU';
   const dict = (typeof AMARAS_I18N !== 'undefined' && AMARAS_I18N[curLang]) ? AMARAS_I18N[curLang] : {};
-  
+
   if (slug === 'all') {
     if (pill) {
       pill.style.display = 'none';
@@ -4047,7 +4040,7 @@ function selectAttractionFilter(slug, el) {
     }
     if (label) label.textContent = (dict.filter_by_attraction_short || 'Локация') + ':';
   }
-  
+
   // If Stage 2 group schedule filters are active, delegate unified filtering
   if (typeof window.applyAmarasGroupFilters === 'function') {
     window.applyAmarasGroupFilters();
@@ -4061,14 +4054,14 @@ function selectAttractionFilter(slug, el) {
     closeAttractionDropdown();
     return;
   }
-  
+
   const cards = grid.querySelectorAll('.amaras-cat-tour-card');
   let visibleCount = 0;
-  
+
   cards.forEach(card => {
     const cardAttrs = (card.getAttribute('data-attractions') || '').toLowerCase();
     const cardText = (card.textContent || '').toLowerCase();
-    
+
     let matches = false;
     if (slug === 'all') {
       matches = true;
@@ -4076,7 +4069,7 @@ function selectAttractionFilter(slug, el) {
       const slugKey = slug.toLowerCase();
       matches = cardAttrs.includes(slugKey) || cardText.includes(slugKey.replace(/-/g, ' '));
     }
-    
+
     if (matches) {
       card.style.display = '';
       visibleCount++;
@@ -4084,7 +4077,7 @@ function selectAttractionFilter(slug, el) {
       card.style.display = 'none';
     }
   });
-  
+
   // Update counter
   const counter = document.querySelector('.amaras-cat-grid-count');
   if (counter) {
@@ -4097,7 +4090,7 @@ function selectAttractionFilter(slug, el) {
       counter.textContent = `Գտնվել է ${visibleCount} առաջարկ`;
     }
   }
-  
+
   // Handle empty state
   let emptyState = grid.querySelector('.amaras-attr-empty-state');
   if (visibleCount === 0) {
@@ -4122,7 +4115,7 @@ function selectAttractionFilter(slug, el) {
   } else if (emptyState) {
     emptyState.style.display = 'none';
   }
-  
+
   closeAttractionDropdown();
 }
 
@@ -4130,7 +4123,7 @@ function filterAttractionList(query) {
   const q = (query || '').toLowerCase().trim();
   const clearBtn = document.getElementById('amarasAttrSearchClear');
   if (clearBtn) clearBtn.style.display = q ? 'block' : 'none';
-  
+
   const items = document.querySelectorAll('.amaras-attr-item');
   items.forEach(item => {
     if (item.classList.contains('is-all')) {
@@ -4165,7 +4158,7 @@ document.addEventListener('DOMContentLoaded', () => {
       toggleAttractionDropdown();
     });
   }
-  
+
   const searchInput = document.getElementById('amarasAttrSearchInput');
   if (searchInput) {
     searchInput.addEventListener('input', (e) => {
@@ -4182,7 +4175,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
-  
+
   const clearBtn = document.getElementById('amarasAttrSearchClear');
   if (clearBtn) {
     clearBtn.addEventListener('click', (e) => {
@@ -4190,7 +4183,7 @@ document.addEventListener('DOMContentLoaded', () => {
       clearAttractionSearch();
     });
   }
-  
+
   document.addEventListener('click', (e) => {
     const widget = document.getElementById('amarasAttrFilterWidget');
     if (widget && widget.classList.contains('is-open')) {
@@ -4288,7 +4281,7 @@ function updatePopularRouteNames() {
 function updateFleetCardsLanguage() {
   const curLang = window.currentLang || localStorage.getItem('amaras_preferred_lang') || 'RU';
   const dict = (typeof AMARAS_I18N !== 'undefined' && AMARAS_I18N[curLang]) ? AMARAS_I18N[curLang] : {};
-  
+
   // Update specs: seats, luggage, year, gearbox
   document.querySelectorAll('.spec-seats[data-seats]').forEach(el => {
     const n = el.getAttribute('data-seats');
@@ -4399,6 +4392,22 @@ function handleCalculateSubmit(e) {
   runTransferCalc();
   const res = document.getElementById('resultsBlock');
   if (res) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function filterTransferClass(cls, btnEl) {
+  document.querySelectorAll('#transferClassPills .amaras-transfer-class-pill').forEach(p => {
+    p.classList.toggle('is-active', cls ? p.getAttribute('data-tclass') === cls : p === btnEl);
+  });
+  const cards = document.querySelectorAll('#transferCardsGrid .amaras-transfer-card');
+  let visible = 0;
+  cards.forEach(card => {
+    const c = card.getAttribute('data-transfer-class') || 'standard';
+    const match = !cls || cls === 'all' || c === cls;
+    card.style.display = match ? '' : 'none';
+    if (match) visible++;
+  });
+  const numEl = document.getElementById('transferCountNum');
+  if (numEl) numEl.textContent = String(visible);
 }
 
 function filterTransferTab(mode, tabEl) {
@@ -4597,7 +4606,7 @@ document.addEventListener('click', (e) => {
       const target = norm(title);
       const found = stored.find(t => norm(t.title) === target);
       if (found && found.id) tourId = found.id;
-    } catch (err) {}
+    } catch (err) { }
   }
   if (!tourId) {
     tourId = card.id || title.toLowerCase().replace(/[^a-zа-яё0-9]+/gi, '-').replace(/^-|-$/g, '');
@@ -4622,7 +4631,7 @@ document.addEventListener('click', (e) => {
 
   try {
     sessionStorage.setItem('amaras_selected_tour', JSON.stringify(snapshot));
-  } catch (err) {}
+  } catch (err) { }
 
   window.location.href = 'tour.html?id=' + encodeURIComponent(tourId);
 });

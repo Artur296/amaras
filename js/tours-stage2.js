@@ -8,50 +8,52 @@
 
   var GUIDE_FEE_AMD = 25000;
 
+  var VEHICLE_CLASSES = [
+    {
+      id: 'standard',
+      mult: 1.0,
+      names: { RU: 'Стандарт', ENG: 'Standard', HY: 'Ստանդարտ' }
+    },
+    {
+      id: 'comfort',
+      mult: 1.25,
+      names: { RU: 'Комфорт', ENG: 'Comfort', HY: 'Կոմֆորտ' }
+    },
+    {
+      id: 'premium',
+      mult: 1.7,
+      names: { RU: 'Премиум', ENG: 'Premium', HY: 'Պրեմիում' }
+    }
+  ];
+
   var VEHICLE_TIERS = [
     {
       id: 'sedan',
       min: 1,
       max: 3,
       mult: 1.0,
-      names: {
-        RU: 'Седан Комфорт',
-        ENG: 'Comfort Sedan',
-        HY: 'Կոմֆորտ սեդան'
-      }
+      names: { RU: '1–3 чел.', ENG: '1–3 pax', HY: '1–3 անձ' }
     },
     {
       id: 'minivan',
       min: 4,
       max: 6,
       mult: 1.35,
-      names: {
-        RU: 'Минивэн (V-Class / Vito)',
-        ENG: 'Minivan (V-Class / Vito)',
-        HY: 'Մինիվեն (V-Class / Vito)'
-      }
+      names: { RU: '4–6 чел.', ENG: '4–6 pax', HY: '4–6 անձ' }
     },
     {
       id: 'minibus',
       min: 7,
       max: 14,
       mult: 1.85,
-      names: {
-        RU: 'Микроавтобус (Sprinter)',
-        ENG: 'Minibus (Sprinter)',
-        HY: 'Միկրոավտոբուս (Sprinter)'
-      }
+      names: { RU: '7–14 чел.', ENG: '7–14 pax', HY: '7–14 անձ' }
     },
     {
       id: 'bus',
       min: 15,
       max: 18,
       mult: 2.35,
-      names: {
-        RU: 'Большой минибас',
-        ENG: 'Large Minibus',
-        HY: 'Մեծ մինիբաս'
-      }
+      names: { RU: '15–18 чел.', ENG: '15–18 pax', HY: '15–18 անձ' }
     }
   ];
 
@@ -79,7 +81,7 @@
       },
       paxTitle: 'Количество человек',
       paxHint: 'Учитывайте также детей и младенцев',
-      vehicleTitle: 'Транспорт',
+      vehicleTitle: 'Класс автомобиля',
       guideTitle: 'Услуги гида',
       guideNone: 'Без гида',
       guideRu: 'Русский',
@@ -117,7 +119,7 @@
       },
       paxTitle: 'Number of travelers',
       paxHint: 'Include children and infants',
-      vehicleTitle: 'Vehicle',
+      vehicleTitle: 'Vehicle class',
       guideTitle: 'Guide service',
       guideNone: 'No guide',
       guideRu: 'Russian',
@@ -155,7 +157,7 @@
       },
       paxTitle: 'Մասնակիցների քանակը',
       paxHint: 'Ներառեք նաև երեխաներին և մանուկներին',
-      vehicleTitle: 'Տրանսպորտ',
+      vehicleTitle: 'Մեքենայի դասը',
       guideTitle: 'Գիդի ծառայություն',
       guideNone: 'Առանց գիդի',
       guideRu: 'Ռուսերեն',
@@ -313,11 +315,20 @@
     return VEHICLE_TIERS[VEHICLE_TIERS.length - 1];
   }
 
-  function calcPrivateTourPrice(baseSedanAmd, pax, guideOption) {
+  function getVehicleClassObj(clsId) {
+    var target = (clsId || 'standard').toLowerCase();
+    for (var i = 0; i < VEHICLE_CLASSES.length; i++) {
+      if (VEHICLE_CLASSES[i].id === target) return VEHICLE_CLASSES[i];
+    }
+    return VEHICLE_CLASSES[0];
+  }
+
+  function calcPrivateTourPrice(baseSedanAmd, pax, guideOption, vehicleClass) {
     var count = Math.max(1, Math.min(18, parseInt(pax, 10) || 1));
     var base = Math.max(0, Number(baseSedanAmd) || 0);
     var tier = getVehicleTier(count);
-    var vehicleAmd = Math.round((base * tier.mult) / 500) * 500;
+    var vClass = getVehicleClassObj(vehicleClass);
+    var vehicleAmd = Math.round((base * tier.mult * vClass.mult) / 500) * 500;
     var gOpt = guideOption || 'none';
     var guideAmd = gOpt !== 'none' ? GUIDE_FEE_AMD : 0;
     var totalAmd = vehicleAmd + guideAmd;
@@ -325,6 +336,7 @@
     return {
       pax: count,
       tier: tier,
+      vehicleClass: vClass,
       vehicleAmd: vehicleAmd,
       guideAmd: guideAmd,
       totalAmd: totalAmd,
@@ -767,12 +779,13 @@
     var paxMinus = document.getElementById('indCalcPaxMinus');
     var paxPlus = document.getElementById('indCalcPaxPlus');
     var paxValEl = document.getElementById('indCalcPaxVal');
-    var vehicleBadge = document.getElementById('indCalcVehicleBadge');
     var guideNoteEl = document.getElementById('indCalcGuideNote');
+    var classPills = Array.prototype.slice.call(calcBar.querySelectorAll('.amaras-ind-class-pill[data-vclass]'));
     var guidePills = Array.prototype.slice.call(calcBar.querySelectorAll('.amaras-ind-guide-pill[data-guide]'));
 
     var state = {
       pax: 2,
+      vclass: 'standard',
       guide: 'none'
     };
 
@@ -808,7 +821,6 @@
     function updateCalculatorUI() {
       var lang = getLang();
       var s = getStrings(lang);
-      var tier = getVehicleTier(state.pax);
 
       var paxLbl = document.getElementById('indCalcPaxLabel');
       var paxHint = document.getElementById('indCalcPaxHint');
@@ -824,9 +836,12 @@
       if (paxMinus) paxMinus.disabled = state.pax <= 1;
       if (paxPlus) paxPlus.disabled = state.pax >= 18;
 
-      if (vehicleBadge) {
-        vehicleBadge.textContent = tier.names[lang] + ' • ' + tier.min + '–' + tier.max + ' ' + s.paxShort;
-      }
+      classPills.forEach(function (pill) {
+        var cId = pill.getAttribute('data-vclass') || 'standard';
+        var cObj = getVehicleClassObj(cId);
+        pill.classList.toggle('is-active', cId === state.vclass);
+        pill.textContent = cObj.names[lang] || cObj.names.RU;
+      });
 
       guidePills.forEach(function (pill) {
         var g = pill.getAttribute('data-guide') || 'none';
@@ -853,7 +868,7 @@
         var waBtn = card.querySelector('.amaras-cat-card-btn');
 
         var baseSedan = priceEl ? (parseInt(priceEl.getAttribute('data-private-base') || '', 10) || 35000) : 35000;
-        var res = calcPrivateTourPrice(baseSedan, state.pax, state.guide);
+        var res = calcPrivateTourPrice(baseSedan, state.pax, state.guide, state.vclass);
 
         if (priceEl) {
           priceEl.setAttribute('data-base-price', String(res.totalAmd));
@@ -867,7 +882,8 @@
         }
 
         var gDisplay = getGuideDisplay(state.guide, lang);
-        var metaText = res.tier.names[lang] + ' (' + res.pax + ' ' + s.paxShort + ') • ' +
+        var clsDisplay = res.vehicleClass.names[lang] || res.vehicleClass.names.RU;
+        var metaText = clsDisplay + ' (' + res.pax + ' ' + s.paxShort + ') • ' +
           (state.guide === 'none' ? s.guideNone : (s.guideLabelShort + ': ' + gDisplay));
         if (cfgPill) cfgPill.textContent = metaText;
 
@@ -878,7 +894,7 @@
           var tourTitle = titleEl ? titleEl.textContent.trim() : 'Индивидуальный тур';
           var waText = 'Здравствуйте! Хочу забронировать индивидуальный тур: «' + tourTitle + '».' +
             '\n• Участников: ' + res.pax + ' чел.' +
-            '\n• Транспорт: ' + res.tier.names.RU +
+            '\n• Класс авто: ' + res.vehicleClass.names.RU +
             '\n• Гид: ' + (state.guide === 'none' ? 'Без гида' : getGuideDisplay(state.guide, 'RU')) +
             '\n• Стоимость за тур: ' + formatMoney(res.totalAmd) + ' (≈ ' + formatMoney(res.perPersonAmd) + ' / чел.)';
           waBtn.href = 'https://wa.me/37499250525?text=' + encodeURIComponent(waText);
@@ -903,6 +919,13 @@
       });
     }
 
+    classPills.forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        state.vclass = pill.getAttribute('data-vclass') || 'standard';
+        updateCalculatorUI();
+      });
+    });
+
     guidePills.forEach(function (pill) {
       pill.addEventListener('click', function () {
         state.guide = pill.getAttribute('data-guide') || 'none';
@@ -926,12 +949,14 @@
   }
 
   global.AmarasStage2 = {
+    VEHICLE_CLASSES: VEHICLE_CLASSES,
     VEHICLE_TIERS: VEHICLE_TIERS,
     GUIDE_FEE_AMD: GUIDE_FEE_AMD,
     parseDaysAttr: parseDaysAttr,
     getWeekdaysInRange: getWeekdaysInRange,
     getNextMatchingDate: getNextMatchingDate,
     filterGroupTourItem: filterGroupTourItem,
+    getVehicleClassObj: getVehicleClassObj,
     getVehicleTier: getVehicleTier,
     calcPrivateTourPrice: calcPrivateTourPrice,
     formatDaysLabel: formatDaysLabel

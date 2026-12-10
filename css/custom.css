@@ -6568,7 +6568,7 @@ body[data-lang="HY"] .rebrand-section-hero h1 {
 /* Step 2: Vehicles Grid */
 .amaras-veh-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 14px;
 }
 
@@ -10580,10 +10580,16 @@ body.amaras-modal-locked {
   border: 1px solid rgba(147, 197, 253, 0.35);
 }
 
-.amaras-fleet-badge.badge-comfort {
-  background: rgba(31, 41, 55, 0.85);
-  color: #FFFFFF;
+.amaras-fleet-badge.badge-standard {
+  background: rgba(55, 65, 81, 0.88);
+  color: #F3F4F6;
   border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.amaras-fleet-badge.badge-comfort {
+  background: rgba(63, 85, 224, 0.92);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .amaras-fleet-badge.badge-adventure {
@@ -13524,7 +13530,7 @@ a[href*="tawk.to"],
   padding: 9px 0;
 }
 
-.amaras-tour-guest-row + .amaras-tour-guest-row {
+.amaras-tour-guest-row+.amaras-tour-guest-row {
   border-top: 1px solid rgba(49, 47, 47, 0.08);
 }
 
@@ -14409,6 +14415,7 @@ a[href*="tawk.to"],
 }
 
 @media (max-width: 768px) {
+
   .amaras-group-schedule-bar,
   .amaras-ind-calc-bar {
     flex-direction: column;
@@ -14495,5 +14502,76 @@ a[href*="tawk.to"],
 
   .amaras-sched-thumb {
     display: none;
+  }
+}
+
+/* 3-Class Vehicle Pills (Individual Calculator & Transfers Filter) */
+.amaras-ind-class-pills,
+.amaras-transfer-class-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.amaras-ind-class-pill,
+.amaras-transfer-class-pill {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(49, 47, 47, 0.14);
+  background: #F8FAFC;
+  color: #312F2F;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: all 0.2s ease;
+}
+
+.amaras-ind-class-pill:hover,
+.amaras-transfer-class-pill:hover {
+  border-color: #586EFF;
+  color: #586EFF;
+}
+
+.amaras-ind-class-pill.is-active,
+.amaras-transfer-class-pill.is-active {
+  background: #312F2F;
+  border-color: #312F2F;
+  color: #C7FF32;
+}
+
+.amaras-transfer-results-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media (max-width: 768px) {
+  .amaras-ind-class-pills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .amaras-ind-class-pill {
+    width: 100%;
+    padding: 0 8px;
+    font-size: 12.5px;
+  }
+
+  .amaras-transfer-class-pills {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .amaras-transfer-class-pill {
+    width: 100%;
+    padding: 0 10px;
   }
 }
