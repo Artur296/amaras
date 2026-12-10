@@ -74,7 +74,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;family=Noto+Sans+Armenian:wght@400;500;600;700;800;900&amp;display=swap"
     rel="stylesheet" />
-  <link href="css/custom.css?v=111" rel="stylesheet" />
+  <link href="css/custom.css?v=112" rel="stylesheet" />
 </head>
 
 <body class="rebrand-body">
@@ -505,7 +505,7 @@
       </div>
     </div>
   </div>
-  <script src="js/translations.js?v=105"></script>
+  <script src="js/translations.js?v=107"></script>
   <script src="js/currency.js?v=95"></script>
   <script src="js/auth.js?v=1"></script>
   <script src="js/global-search.js?v=2"></script>
@@ -929,12 +929,32 @@
                       <label class="amaras-form-label" for="builder-date">Дата поездки</label>
                       <input class="amaras-form-input" id="builder-date" type="date" />
                     </div>
-                    <div class="amaras-form-field">
-                      <label class="amaras-form-label">Количество гостей</label>
-                      <div class="amaras-guest-counter">
-                        <button class="amaras-counter-btn" id="btn-guest-minus" type="button">−</button>
-                        <span class="amaras-counter-val" id="builder-guests-val">2</span>
-                        <button class="amaras-counter-btn" id="btn-guest-plus" type="button">+</button>
+                    <div class="amaras-form-field is-full">
+                      <div class="amaras-builder-pax-grid">
+                        <div class="amaras-builder-pax-item">
+                          <label class="amaras-form-label" data-i18n="builder_adults_lbl">Взрослые (8+)</label>
+                          <div class="amaras-guest-counter">
+                            <button class="amaras-counter-btn" id="btn-guest-minus" type="button">−</button>
+                            <span class="amaras-counter-val" id="builder-guests-val">2</span>
+                            <button class="amaras-counter-btn" id="btn-guest-plus" type="button">+</button>
+                          </div>
+                        </div>
+                        <div class="amaras-builder-pax-item">
+                          <label class="amaras-form-label" data-i18n="builder_children_lbl">Дети (3–8)</label>
+                          <div class="amaras-guest-counter">
+                            <button class="amaras-counter-btn" id="btn-child-minus" type="button">−</button>
+                            <span class="amaras-counter-val" id="builder-children-val">0</span>
+                            <button class="amaras-counter-btn" id="btn-child-plus" type="button">+</button>
+                          </div>
+                        </div>
+                        <div class="amaras-builder-pax-item">
+                          <label class="amaras-form-label" data-i18n="builder_infants_lbl">Младенцы (0–3)</label>
+                          <div class="amaras-guest-counter">
+                            <button class="amaras-counter-btn" id="btn-infant-minus" type="button">−</button>
+                            <span class="amaras-counter-val" id="builder-infants-val">0</span>
+                            <button class="amaras-counter-btn" id="btn-infant-plus" type="button">+</button>
+                          </div>
+                        </div>
                       </div>
                     </div>
                     <div class="amaras-form-field">
@@ -2242,21 +2262,47 @@
         });
       });
 
-      // 4. Guests counter
+      // 4. Guests counters (Adults, Children, Infants)
+      state.adults = 2;
+      state.children = 0;
+      state.infants = 0;
+      const btnChildMinus = document.getElementById('btn-child-minus');
+      const btnChildPlus = document.getElementById('btn-child-plus');
+      const childValEl = document.getElementById('builder-children-val');
+      const btnInfantMinus = document.getElementById('btn-infant-minus');
+      const btnInfantPlus = document.getElementById('btn-infant-plus');
+      const infantValEl = document.getElementById('builder-infants-val');
+
+      function syncBuilderPax() {
+        state.guests = state.adults + state.children + state.infants;
+        if (guestValEl) guestValEl.textContent = state.adults;
+        if (childValEl) childValEl.textContent = state.children;
+        if (infantValEl) infantValEl.textContent = state.infants;
+        updateSummary();
+      }
+
       if (btnGuestMinus && btnGuestPlus) {
         btnGuestMinus.addEventListener('click', () => {
-          if (state.guests > 1) {
-            state.guests--;
-            guestValEl.textContent = state.guests;
-            updateSummary();
-          }
+          if (state.adults > 1) { state.adults--; syncBuilderPax(); }
         });
         btnGuestPlus.addEventListener('click', () => {
-          if (state.guests < 20) {
-            state.guests++;
-            guestValEl.textContent = state.guests;
-            updateSummary();
-          }
+          if (state.adults < 20) { state.adults++; syncBuilderPax(); }
+        });
+      }
+      if (btnChildMinus && btnChildPlus) {
+        btnChildMinus.addEventListener('click', () => {
+          if (state.children > 0) { state.children--; syncBuilderPax(); }
+        });
+        btnChildPlus.addEventListener('click', () => {
+          if (state.children < 15) { state.children++; syncBuilderPax(); }
+        });
+      }
+      if (btnInfantMinus && btnInfantPlus) {
+        btnInfantMinus.addEventListener('click', () => {
+          if (state.infants > 0) { state.infants--; syncBuilderPax(); }
+        });
+        btnInfantPlus.addEventListener('click', () => {
+          if (state.infants < 10) { state.infants++; syncBuilderPax(); }
         });
       }
 
@@ -2341,6 +2387,10 @@
         const clientName = state.name ? state.name : (curLang === 'ENG' ? 'Guest' : (curLang === 'HY' ? 'Հյուր' : 'Гость'));
         const clientPhone = state.phone ? state.phone : '';
 
+        const paxStrEn = `${state.adults} adults` + (state.children ? `, ${state.children} children` : '') + (state.infants ? `, ${state.infants} infants` : '');
+        const paxStrHy = `${state.adults} մեծ.` + (state.children ? `, ${state.children} եր.` : '') + (state.infants ? `, ${state.infants} ման.` : '');
+        const paxStrRu = `${state.adults} взр.` + (state.children ? `, ${state.children} дет.` : '') + (state.infants ? `, ${state.infants} мл.` : '');
+
         let waMsg = '';
         if (curLang === 'ENG') {
           const notesText = state.notes ? `\nSpecial requests: ${state.notes}` : '';
@@ -2348,7 +2398,7 @@
 - Locations: ${locNamesList}
 - Vehicle: ${state.vehicle.name}
 - Services: ${srvNamesList}
-- Guests: ${state.guests}
+- Guests: ${paxStrEn}
 - Date: ${dateText}
 - Contact: ${clientName} ${clientPhone}${notesText}
 
@@ -2359,7 +2409,7 @@ Please let me know vehicle availability and exact pricing. Thank you!`;
 - Վայրեր՝ ${locNamesList}
 - Մեքենա՝ ${state.vehicle.name}
 - Ծառայություններ՝ ${srvNamesList}
-- Ուղևորներ՝ ${state.guests}
+- Ուղևորներ՝ ${paxStrHy}
 - Նախընտրած օր՝ ${dateText}
 - Պատվիրատու՝ ${clientName} ${clientPhone}${notesText}
 
@@ -2370,7 +2420,7 @@ Please let me know vehicle availability and exact pricing. Thank you!`;
 - Локации: ${locNamesList}
 - Автомобиль: ${state.vehicle.name}
 - Услуги: ${srvNamesList}
-- Гостей: ${state.guests}
+- Участники: ${paxStrRu}
 - Желаемая дата: ${dateText}
 - Заказчик: ${clientName} ${clientPhone}${notesText}
 

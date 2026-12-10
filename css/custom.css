@@ -17414,3 +17414,23 @@ a[href*="tawk.to"],
   .amaras-pkg-input { font-size: 16px !important; }
   .amaras-qb-add-btn { width: 100%; }
 }
+
+/* Tour Builder: 3-column Adults / Children / Infants Grid */
+.amaras-builder-pax-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.amaras-builder-pax-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+@media (max-width: 575px) {
+  .amaras-builder-pax-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
