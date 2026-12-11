@@ -17881,3 +17881,504 @@ a[href*="tawk.to"],
     justify-content: center;
   }
 }
+
+/* ==========================================================================
+   LODGING PARITY (armenia-hotels.html & armenia-apartments.html)
+   ========================================================================== */
+.amaras-ldg-top-meta {
+  margin-bottom: 20px;
+}
+
+.amaras-ldg-action-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.amaras-ldg-map-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1.5px solid #586EFF;
+  background: #FFFFFF;
+  color: #586EFF;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.amaras-ldg-map-btn:hover,
+.amaras-ldg-map-btn.is-active {
+  background: #586EFF;
+  color: #FFFFFF;
+}
+
+.amaras-ldg-pax-split {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #F3F4F6;
+}
+
+.amaras-ldg-pax-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+}
+
+.amaras-ldg-pax-lbl {
+  font-size: 13px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.amaras-ldg-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.amaras-ldg-stepper button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #D1D5DB;
+  background: #FFFFFF;
+  color: #1F2937;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.amaras-ldg-stepper button:hover {
+  border-color: #586EFF;
+  color: #586EFF;
+}
+
+.amaras-ldg-stepper strong {
+  min-width: 18px;
+  text-align: center;
+  font-size: 14px;
+  color: #111827;
+}
+
+.amaras-ldg-am-sort-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #F3F4F6;
+}
+
+.amaras-ldg-sort-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.amaras-ldg-sort-lbl {
+  font-size: 13px;
+  font-weight: 700;
+  color: #4B5563;
+}
+
+.amaras-ldg-sort-select {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #D1D5DB;
+  background: #FFFFFF;
+  color: #1F2937;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.amaras-ldg-map-panel {
+  margin-bottom: 24px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+}
+
+.amaras-ldg-leaflet-canvas {
+  width: 100%;
+  height: 400px;
+  background: #EEF2F7;
+}
+
+.amaras-ldg-map-bubble {
+  background: #312F2F;
+  color: #C7FF32;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 999px;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  border: 2px solid #FFFFFF;
+}
+
+.amaras-ldg-map-popup {
+  width: 210px;
+  font-family: inherit;
+}
+
+.amaras-ldg-map-popup img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.amaras-ldg-map-popup strong {
+  display: block;
+  font-size: 13.5px;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+.amaras-ldg-map-popup-price {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #586EFF;
+  margin-bottom: 8px;
+}
+
+.amaras-ldg-map-popup-btn {
+  width: 100%;
+  min-height: 36px;
+  border: none;
+  border-radius: 8px;
+  background: #312F2F;
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.amaras-ldg-details-btn {
+  flex: 1 1 auto;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1.5px solid #E5E7EB;
+  background: #FFFFFF;
+  color: #1F2937;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.amaras-ldg-details-btn:hover {
+  border-color: #586EFF;
+  color: #586EFF;
+}
+
+.amaras-ldg-card {
+  cursor: pointer;
+}
+
+/* Quick View Modal */
+.amaras-ldg-qv-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100020;
+  background: rgba(17, 24, 39, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.amaras-ldg-qv-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background: #FFFFFF;
+  border-radius: 22px;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.35);
+}
+
+.amaras-ldg-qv-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(31, 31, 36, 0.82);
+  color: #FFFFFF;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.amaras-ldg-qv-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #1F2937;
+}
+
+.amaras-ldg-qv-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.amaras-ldg-qv-rating {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #312F2F;
+  color: #C7FF32;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.amaras-ldg-qv-body {
+  padding: 22px 24px 24px;
+}
+
+.amaras-ldg-qv-title {
+  margin: 0 0 6px;
+  font-size: 21px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.amaras-ldg-qv-loc {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #586EFF;
+  margin-bottom: 6px;
+}
+
+.amaras-ldg-qv-checkin {
+  font-size: 13px;
+  color: #6B7280;
+  margin-bottom: 12px;
+}
+
+.amaras-ldg-qv-desc {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #374151;
+}
+
+.amaras-ldg-qv-lbl {
+  font-size: 12.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6B7280;
+  margin-bottom: 8px;
+}
+
+.amaras-ldg-qv-am-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.amaras-ldg-qv-am-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #F3F4F6;
+  color: #1F2937;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.amaras-ldg-qv-tier-wrap {
+  margin-bottom: 16px;
+}
+
+.amaras-ldg-qv-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.amaras-ldg-qv-tier-btn {
+  min-height: 42px;
+  border-radius: 10px;
+  border: 1.5px solid #E5E7EB;
+  background: #FFFFFF;
+  color: #1F2937;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.amaras-ldg-qv-tier-btn.is-active {
+  border-color: #586EFF;
+  background: #EEF2FF;
+  color: #3F55E0;
+}
+
+.amaras-ldg-qv-price-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  margin-bottom: 16px;
+}
+
+.amaras-ldg-qv-night {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.amaras-ldg-qv-sub {
+  font-size: 12.5px;
+  color: #6B7280;
+}
+
+.amaras-ldg-qv-total {
+  font-size: 22px;
+  font-weight: 900;
+  color: #111827;
+}
+
+.amaras-ldg-qv-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Airport Transfer Cross-link CTA */
+.amaras-ldg-transfer-cta {
+  margin-top: 36px;
+  padding: 28px 30px;
+  border-radius: 20px;
+  background: #312F2F;
+  color: #FFFFFF;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.amaras-ldg-transfer-cta-text h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.amaras-ldg-transfer-cta-text p {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 620px;
+  line-height: 1.5;
+}
+
+.amaras-ldg-transfer-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: #C7FF32;
+  color: #1F1F24 !important;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.amaras-ldg-transfer-cta-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.94;
+}
+
+.amaras-ldg-faq-wrap {
+  margin-top: 36px;
+}
+
+@media (max-width: 767px) {
+  .amaras-ldg-action-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .amaras-ldg-map-btn {
+    justify-content: center;
+  }
+  .amaras-ldg-pax-split {
+    grid-template-columns: 1fr;
+  }
+  .amaras-ldg-am-sort-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .amaras-ldg-sort-wrap {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .amaras-ldg-sort-select,
+  .amaras-ldg-input {
+    font-size: 16px;
+  }
+  .amaras-ldg-leaflet-canvas {
+    height: 300px;
+  }
+  .amaras-ldg-qv-body {
+    padding: 18px 16px 20px;
+  }
+  .amaras-ldg-qv-tiers {
+    grid-template-columns: 1fr;
+  }
+  .amaras-ldg-qv-actions {
+    grid-template-columns: 1fr;
+  }
+  .amaras-ldg-transfer-cta {
+    padding: 22px 18px;
+  }
+  .amaras-ldg-transfer-cta-btn {
+    width: 100%;
+  }
+}
