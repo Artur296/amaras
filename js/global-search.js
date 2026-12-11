@@ -195,13 +195,38 @@
     // Initial highlight based on actual page + hash
     setActiveKey(resolveByUrl());
 
-    // Immediate highlight on click
+    // Immediate highlight on click + guaranteed scroll-to-top / navigate home for Главная
     var scrollLockUntil = 0;
+    var isHomePage = (function () {
+      var f = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+      return f === '' || f === 'index.html';
+    })();
+
     navLinks.concat(mobLinks).forEach(function (el) {
-      el.addEventListener('click', function () {
+      el.addEventListener('click', function (e) {
         var key = getLinkKey(el);
         setActiveKey(key);
         scrollLockUntil = Date.now() + 900;
+
+        if (key === 'nav_home') {
+          if (isHomePage) {
+            e.preventDefault();
+            if (window.location.hash && window.history && window.history.replaceState) {
+              window.history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.documentElement.scrollTop = 0;
+            if (typeof window.closeAmarasMobileMenu === 'function') {
+              try { window.closeAmarasMobileMenu(); } catch (err) {}
+            }
+          } else {
+            var href = (el.getAttribute('href') || '').trim();
+            if (!href || href === '#') {
+              e.preventDefault();
+              window.location.href = 'index.html';
+            }
+          }
+        }
       });
     });
 
