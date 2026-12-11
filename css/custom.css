@@ -5352,7 +5352,7 @@ body[data-lang="HY"] .rebrand-section-hero h1 {
 }
 
 .amaras-tour-item-arrow {
-  color: #9CA3AF;
+  color: #6B7280;
   flex-shrink: 0;
   transition: transform 0.2s ease, color 0.2s ease;
 }
@@ -5667,7 +5667,7 @@ body[data-lang="HY"] .rebrand-section-hero h1 {
 }
 
 .amaras-pop-reviews-count {
-  color: #9CA3AF;
+  color: #52525B;
   font-size: 12px;
 }
 
@@ -5730,7 +5730,7 @@ body[data-lang="HY"] .rebrand-section-hero h1 {
 
 .amaras-pop-price-label {
   font-size: 11.5px;
-  color: #9CA3AF;
+  color: #52525B;
   font-weight: 500;
 }
 
@@ -6136,7 +6136,7 @@ body[data-lang="HY"] .rebrand-section-hero h1 {
 }
 
 .amaras-cat-card-reviews {
-  color: #9CA3AF;
+  color: #52525B;
   font-size: 12px;
 }
 
@@ -6206,7 +6206,7 @@ body[data-lang="HY"] .rebrand-section-hero h1 {
 
 .amaras-cat-card-price-label {
   font-size: 11.5px;
-  color: #9CA3AF;
+  color: #52525B;
 }
 
 .amaras-cat-card-price-val {
@@ -8286,7 +8286,7 @@ body {
 }
 
 .amaras-cat-acc-subitem svg {
-  color: #9CA3AF;
+  color: #6B7280;
   transition: transform 0.2s ease, color 0.2s ease;
 }
 
@@ -8616,7 +8616,7 @@ body.amaras-modal-locked {
 .amaras-auth-input-icon {
   position: absolute;
   left: 14px;
-  color: #9CA3AF;
+  color: #52525B;
   pointer-events: none;
   transition: color 0.2s ease;
 }
@@ -8637,7 +8637,7 @@ body.amaras-modal-locked {
 }
 
 .amaras-auth-input-box input::placeholder {
-  color: #9CA3AF;
+  color: #6B7280;
   font-size: 13.5px;
 }
 
@@ -8664,7 +8664,7 @@ body.amaras-modal-locked {
   height: 30px;
   border: none;
   background: transparent;
-  color: #9CA3AF;
+  color: #52525B;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -8824,7 +8824,7 @@ body.amaras-modal-locked {
   background: #FFFFFF;
   padding: 0 12px;
   font-size: 11.5px;
-  color: #9CA3AF;
+  color: #52525B;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   font-weight: 600;
@@ -9656,13 +9656,13 @@ body.amaras-modal-locked {
 }
 
 .amaras-attr-search-input::placeholder {
-  color: #9CA3AF;
+  color: #6B7280;
 }
 
 .amaras-attr-search-clear {
   border: none;
   background: transparent;
-  color: #9CA3AF;
+  color: #6B7280;
   cursor: pointer;
   font-size: 14px;
   padding: 0 4px;
@@ -10659,7 +10659,7 @@ body.amaras-modal-locked {
 }
 
 .amaras-fleet-spec-item svg {
-  color: #9CA3AF;
+  color: #6B7280;
   flex-shrink: 0;
 }
 
@@ -10705,7 +10705,7 @@ body.amaras-modal-locked {
 
 .amaras-fleet-price-label {
   font-size: 11px;
-  color: #9CA3AF;
+  color: #52525B;
   text-transform: uppercase;
   font-weight: 700;
   letter-spacing: 0.4px;
@@ -10727,7 +10727,7 @@ body.amaras-modal-locked {
 .amaras-price-period {
   font-size: 12px;
   font-weight: 600;
-  color: #9CA3AF;
+  color: #52525B;
 }
 
 .amaras-fleet-actions {
@@ -18948,5 +18948,136 @@ html {
     padding-left: max(16px, env(safe-area-inset-left));
     padding-right: max(16px, env(safe-area-inset-right));
     padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}
+
+/* === UI-DESIGN SYSTEMIC POLISH === */
+/* Applied from global ui-design skill: 8pt spacing tokens, WCAG AA/AAA contrast,
+   universal :focus-visible keyboard rings, >=44px mobile touch targets,
+   complete component states (:disabled / :active / aria-invalid), and reduced motion. */
+
+:root {
+  /* 8-point spacing scale */
+  --amaras-space-1: 4px;
+  --amaras-space-2: 8px;
+  --amaras-space-3: 12px;
+  --amaras-space-4: 16px;
+  --amaras-space-5: 24px;
+  --amaras-space-6: 32px;
+  --amaras-space-7: 48px;
+  --amaras-space-8: 64px;
+
+  /* Semantic brand tokens */
+  --amaras-ink: #312F2F;
+  --amaras-ink-muted: #52525B;
+  --amaras-surface: #FFFFFF;
+  --amaras-surface-subtle: #F7F8FA;
+  --amaras-accent: #586EFF;
+  --amaras-accent-hover: #465CE8;
+  --amaras-lime: #C7FF32;
+  --amaras-danger: #DC2626;
+  --amaras-success: #15803D;
+
+  /* Motion tokens (150-300ms, ease-out) */
+  --amaras-dur-fast: 150ms;
+  --amaras-dur-base: 220ms;
+  --amaras-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Documented z-index scale */
+  --amaras-z-dropdown: 100;
+  --amaras-z-sticky: 1000;
+  --amaras-z-drawer: 10000;
+  --amaras-z-modal: 99990;
+  --amaras-z-toast: 100000;
+}
+
+/* 1. Keyboard Focus Visibility (fixes Invisible Focus sharp edge) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--amaras-accent) !important;
+  outline-offset: 2px !important;
+}
+
+/* High-contrast lime focus ring on dark charcoal surfaces */
+.rebrand-nav-bar a:focus-visible,
+.rebrand-nav-bar button:focus-visible,
+.rebrand-section-hero a:focus-visible,
+.rebrand-section-hero button:focus-visible,
+.rebrand-footer a:focus-visible,
+.rebrand-footer button:focus-visible,
+.amaras-mobile-drawer a:focus-visible,
+.amaras-mobile-drawer button:focus-visible,
+.amaras-cookie-banner button:focus-visible,
+.amaras-cookie-banner a:focus-visible,
+.amaras-admin-body a:focus-visible,
+.amaras-admin-body button:focus-visible,
+.amaras-admin-body input:focus-visible,
+.amaras-admin-body select:focus-visible,
+.amaras-admin-body textarea:focus-visible {
+  outline: 2px solid var(--amaras-lime) !important;
+  outline-offset: 2px !important;
+}
+
+/* 2. Complete Component State Mapping (:disabled, :active, invalid) */
+button:disabled,
+button[aria-disabled="true"],
+input:disabled,
+select:disabled,
+textarea:disabled {
+  opacity: 0.48;
+  cursor: not-allowed !important;
+}
+
+button:not(:disabled):active,
+.amaras-cat-card-btn:not(:disabled):active,
+.amaras-tr-book-btn:not(:disabled):active,
+.amaras-lg-book-btn:not(:disabled):active,
+.amaras-cart-checkout-btn:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"],
+.is-error {
+  border-color: var(--amaras-danger) !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14) !important;
+}
+
+/* 3. Touch Target Enforcement (>= 44x44px on touch / mobile devices) */
+@media (pointer: coarse), (max-width: 768px) {
+  .amaras-mobile-close,
+  .amaras-rev-modal-close,
+  .amaras-auth-close-btn,
+  .amaras-video-modal-close,
+  .amaras-admin-modal-close,
+  .amaras-modal-close,
+  .amaras-qty-btn,
+  .amaras-admin-icon-btn,
+  .amaras-qb-stepper button,
+  .amaras-ldg-stepper button,
+  .amaras-tour-stepper button,
+  .amaras-ind-stepper button,
+  .amaras-tr-pop-nav {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* 4. Global Reduced Motion (fixes Animation Assault sharp edge) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

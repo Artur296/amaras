@@ -277,20 +277,23 @@
     var modal = document.createElement('div');
     modal.id = 'modalCmsLodging';
     modal.className = 'amaras-admin-modal-overlay';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'cmsLdgModalTitle');
     modal.innerHTML =
-      '<div class="amaras-admin-modal" style="max-width:620px;max-height:92vh;overflow-y:auto;">' +
+      '<div class="amaras-admin-modal" style="max-width:620px;max-height:92vh;max-height:92dvh;overflow-y:auto;">' +
         '<div class="amaras-admin-modal-header">' +
           '<h3 class="amaras-admin-modal-title" id="cmsLdgModalTitle">Редактировать объект</h3>' +
-          '<button type="button" class="amaras-admin-modal-close" onclick="closeModal(\'modalCmsLodging\')">✕</button>' +
+          '<button type="button" class="amaras-admin-modal-close" aria-label="Закрыть" onclick="closeModal(\'modalCmsLodging\')">✕</button>' +
         '</div>' +
         '<form onsubmit="AmarasAdminCMS.submitLodgingModal(event)">' +
           '<div class="amaras-admin-modal-body" style="display:flex;flex-direction:column;gap:12px;">' +
             '<div><label class="amaras-admin-form-label">Название *</label><input id="cmsLdgTitle" class="amaras-admin-form-input" required /></div>' +
-            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">' +
+            '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;">' +
               '<div><label class="amaras-admin-form-label">Цена за ночь (AMD) *</label><input type="number" id="cmsLdgPrice" class="amaras-admin-form-input" required min="5000" /></div>' +
               '<div><label class="amaras-admin-form-label" id="cmsLdgSubLbl">Город / Район</label><input id="cmsLdgRegion" class="amaras-admin-form-input" placeholder="yerevan / dilijan / cascade..." /></div>' +
             '</div>' +
-            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">' +
+            '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;">' +
               '<div><label class="amaras-admin-form-label" id="cmsLdgNumLbl">Звёзды / Комнаты</label><input type="number" id="cmsLdgNum" class="amaras-admin-form-input" min="1" max="5" value="4" /></div>' +
               '<div><label class="amaras-admin-form-label">Адрес / Локация</label><input id="cmsLdgLoc" class="amaras-admin-form-input" placeholder="Ереван • Центр" /></div>' +
             '</div>' +
