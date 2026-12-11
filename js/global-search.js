@@ -144,6 +144,106 @@
         });
       }
     });
+
+    initNavActiveSync();
+  }
+
+  function initNavActiveSync() {
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.amaras-nav-capsule .amaras-nav-link'));
+    var mobLinks = Array.prototype.slice.call(document.querySelectorAll('.amaras-mobile-link'));
+    if (!navLinks.length && !mobLinks.length) return;
+
+    function getLinkKey(el) {
+      var direct = el.getAttribute('data-i18n');
+      if (direct) return direct;
+      var inner = el.querySelector('[data-i18n]');
+      if (inner) return inner.getAttribute('data-i18n');
+      var href = (el.getAttribute('href') || '').toLowerCase();
+      if (href.indexOf('#contacts') !== -1) return 'nav_contact';
+      if (href.indexOf('#about') !== -1) return 'nav_about';
+      if (href.indexOf('#reviews') !== -1) return 'nav_guests';
+      if (href.indexOf('tours') !== -1 || href === '#tours') return 'nav_tours';
+      if (href.indexOf('armenia') !== -1 || href === '#armenia') return 'nav_armenia';
+      if (href.indexOf('transfer') !== -1 || href.indexOf('fleet') !== -1 || href === '#transports') return 'nav_transports';
+      return 'nav_home';
+    }
+
+    function setActiveKey(targetKey) {
+      navLinks.forEach(function (el) {
+        el.classList.toggle('is-active', !!targetKey && getLinkKey(el) === targetKey);
+      });
+      mobLinks.forEach(function (el) {
+        el.classList.toggle('is-active', !!targetKey && getLinkKey(el) === targetKey);
+      });
+    }
+
+    function resolveByUrl() {
+      var file = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+      var hash = (window.location.hash || '').toLowerCase();
+      if (file === '' || file === 'index.html') {
+        if (hash === '#contacts') return 'nav_contact';
+        if (hash === '#about') return 'nav_about';
+        if (hash === '#reviews') return 'nav_guests';
+        return 'nav_home';
+      }
+      if (file.indexOf('tours') === 0 || file === 'tour.html') return 'nav_tours';
+      if (file.indexOf('armenia-') === 0) return 'nav_armenia';
+      if (file === 'transfers.html' || file === 'fleet.html') return 'nav_transports';
+      return null;
+    }
+
+    // Initial highlight based on actual page + hash
+    setActiveKey(resolveByUrl());
+
+    // Immediate highlight on click
+    var scrollLockUntil = 0;
+    navLinks.concat(mobLinks).forEach(function (el) {
+      el.addEventListener('click', function () {
+        var key = getLinkKey(el);
+        setActiveKey(key);
+        scrollLockUntil = Date.now() + 900;
+      });
+    });
+
+    // Update on hash changes (#contacts, #about, #reviews)
+    window.addEventListener('hashchange', function () {
+      setActiveKey(resolveByUrl());
+    });
+
+    // Lightweight scroll spy on index.html
+    var curFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    if (curFile === '' || curFile === 'index.html') {
+      var sections = [
+        { id: 'reviews', key: 'nav_guests' },
+        { id: 'about', key: 'nav_about' },
+        { id: 'contacts', key: 'nav_contact' }
+      ].map(function (s) {
+        return { el: document.getElementById(s.id), key: s.key };
+      }).filter(function (s) { return !!s.el; });
+
+      if (sections.length) {
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+          if (Date.now() < scrollLockUntil || ticking) return;
+          ticking = true;
+          window.requestAnimationFrame(function () {
+            ticking = false;
+            var y = window.scrollY + 180;
+            var activeKey = 'nav_home';
+            for (var i = 0; i < sections.length; i++) {
+              var rect = sections[i].el.getBoundingClientRect();
+              var top = rect.top + window.scrollY;
+              if (y >= top) activeKey = sections[i].key;
+            }
+            // If scrolled near very bottom, highlight Contacts
+            if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 80)) {
+              activeKey = 'nav_contact';
+            }
+            setActiveKey(activeKey);
+          });
+        }, { passive: true });
+      }
+    }
   }
 
   function onLangChange() {
