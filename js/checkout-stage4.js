@@ -166,6 +166,15 @@
     WELCOME10: 10,
     AMARAS10: 10
   };
+  try {
+    if (typeof localStorage !== 'undefined') {
+      var _cmsRaw = localStorage.getItem('amaras_cms_overrides_v1');
+      var _cms = _cmsRaw ? JSON.parse(_cmsRaw) : null;
+      if (_cms && _cms.promos && typeof _cms.promos === 'object') {
+        PROMO_CODES = Object.assign({}, _cms.promos);
+      }
+    }
+  } catch (e) { }
 
   var state = {
     paymentMethod: 'card', // 'apple_pay' | 'google_pay' | 'card'

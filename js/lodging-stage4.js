@@ -932,12 +932,61 @@
     btn.setAttribute('aria-expanded', (!wasOpen) ? 'true' : 'false');
   }
 
+  function applyCmsLodgingOverrides() {
+    if (typeof localStorage === 'undefined' || typeof document === 'undefined') return;
+    try {
+      var cms = JSON.parse(localStorage.getItem('amaras_cms_overrides_v1') || 'null');
+      if (!cms || !cms.lodging) return;
+      var kind = state.type === 'apartment' ? 'apartments' : 'hotels';
+      var customList = cms.lodging[kind];
+      if (!Array.isArray(customList)) return;
+
+      var targetArr = state.type === 'apartment' ? APARTMENTS : HOTELS;
+      targetArr.length = 0;
+      customList.forEach(function (it) { targetArr.push(it); });
+
+      var grid = document.getElementById('lodgingGrid');
+      if (!grid) return;
+      grid.innerHTML = targetArr.map(function (item) {
+        var badge = state.type === 'apartment' ? (item.rooms + '-комн.') : (item.stars + ' ★');
+        var title = item.title || item.id;
+        var desc = item.desc || '';
+        var loc = item.loc || '';
+        var feat = item.feat || '';
+        return (
+          '<div class="amaras-cat-tour-card amaras-ldg-card" data-ldg-id="' + esc(item.id) + '">' +
+            '<div class="amaras-cat-card-thumb">' +
+              '<img src="' + esc(item.image) + '" alt="' + esc(title) + '" class="amaras-cat-card-img" loading="lazy" width="600" height="400" />' +
+              '<span class="amaras-cat-card-badge">' + esc(badge) + '</span>' +
+              '<span class="amaras-ldg-score">★ 5.0</span>' +
+            '</div>' +
+            '<div class="amaras-cat-card-body">' +
+              '<h3 class="amaras-cat-card-title">' + esc(title) + '</h3>' +
+              '<p class="amaras-cat-card-desc">' + esc(desc) + '</p>' +
+              '<div class="amaras-cat-card-route"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>' + esc(loc) + '</span></div>' +
+              '<ul class="amaras-cat-card-features"><li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#586EFF" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>' + esc(feat) + '</span></li></ul>' +
+              '<div class="amaras-ldg-card-pricing">' +
+                '<div class="amaras-ldg-night-row"><strong class="amaras-ldg-night-price" data-base-price="' + item.pricePerNightAmd + '">' + formatMoney(item.pricePerNightAmd) + '</strong><span class="amaras-ldg-per-night">/ ночь</span></div>' +
+                '<div class="amaras-ldg-total-row"><span class="amaras-ldg-nights-label"></span><strong class="amaras-ldg-total-price"></strong></div>' +
+              '</div>' +
+              '<div class="amaras-ldg-card-actions">' +
+                '<button type="button" class="amaras-ldg-btn-cart" onclick="addLodgingToCart(\'' + esc(item.id) + '\')" data-i18n="ldg_btn_cart">В корзину</button>' +
+                '<a href="https://wa.me/37499250525" target="_blank" rel="noopener" class="amaras-ldg-wa-btn" data-i18n="ldg_btn_wa">WhatsApp</a>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    } catch (e) { }
+  }
+
   function init() {
     if (typeof document === 'undefined') return;
     var grid = document.getElementById('lodgingGrid');
     if (!grid) return;
 
     state.type = grid.getAttribute('data-lodging-type') || 'hotel';
+    applyCmsLodgingOverrides();
     state.checkIn = isoOffset(1);
     state.checkOut = isoOffset(4);
     state.adults = 2;

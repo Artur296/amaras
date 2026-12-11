@@ -196,6 +196,21 @@
     }
   ];
 
+  // Apply Admin CMS hourly tariff overrides if configured
+  try {
+    if (typeof localStorage !== 'undefined') {
+      var _cmsTr = JSON.parse(localStorage.getItem('amaras_cms_overrides_v1') || 'null');
+      if (_cmsTr && _cmsTr.hourly) {
+        HOURLY_CLASSES.forEach(function (cls) {
+          var ov = _cmsTr.hourly[cls.id];
+          if (!ov) return;
+          if (ov.yerevan) Object.assign(cls.yerevanPrices, ov.yerevan);
+          if (ov.armenia) Object.assign(cls.armeniaPrices, ov.armenia);
+        });
+      }
+    }
+  } catch (e) { }
+
   var LOCAL_TEXT = {
     RU: {
       customQuote: 'Индивидуальный расчёт',

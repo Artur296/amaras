@@ -6493,6 +6493,61 @@ Object.keys(AMARAS_TRUST_CART_PARITY_I18N).forEach(function (code) {
   AMARAS_I18N[code].veh_premium_sedan = AMARAS_I18N[code].fleet_tab_premium || 'Premium';
 });
 
+// Live Admin CMS Overrides (texts + contacts across all 23 pages & 7 languages)
+(function applyAmarasCmsOverrides() {
+  try {
+    if (typeof localStorage === 'undefined') return;
+    var raw = localStorage.getItem('amaras_cms_overrides_v1');
+    if (!raw) return;
+    var cms = JSON.parse(raw);
+    if (!cms || typeof cms !== 'object') return;
+    if (cms.i18n && typeof cms.i18n === 'object') {
+      Object.keys(cms.i18n).forEach(function (lang) {
+        if (AMARAS_I18N[lang] && cms.i18n[lang] && typeof cms.i18n[lang] === 'object') {
+          Object.assign(AMARAS_I18N[lang], cms.i18n[lang]);
+        }
+      });
+    }
+    if (cms.contacts && typeof cms.contacts === 'object') {
+      var c = cms.contacts;
+      Object.keys(AMARAS_I18N).forEach(function (lang) {
+        if (c.address) AMARAS_I18N[lang].contacts_addr_val = c.address;
+        if (c.hours) AMARAS_I18N[lang].contacts_hours_val = c.hours;
+      });
+      if (typeof document !== 'undefined') {
+        var syncLinks = function () {
+          if (c.whatsapp) {
+            document.querySelectorAll('a[href*="wa.me/"]').forEach(function (a) {
+              a.href = a.href.replace(/wa\.me\/\d+/, 'wa.me/' + c.whatsapp);
+            });
+          }
+          if (c.telegram) {
+            document.querySelectorAll('a[href*="t.me/"]').forEach(function (a) {
+              if (a.href.indexOf('t.me/share/') === -1) {
+                a.href = a.href.replace(/t\.me\/[A-Za-z0-9_]+/, 't.me/' + c.telegram);
+              }
+            });
+          }
+          if (c.instagram) {
+            document.querySelectorAll('a[href*="instagram.com/"]').forEach(function (a) {
+              a.href = a.href.replace(/instagram\.com\/[A-Za-z0-9_.]+/, 'instagram.com/' + c.instagram);
+            });
+          }
+          if (c.phone) {
+            document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
+              a.href = 'tel:' + c.phone.replace(/[^\d+]/g, '');
+              var sp = a.querySelector('span');
+              if (sp) sp.textContent = c.phone;
+            });
+          }
+        };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncLinks);
+        else syncLinks();
+      }
+    }
+  } catch (e) { }
+})();
+
 const LANG_SHORT_LABELS = {
   RU: 'Рус',
   ENG: 'Eng',
