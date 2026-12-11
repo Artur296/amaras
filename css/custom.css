@@ -18767,3 +18767,74 @@ a[href*="tawk.to"],
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   TOUR CARD FOOTER & QUICK-BOOK ALIGNMENT FIX (Desktop + Mobile)
+   ========================================================================== */
+.amaras-cat-card-footer {
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+
+.amaras-cat-card-price-block {
+  flex: 1 0 auto;
+  min-width: 0;
+}
+
+.amaras-cat-card-price-val {
+  white-space: nowrap;
+}
+
+.amaras-cat-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.amaras-qb-toggle-row {
+  margin-top: 10px;
+}
+
+.amaras-qb-toggle-row .amaras-qb-toggle-btn {
+  width: 100%;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 1.5px solid #E5E7EB;
+  background: #F9FAFB;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.amaras-qb-toggle-row .amaras-qb-toggle-btn:hover,
+.amaras-qb-toggle-row .amaras-qb-toggle-btn.is-open {
+  border-color: #586EFF;
+  background: #EEF2FF;
+  color: #3F55E0;
+}
+
+@media (max-width: 480px) {
+  .amaras-cat-card-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .amaras-cat-card-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .amaras-cat-card-actions > * {
+    width: 100%;
+    justify-content: center;
+  }
+  .amaras-qb-toggle-row .amaras-qb-toggle-btn {
+    min-height: 44px;
+  }
+}

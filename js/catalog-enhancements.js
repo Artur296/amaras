@@ -551,9 +551,12 @@
       drawer.className = 'amaras-qb-drawer';
       drawer.style.display = 'none';
 
-      var actionsRow = footer.querySelector('.amaras-cat-card-actions') || footer;
-      actionsRow.appendChild(toggleBtn);
-      card.querySelector('.amaras-cat-card-body').appendChild(drawer);
+      var body = card.querySelector('.amaras-cat-card-body');
+      var qbRow = document.createElement('div');
+      qbRow.className = 'amaras-qb-toggle-row';
+      qbRow.appendChild(toggleBtn);
+      body.appendChild(qbRow);
+      body.appendChild(drawer);
 
       function calcTotal() {
         return Math.round(basePrice * qbState.adults + basePrice * 0.5 * qbState.children);
