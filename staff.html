@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Amaras Staff — Панель оператора туров</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #181717;
+      --surface: #232222;
+      --surface-2: #2C2A2A;
+      --border: rgba(255, 255, 255, 0.09);
+      --ink: #FFFFFF;
+      --muted: rgba(255, 255, 255, 0.68);
+      --accent: #586EFF;
+      --lime: #C7FF32;
+      --ok: #22C55E;
+      --warn: #F59E0B;
+      --danger: #EF4444;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+      outline: 2px solid var(--lime);
+      outline-offset: 2px;
+    }
+
+    /* Login screen */
+    .stf-login-wrap {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      padding-bottom: max(20px, env(safe-area-inset-bottom));
+    }
+    .stf-login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .stf-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stf-brand img { width: 38px; height: 38px; border-radius: 10px; object-fit: contain; }
+    .stf-brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+    .stf-brand-sub { font-size: 12px; color: var(--lime); font-weight: 600; margin-top: 2px; }
+    .stf-field { margin-bottom: 14px; }
+    .stf-label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    .stf-input, .stf-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 16px;
+    }
+    .stf-btn-primary {
+      width: 100%;
+      min-height: 46px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .stf-btn-primary:active { transform: scale(0.98); }
+    .stf-login-err {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #FCA5A5;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* App Shell */
+    .stf-app { display: none; min-height: 100vh; min-height: 100dvh; flex-direction: column; }
+    .stf-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(24, 23, 23, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left));
+    }
+    .stf-header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .stf-user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .stf-logout-btn {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .stf-site-link {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(199, 255, 50, 0.12);
+      border: 1px solid rgba(199, 255, 50, 0.3);
+      color: var(--lime);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .stf-main {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px max(16px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    }
+
+    /* Tabs */
+    .stf-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 20px;
+      overscroll-behavior-x: contain;
+    }
+    .stf-tab {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .stf-tab.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* Filters bar */
+    .stf-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .stf-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .stf-chip {
+      min-height: 38px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .stf-chip.is-active {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: #181717;
+    }
+
+    /* Tour Cards Grid */
+    .stf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+      gap: 16px;
+    }
+    .stf-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .stf-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .stf-cat-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(88, 110, 255, 0.16);
+      color: #93A5FF;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    .stf-card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+      overflow-wrap: break-word;
+    }
+    .stf-status-seg {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .stf-st-btn {
+      min-height: 40px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .stf-st-btn[data-st="active"].is-on { background: rgba(34, 197, 94, 0.18); border-color: #22C55E; color: #86EFAC; }
+    .stf-st-btn[data-st="sold_out"].is-on { background: rgba(239, 68, 68, 0.18); border-color: #EF4444; color: #FCA5A5; }
+    .stf-st-btn[data-st="paused"].is-on { background: rgba(156, 163, 175, 0.18); border-color: #9CA3AF; color: #E5E7EB; }
+
+    .stf-days-row {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .stf-day-btn {
+      min-height: 38px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .stf-day-btn.is-on {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .stf-row-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 10px;
+    }
+    .stf-save-btn {
+      margin-top: auto;
+      min-height: 44px;
+      border: none;
+      border-radius: 12px;
+      background: var(--lime);
+      color: #181717;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .stf-save-btn:active { transform: scale(0.98); }
+
+    /* Orders list */
+    .stf-order-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .stf-order-meta { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .stf-order-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .stf-wa-btn {
+      min-height: 42px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: #25D366;
+      color: #111;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Toast */
+    .stf-toast {
+      position: fixed;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: max(20px, env(safe-area-inset-bottom));
+      z-index: 9999;
+      background: #1F2937;
+      border: 1px solid var(--lime);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .stf-toast.is-show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 640px) {
+      .stf-toolbar { grid-template-columns: minmax(0, 1fr); }
+      .stf-row-2 { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div class="stf-login-wrap" id="stfLoginWrap">
+    <form class="stf-login-card" id="stfLoginForm" onsubmit="StaffApp.login(event)">
+      <div class="stf-brand">
+        <img src="assets/favicon.svg?v=2" alt="Amaras Tour" />
+        <div>
+          <div class="stf-brand-title">AMARAS STAFF</div>
+          <div class="stf-brand-sub">Панель сотрудников и операторов</div>
+        </div>
+      </div>
+      <div class="stf-field">
+        <label class="stf-label" for="stfLoginInput">Логин сотрудника</label>
+        <input class="stf-input" id="stfLoginInput" type="text" autocomplete="username" required placeholder="staff" />
+      </div>
+      <div class="stf-field">
+        <label class="stf-label" for="stfPassInput">Пароль</label>
+        <input class="stf-input" id="stfPassInput" type="password" autocomplete="current-password" required placeholder="••••••••" />
+      </div>
+      <button class="stf-btn-primary" type="submit">Войти в панель оператора</button>
+      <div class="stf-login-err" id="stfLoginErr">Неверный логин или пароль сотрудника.</div>
+    </form>
+  </div>
+
+  <!-- STAFF DASHBOARD -->
+  <div class="stf-app" id="stfApp">
+    <header class="stf-header">
+      <div class="stf-header-inner">
+        <div class="stf-brand" style="margin-bottom:0;">
+          <img src="assets/favicon.svg?v=2" alt="Amaras" />
+          <div>
+            <div class="stf-brand-title" style="font-size:16px;">AMARAS STAFF</div>
+            <div class="stf-brand-sub" id="stfUserSubtitle">Оператор</div>
+          </div>
+        </div>
+        <div class="stf-user-pill">
+          <a class="stf-site-link" href="index.html" target="_blank">Открыть сайт →</a>
+          <button class="stf-logout-btn" type="button" onclick="StaffApp.logout()">Выйти</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="stf-main">
+      <div class="stf-tabs" role="tablist">
+        <button class="stf-tab is-active" data-tab="tours" onclick="StaffApp.setTab('tours')">Туры, даты и наличие</button>
+        <button class="stf-tab" data-tab="orders" onclick="StaffApp.setTab('orders')">Заявки клиентов</button>
+        <button class="stf-tab" data-tab="lodging" onclick="StaffApp.setTab('lodging')">Отели и квартиры (наличие)</button>
+      </div>
+
+      <!-- TAB 1: TOURS SCHEDULE & AVAILABILITY -->
+      <section id="stfPaneTours">
+        <div class="stf-toolbar">
+          <input class="stf-input" id="stfTourSearch" type="search" placeholder="Поиск тура по названию..." oninput="StaffApp.renderTours()" />
+          <div style="font-size:13px;color:var(--muted);font-weight:600;" id="stfTourCount"></div>
+        </div>
+        <div class="stf-chips" id="stfCatChips"></div>
+        <div class="stf-grid" id="stfToursGrid"></div>
+      </section>
+
+      <!-- TAB 2: ORDERS -->
+      <section id="stfPaneOrders" style="display:none;">
+        <div class="stf-toolbar">
+          <input class="stf-input" id="stfOrderSearch" type="search" placeholder="Поиск по имени клиента, телефону или туру..." oninput="StaffApp.renderOrders()" />
+          <div style="font-size:13px;color:var(--muted);font-weight:600;" id="stfOrderCount"></div>
+        </div>
+        <div class="stf-grid" id="stfOrdersGrid"></div>
+      </section>
+
+      <!-- TAB 3: LODGING AVAILABILITY -->
+      <section id="stfPaneLodging" style="display:none;">
+        <p style="margin:0 0 16px;font-size:13.5px;color:var(--muted);">Быстрое переключение доступности отелей и квартир (без изменения цен и описаний).</p>
+        <div class="stf-grid" id="stfLodgingGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="stf-toast" id="stfToast" role="status" aria-live="polite"></div>
+
+  <script src="js/staff-sync.js?v=1"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var DAYS_DEF = [
+        { k: '1', l: 'Пн' }, { k: '2', l: 'Вт' }, { k: '3', l: 'Ср' },
+        { k: '4', l: 'Чт' }, { k: '5', l: 'Пт' }, { k: '6', l: 'Сб' }, { k: '0', l: 'Вс' }
+      ];
+
+      var state = {
+        user: null,
+        tab: 'tours',
+        cat: 'Все'
+      };
+
+      function toast(msg) {
+        var el = document.getElementById('stfToast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('is-show');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(function () { el.classList.remove('is-show'); }, 2400);
+      }
+
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function checkSession() {
+        try {
+          var raw = localStorage.getItem(window.AmarasStaffSync.STAFF_SESSION_KEY);
+          if (raw) {
+            state.user = JSON.parse(raw);
+            showApp();
+            return;
+          }
+        } catch (e) {}
+        document.getElementById('stfLoginWrap').style.display = 'flex';
+        document.getElementById('stfApp').style.display = 'none';
+      }
+
+      function login(e) {
+        e.preventDefault();
+        var l = document.getElementById('stfLoginInput').value.trim();
+        var p = document.getElementById('stfPassInput').value;
+        var accounts = window.AmarasStaffSync.getStaffAccounts();
+        var match = accounts.find(function (a) {
+          return a.active !== false && a.login.toLowerCase() === l.toLowerCase() && a.pass === p;
+        });
+        var err = document.getElementById('stfLoginErr');
+        if (!match) {
+          err.style.display = 'block';
+          return;
+        }
+        err.style.display = 'none';
+        state.user = { id: match.id, login: match.login, name: match.name, role: match.role };
+        localStorage.setItem(window.AmarasStaffSync.STAFF_SESSION_KEY, JSON.stringify(state.user));
+        showApp();
+      }
+
+      function logout() {
+        localStorage.removeItem(window.AmarasStaffSync.STAFF_SESSION_KEY);
+        state.user = null;
+        checkSession();
+      }
+
+      function showApp() {
+        document.getElementById('stfLoginWrap').style.display = 'none';
+        document.getElementById('stfApp').style.display = 'flex';
+        document.getElementById('stfUserSubtitle').textContent = (state.user && state.user.name ? state.user.name : 'Оператор') + ' • ' + (state.user && state.user.role ? state.user.role : 'Сотрудник');
+        renderCatChips();
+        renderTours();
+      }
+
+      function setTab(tab) {
+        state.tab = tab;
+        document.querySelectorAll('.stf-tab').forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-tab') === tab);
+        });
+        document.getElementById('stfPaneTours').style.display = tab === 'tours' ? 'block' : 'none';
+        document.getElementById('stfPaneOrders').style.display = tab === 'orders' ? 'block' : 'none';
+        document.getElementById('stfPaneLodging').style.display = tab === 'lodging' ? 'block' : 'none';
+        if (tab === 'tours') renderTours();
+        if (tab === 'orders') renderOrders();
+        if (tab === 'lodging') renderLodging();
+      }
+
+      function renderCatChips() {
+        var cats = ['Все', 'Групповые', 'Мини-группа', 'Большая группа', 'Турпакеты', 'Джип-туры', 'Гастро-туры'];
+        var wrap = document.getElementById('stfCatChips');
+        wrap.innerHTML = cats.map(function (c) {
+          return '<button type="button" class="stf-chip' + (state.cat === c ? ' is-active' : '') + '" onclick="StaffApp.setCat(\'' + c + '\')">' + c + '</button>';
+        }).join('');
+      }
+
+      function setCat(c) {
+        state.cat = c;
+        renderCatChips();
+        renderTours();
+      }
+
+      function renderTours() {
+        var q = (document.getElementById('stfTourSearch').value || '').trim().toLowerCase();
+        var list = window.AmarasStaffSync.getMergedTours().filter(function (t) {
+          if (state.cat !== 'Все' && t.cat !== state.cat) return false;
+          if (q && t.title.toLowerCase().indexOf(q) === -1 && t.cat.toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+        document.getElementById('stfTourCount').textContent = 'Показано туров: ' + list.length;
+
+        var grid = document.getElementById('stfToursGrid');
+        grid.innerHTML = list.map(function (t) {
+          var daysSet = new Set((t.days || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean));
+          var dayBtns = DAYS_DEF.map(function (d) {
+            return '<button type="button" class="stf-day-btn' + (daysSet.has(d.k) ? ' is-on' : '') + '" data-day="' + d.k + '" onclick="this.classList.toggle(\'is-on\')">' + d.l + '</button>';
+          }).join('');
+
+          return (
+            '<div class="stf-card" data-tour-key="' + esc(t.key) + '">' +
+              '<div class="stf-card-top">' +
+                '<div style="min-width:0;">' +
+                  '<span class="stf-cat-badge">' + esc(t.cat) + '</span>' +
+                  '<h3 class="stf-card-title">' + esc(t.title) + '</h3>' +
+                '</div>' +
+              '</div>' +
+
+              '<div>' +
+                '<div class="stf-label">Актуальность тура</div>' +
+                '<div class="stf-status-seg">' +
+                  '<button type="button" class="stf-st-btn' + (t.status === 'active' ? ' is-on' : '') + '" data-st="active" onclick="StaffApp.pickStatus(this)">Активен</button>' +
+                  '<button type="button" class="stf-st-btn' + (t.status === 'sold_out' ? ' is-on' : '') + '" data-st="sold_out" onclick="StaffApp.pickStatus(this)">Мест нет</button>' +
+                  '<button type="button" class="stf-st-btn' + (t.status === 'paused' ? ' is-on' : '') + '" data-st="paused" onclick="StaffApp.pickStatus(this)">Скрыт</button>' +
+                '</div>' +
+              '</div>' +
+
+              '<div>' +
+                '<div class="stf-label">Дни проведения</div>' +
+                '<div class="stf-days-row">' + dayBtns + '</div>' +
+              '</div>' +
+
+              '<div class="stf-row-2">' +
+                '<div>' +
+                  '<label class="stf-label">Ближайшая дата</label>' +
+                  '<input class="stf-input stf-f-date" type="date" value="' + esc(t.nextDate) + '" />' +
+                '</div>' +
+                '<div>' +
+                  '<label class="stf-label">Время выезда</label>' +
+                  '<input class="stf-input stf-f-dep" type="time" value="' + esc(t.dep) + '" />' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="stf-row-2">' +
+                '<div>' +
+                  '<label class="stf-label">Осталось мест</label>' +
+                  '<input class="stf-input stf-f-seats" type="number" min="0" max="60" placeholder="Напр. 6" value="' + esc(t.seatsLeft) + '" />' +
+                '</div>' +
+                '<div>' +
+                  '<label class="stf-label">Пометка туристам</label>' +
+                  '<input class="stf-input stf-f-note" type="text" placeholder="Напр. Сбор у Оперы" value="' + esc(t.note) + '" />' +
+                '</div>' +
+              '</div>' +
+
+              '<button type="button" class="stf-save-btn" onclick="StaffApp.saveTourCard(this)">Сохранить изменения</button>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function pickStatus(btn) {
+        var seg = btn.closest('.stf-status-seg');
+        seg.querySelectorAll('.stf-st-btn').forEach(function (b) { b.classList.remove('is-on'); });
+        btn.classList.add('is-on');
+      }
+
+      function saveTourCard(btn) {
+        var card = btn.closest('.stf-card');
+        var key = card.getAttribute('data-tour-key');
+        var stBtn = card.querySelector('.stf-st-btn.is-on');
+        var status = stBtn ? stBtn.getAttribute('data-st') : 'active';
+        var days = Array.prototype.slice.call(card.querySelectorAll('.stf-day-btn.is-on')).map(function (b) {
+          return b.getAttribute('data-day');
+        }).join(',');
+        var nextDate = card.querySelector('.stf-f-date').value;
+        var dep = card.querySelector('.stf-f-dep').value;
+        var seatsRaw = card.querySelector('.stf-f-seats').value;
+        var seatsLeft = seatsRaw === '' ? '' : Math.max(0, parseInt(seatsRaw, 10) || 0);
+        var note = card.querySelector('.stf-f-note').value.trim();
+
+        window.AmarasStaffSync.updateTourOp(key, {
+          status: status,
+          days: days,
+          nextDate: nextDate,
+          dep: dep,
+          seatsLeft: seatsLeft,
+          note: note
+        }, state.user ? state.user.name : 'staff');
+
+        toast('Тур обновлён и синхронизирован с сайтом');
+      }
+
+      function renderOrders() {
+        var q = (document.getElementById('stfOrderSearch').value || '').trim().toLowerCase();
+        var orders = [];
+        try {
+          orders = JSON.parse(localStorage.getItem('amaras_admin_orders') || '[]');
+        } catch (e) {}
+        var filtered = orders.filter(function (o) {
+          var hay = ((o.client || o.customerName || '') + ' ' + (o.phone || '') + ' ' + (o.service || o.tour || '') + ' ' + (o.id || '')).toLowerCase();
+          return !q || hay.indexOf(q) !== -1;
+        });
+        document.getElementById('stfOrderCount').textContent = 'Заявок: ' + filtered.length;
+        var grid = document.getElementById('stfOrdersGrid');
+        if (!filtered.length) {
+          grid.innerHTML = '<div class="stf-card"><p style="margin:0;color:var(--muted);">Новых заявок пока нет.</p></div>';
+          return;
+        }
+        grid.innerHTML = filtered.map(function (o, idx) {
+          var phoneDigits = String(o.phone || '').replace(/\D/g, '');
+          var status = o.status || 'new';
+          return (
+            '<div class="stf-order-card">' +
+              '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">' +
+                '<strong>' + esc(o.client || o.customerName || 'Клиент') + '</strong>' +
+                '<span class="stf-cat-badge" style="margin:0;">' + esc(o.id || '#' + (idx + 1)) + '</span>' +
+              '</div>' +
+              '<div class="stf-order-meta">' +
+                'Услуга: <strong style="color:#fff;">' + esc(o.service || o.tour || 'Бронирование') + '</strong><br/>' +
+                'Дата: ' + esc(o.date || '—') + ' • Гостей: ' + esc(o.guests || '1') + '<br/>' +
+                'Телефон: ' + esc(o.phone || '—') + (o.total ? ' • Сумма: ' + esc(o.total) : '') +
+              '</div>' +
+              '<div class="stf-order-actions">' +
+                '<select class="stf-select" style="flex:1;min-width:150px;" onchange="StaffApp.updateOrderStatus(\'' + esc(o.id || idx) + '\', this.value)">' +
+                  '<option value="new"' + (status === 'new' ? ' selected' : '') + '>Новый</option>' +
+                  '<option value="confirmed"' + (status === 'confirmed' ? ' selected' : '') + '>Подтверждён</option>' +
+                  '<option value="completed"' + (status === 'completed' ? ' selected' : '') + '>Выполнен</option>' +
+                  '<option value="cancelled"' + (status === 'cancelled' ? ' selected' : '') + '>Отменён</option>' +
+                '</select>' +
+                (phoneDigits ? '<a class="stf-wa-btn" href="https://wa.me/' + phoneDigits + '" target="_blank" rel="noopener">WhatsApp</a>' : '') +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function updateOrderStatus(id, nextStatus) {
+        try {
+          var orders = JSON.parse(localStorage.getItem('amaras_admin_orders') || '[]');
+          for (var i = 0; i < orders.length; i++) {
+            if (String(orders[i].id || i) === String(id)) {
+              orders[i].status = nextStatus;
+              break;
+            }
+          }
+          localStorage.setItem('amaras_admin_orders', JSON.stringify(orders));
+          toast('Статус заявки обновлён');
+        } catch (e) {}
+      }
+
+      function renderLodging() {
+        var ops = window.AmarasStaffSync.getLodgingOps();
+        var items = [
+          { id: 'htl_1', kind: 'Отель', title: 'Grand Tuff Palace Yerevan 5★' },
+          { id: 'htl_2', kind: 'Отель', title: 'Ararat View Boutique Hotel 4★' },
+          { id: 'htl_3', kind: 'Отель', title: 'Dilijan Pine Forest Spa Resort 5★' },
+          { id: 'htl_4', kind: 'Отель', title: 'Tsaghkadzor Alpine Ski & Spa 4★' },
+          { id: 'htl_5', kind: 'Отель', title: 'Sevan Azure Beach Resort 4★' },
+          { id: 'htl_6', kind: 'Отель', title: 'Jermuk Thermal Mineral Wellness 4★' },
+          { id: 'apt_1', kind: 'Квартира', title: 'Cascade Designer Residence (2-комн.)' },
+          { id: 'apt_2', kind: 'Квартира', title: 'Republic Square Boutique Studio' },
+          { id: 'apt_3', kind: 'Квартира', title: 'Northern Avenue Family Suite (3-комн.)' },
+          { id: 'apt_4', kind: 'Квартира', title: 'Saryan Wine Street Loft' },
+          { id: 'apt_5', kind: 'Квартира', title: 'Panoramic Ararat Penthouse (3-комн.)' },
+          { id: 'apt_6', kind: 'Квартира', title: 'Abovyan Heritage Balcony (2-комн.)' }
+        ];
+        try {
+          var cms = JSON.parse(localStorage.getItem('amaras_cms_overrides_v1') || '{}');
+          if (cms.lodging && (cms.lodging.hotels || cms.lodging.apartments)) {
+            items = []
+              .concat((cms.lodging.hotels || []).map(function (x) { return { id: x.id, kind: 'Отель', title: x.title }; }))
+              .concat((cms.lodging.apartments || []).map(function (x) { return { id: x.id, kind: 'Квартира', title: x.title }; }));
+          }
+        } catch (e) {}
+
+        var grid = document.getElementById('stfLodgingGrid');
+        grid.innerHTML = items.map(function (it) {
+          var st = (ops[it.id] && ops[it.id].status) || 'available';
+          return (
+            '<div class="stf-card">' +
+              '<div>' +
+                '<span class="stf-cat-badge">' + esc(it.kind) + '</span>' +
+                '<h3 class="stf-card-title">' + esc(it.title) + '</h3>' +
+              '</div>' +
+              '<div class="stf-status-seg" style="grid-template-columns:repeat(2,minmax(0,1fr));">' +
+                '<button type="button" class="stf-st-btn' + (st === 'available' ? ' is-on' : '') + '" data-st="active" onclick="StaffApp.setLodging(\'' + esc(it.id) + '\', \'available\')">Свободно</button>' +
+                '<button type="button" class="stf-st-btn' + (st === 'busy' ? ' is-on' : '') + '" data-st="sold_out" onclick="StaffApp.setLodging(\'' + esc(it.id) + '\', \'busy\')">Занято</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function setLodging(id, status) {
+        window.AmarasStaffSync.setLodgingStatus(id, status, state.user ? state.user.name : 'staff');
+        renderLodging();
+        toast(status === 'available' ? 'Отмечено: Свободно' : 'Отмечено: Занято');
+      }
+
+      window.StaffApp = {
+        login: login,
+        logout: logout,
+        setTab: setTab,
+        setCat: setCat,
+        renderTours: renderTours,
+        pickStatus: pickStatus,
+        saveTourCard: saveTourCard,
+        renderOrders: renderOrders,
+        updateOrderStatus: updateOrderStatus,
+        setLodging: setLodging
+      };
+
+      checkSession();
+    })();
+  </script>
+</body>
+</html>

@@ -114,6 +114,11 @@
 
     var newNavItems = [
       {
+        id: 'staffops',
+        label: 'Расписание и /staff',
+        icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>'
+      },
+      {
         id: 'lodging',
         label: 'Отели и квартиры',
         icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>'
@@ -125,7 +130,7 @@
       },
       {
         id: 'cms',
-        label: 'Весь сайт (CMS)',
+        label: 'Контакты и инфо',
         icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>'
       }
     ];
@@ -242,13 +247,13 @@
         '</div>' +
       '</div>' +
 
-      // Universal Text Editor
-      '<div class="amaras-admin-card" style="padding:20px;">' +
-        '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">' +
-          '<h3 style="margin:0;color:#FFF;font-size:16px;">Все тексты сайта (<span id="cmsKeysCount">0</span>)</h3>' +
+      // Universal Text Editor (collapsed by default so owner sees only business info)
+      '<details class="amaras-admin-card" style="padding:18px 20px;">' +
+        '<summary style="cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-weight:700;color:#E5E7EB;font-size:15px;">' +
+          '<span>Расширенный редактор переводов сайта (<span id="cmsKeysCount">0</span>) — для точечных правок текста</span>' +
           '<span id="cmsModifiedBadge" style="font-size:12.5px;color:#C7FF32;font-weight:700;"></span>' +
-        '</div>' +
-        '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">' +
+        '</summary>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;">' +
           '<select id="cmsLangSel" class="amaras-admin-form-select" style="max-width:120px;" onchange="AmarasAdminCMS.onTextFilterChange()">' +
             '<option value="RU">RU</option><option value="ENG">ENG</option><option value="HY">HY</option><option value="FR">FR</option><option value="DE">DE</option><option value="IT">IT</option><option value="ES">ES</option>' +
           '</select>' +
@@ -263,15 +268,54 @@
             '<option value="trust">FAQ, Условия, Политика</option>' +
             '<option value="nav">Меню и футер</option>' +
           '</select>' +
-          '<input type="search" id="cmsSearchInp" class="amaras-admin-form-input" placeholder="Поиск по тексту или ключу..." style="flex:1;min-width:220px;" oninput="AmarasAdminCMS.onTextFilterChange()" />' +
+          '<input type="search" id="cmsSearchInp" class="amaras-admin-form-input" placeholder="Поиск по тексту..." style="flex:1;min-width:220px;" oninput="AmarasAdminCMS.onTextFilterChange()" />' +
           '<label style="display:inline-flex;align-items:center;gap:6px;color:#E5E7EB;font-size:13px;cursor:pointer;">' +
             '<input type="checkbox" id="cmsOnlyModCb" onchange="AmarasAdminCMS.onTextFilterChange()" /> Только изменённые' +
           '</label>' +
         '</div>' +
         '<div id="cmsTextsList" style="display:flex;flex-direction:column;gap:10px;"></div>' +
         '<div id="cmsTextsPager" style="display:flex;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap;"></div>' +
-      '</div>';
+      '</details>';
     main.appendChild(secCms);
+
+    // PANE 4: STAFF ACCOUNTS & ALL-SITE TOUR SCHEDULE/PRICES
+    var secStaffOps = document.createElement('section');
+    secStaffOps.className = 'amaras-admin-section';
+    secStaffOps.id = 'tab-staffops';
+    secStaffOps.innerHTML =
+      '<div class="amaras-admin-section-header" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">' +
+        '<div>' +
+          '<h1 class="amaras-admin-page-title">Расписание туров и доступ /staff</h1>' +
+          '<p class="amaras-admin-page-subtitle">Управление ценами, датами и актуальностью всех 23 туров + доступы для сотрудников в отдельную панель /staff</p>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+          '<a href="staff.html" target="_blank" class="amaras-admin-btn-lime" style="text-decoration:none;display:inline-flex;align-items:center;">Открыть /staff →</a>' +
+        '</div>' +
+      '</div>' +
+
+      // Staff Accounts Card
+      '<div class="amaras-admin-card" style="padding:20px;margin-bottom:20px;">' +
+        '<h3 style="margin:0 0 12px;color:#FFF;font-size:16px;">Сотрудники с доступом в /staff</h3>' +
+        '<p style="margin:0 0 14px;font-size:13px;color:rgba(255,255,255,0.65);">Сотрудники могут менять только даты, наличие мест, актуальность туров и статусы заявок — без доступа к контактам, промокодам и настройкам сайта.</p>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px;margin-bottom:14px;">' +
+          '<input id="cmsStaffName" class="amaras-admin-form-input" placeholder="Имя (напр. Анна)" />' +
+          '<input id="cmsStaffLogin" class="amaras-admin-form-input" placeholder="Логин (напр. anna)" />' +
+          '<input id="cmsStaffPass" class="amaras-admin-form-input" placeholder="Пароль" />' +
+          '<input id="cmsStaffRole" class="amaras-admin-form-input" placeholder="Роль (Оператор туров)" />' +
+          '<button type="button" class="amaras-admin-btn-lime" onclick="AmarasAdminCMS.addStaffAccount()">+ Добавить сотрудника</button>' +
+        '</div>' +
+        '<div id="cmsStaffAccountsList" style="display:flex;flex-direction:column;gap:8px;"></div>' +
+      '</div>' +
+
+      // Quick All-23-Tours Business Controls
+      '<div class="amaras-admin-card" style="padding:20px;">' +
+        '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">' +
+          '<h3 style="margin:0;color:#FFF;font-size:16px;">Все туры на сайте (цены, даты и актуальность)</h3>' +
+          '<input type="search" id="cmsOpsSearch" class="amaras-admin-form-input" placeholder="Поиск тура..." style="max-width:260px;" oninput="AmarasAdminCMS.renderStaffOpsTab()" />' +
+        '</div>' +
+        '<div id="cmsTourOpsList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px;"></div>' +
+      '</div>';
+    main.appendChild(secStaffOps);
 
     // MODAL: ADD/EDIT LODGING
     var modal = document.createElement('div');
@@ -317,9 +361,114 @@
   }
 
   function renderTabContent(tabId) {
+    if (tabId === 'staffops') renderStaffOpsTab();
     if (tabId === 'lodging') renderLodgingTab();
     if (tabId === 'promos') renderPromosTab();
     if (tabId === 'cms') renderCmsTab();
+  }
+
+  // ==================== 0. STAFF ACCOUNTS & TOUR OPS ====================
+  function renderStaffOpsTab() {
+    var sync = global.AmarasStaffSync;
+    if (!sync) return;
+
+    // Staff accounts
+    var accWrap = document.getElementById('cmsStaffAccountsList');
+    if (accWrap) {
+      var accs = sync.getStaffAccounts();
+      accWrap.innerHTML = accs.map(function (a) {
+        return (
+          '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:#2C2A2A;border:1px solid rgba(255,255,255,0.08);">' +
+            '<div style="font-size:13.5px;color:#FFF;">' +
+              '<strong>' + esc(a.name) + '</strong> <span style="color:#C7FF32;">(' + esc(a.role || 'Оператор') + ')</span><br/>' +
+              '<span style="color:rgba(255,255,255,0.68);font-size:12.5px;">Логин: <code>' + esc(a.login) + '</code> • Пароль: <code>' + esc(a.pass) + '</code></span>' +
+            '</div>' +
+            '<button type="button" class="amaras-admin-btn-outline" style="color:#FCA5A5;border-color:rgba(239,68,68,0.4);" onclick="AmarasAdminCMS.deleteStaffAccount(\'' + esc(a.id) + '\')">Удалить</button>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    // All 23 tours quick controls
+    var opsWrap = document.getElementById('cmsTourOpsList');
+    if (opsWrap) {
+      var q = ((document.getElementById('cmsOpsSearch') || {}).value || '').trim().toLowerCase();
+      var tours = sync.getMergedTours().filter(function (t) {
+        return !q || t.title.toLowerCase().indexOf(q) !== -1 || t.cat.toLowerCase().indexOf(q) !== -1;
+      });
+      opsWrap.innerHTML = tours.map(function (t) {
+        return (
+          '<div style="background:#2C2A2A;border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;" data-ops-key="' + esc(t.key) + '">' +
+            '<div><span style="font-size:11px;font-weight:700;color:#93A5FF;">' + esc(t.cat) + '</span>' +
+            '<div style="font-size:14px;font-weight:700;color:#FFF;margin-top:3px;">' + esc(t.title) + '</div></div>' +
+            '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;">' +
+              '<div><label class="amaras-admin-form-label">Цена (AMD)</label><input type="number" class="amaras-admin-form-input ops-price" value="' + esc(t.price) + '" /></div>' +
+              '<div><label class="amaras-admin-form-label">Актуальность</label>' +
+                '<select class="amaras-admin-form-select ops-status">' +
+                  '<option value="active"' + (t.status === 'active' ? ' selected' : '') + '>Активен</option>' +
+                  '<option value="sold_out"' + (t.status === 'sold_out' ? ' selected' : '') + '>Мест нет</option>' +
+                  '<option value="paused"' + (t.status === 'paused' ? ' selected' : '') + '>Скрыт</option>' +
+                '</select>' +
+              '</div>' +
+            '</div>' +
+            '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;">' +
+              '<div><label class="amaras-admin-form-label">Ближайшая дата</label><input type="date" class="amaras-admin-form-input ops-date" value="' + esc(t.nextDate) + '" /></div>' +
+              '<div><label class="amaras-admin-form-label">Выезд / Мест</label><input type="text" class="amaras-admin-form-input ops-dep" placeholder="09:00" value="' + esc(t.dep) + '" /></div>' +
+            '</div>' +
+            '<button type="button" class="amaras-admin-btn-lime" style="margin-top:auto;" onclick="AmarasAdminCMS.saveTourOpFromAdmin(this)">Сохранить тур</button>' +
+          '</div>'
+        );
+      }).join('');
+    }
+  }
+
+  function addStaffAccount() {
+    var sync = global.AmarasStaffSync;
+    if (!sync) return;
+    var name = (document.getElementById('cmsStaffName').value || '').trim();
+    var login = (document.getElementById('cmsStaffLogin').value || '').trim();
+    var pass = (document.getElementById('cmsStaffPass').value || '').trim();
+    var role = (document.getElementById('cmsStaffRole').value || '').trim() || 'Оператор туров';
+    if (!name || !login || !pass) {
+      alert('Укажите имя, логин и пароль сотрудника.');
+      return;
+    }
+    var list = sync.getStaffAccounts();
+    list.push({ id: 'stf_' + Date.now(), name: name, login: login, pass: pass, role: role, active: true });
+    sync.saveStaffAccounts(list);
+    document.getElementById('cmsStaffName').value = '';
+    document.getElementById('cmsStaffLogin').value = '';
+    document.getElementById('cmsStaffPass').value = '';
+    document.getElementById('cmsStaffRole').value = '';
+    renderStaffOpsTab();
+    notify('Сотрудник добавлен! Теперь он может войти в /staff.');
+  }
+
+  function deleteStaffAccount(id) {
+    var sync = global.AmarasStaffSync;
+    if (!sync) return;
+    var list = sync.getStaffAccounts();
+    if (list.length <= 1) {
+      alert('Должен остаться хотя бы один сотрудник.');
+      return;
+    }
+    if (!confirm('Удалить доступ этому сотруднику?')) return;
+    sync.saveStaffAccounts(list.filter(function (a) { return a.id !== id; }));
+    renderStaffOpsTab();
+    notify('Доступ сотрудника удалён.');
+  }
+
+  function saveTourOpFromAdmin(btn) {
+    var sync = global.AmarasStaffSync;
+    if (!sync) return;
+    var card = btn.closest('[data-ops-key]');
+    var key = card.getAttribute('data-ops-key');
+    var price = parseInt(card.querySelector('.ops-price').value, 10) || 0;
+    var status = card.querySelector('.ops-status').value;
+    var nextDate = card.querySelector('.ops-date').value;
+    var dep = card.querySelector('.ops-dep').value.trim();
+    sync.updateTourOp(key, { price: price, status: status, nextDate: nextDate, dep: dep }, 'admin');
+    notify('Тур обновлён на сайте!');
   }
 
   // ==================== 1. LODGING CRUD ====================
@@ -716,6 +865,10 @@
   }
 
   global.AmarasAdminCMS = {
+    renderStaffOpsTab: renderStaffOpsTab,
+    addStaffAccount: addStaffAccount,
+    deleteStaffAccount: deleteStaffAccount,
+    saveTourOpFromAdmin: saveTourOpFromAdmin,
     setLodgingKind: function (k) { cmsState.lodgingTab = k; renderLodgingTab(); },
     openLodgingModal: openLodgingModal,
     submitLodgingModal: submitLodgingModal,
