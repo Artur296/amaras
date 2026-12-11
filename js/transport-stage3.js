@@ -144,9 +144,9 @@
   };
 
   var VEHICLES = [
-    { key: 'comfort_sedan', routeField: 'comfort', cls: 'standard', fallbackName: 'Standard Sedan', pax: 3, bags: 3 },
-    { key: 'elegant_sedan', routeField: 'elegant', cls: 'comfort', fallbackName: 'Comfort Sedan', pax: 4, bags: 3 },
-    { key: 'premium_sedan', routeField: 'premium', cls: 'premium', fallbackName: 'Premium Sedan', pax: 3, bags: 3 },
+    { key: 'comfort_sedan', routeField: 'comfort', cls: 'standard', fallbackName: 'Standard', pax: 3, bags: 3 },
+    { key: 'elegant_sedan', routeField: 'elegant', cls: 'comfort', fallbackName: 'Comfort', pax: 4, bags: 3 },
+    { key: 'premium_sedan', routeField: 'premium', cls: 'premium', fallbackName: 'Premium', pax: 3, bags: 3 },
     { key: 'suv', routeField: 'suv', cls: 'comfort', fallbackName: 'SUV 4x4', pax: 4, bags: 4 },
     { key: 'minivan', routeField: 'minivan', cls: 'comfort', fallbackName: 'Minivan (7 pax)', pax: 7, bags: 7 },
     { key: 'minibus', routeField: 'minibus', cls: 'standard', fallbackName: 'Minibus (20 pax)', pax: 20, bags: 12 },
@@ -334,6 +334,7 @@
     childSeat: false,
     meetGreet: true,
     activeClass: 'all',
+    popClass: 'standard',
     customRouteText: '',
     hourlyDate: '',
     hourlyTime: '10:00',
@@ -1284,10 +1285,58 @@
     btn.setAttribute('aria-expanded', (!wasOpen) ? 'true' : 'false');
   }
 
+  function switchPopularTransferClass(clsKey, btnEl) {
+    var map = {
+      standard: { field: 'comfort', i18nKey: 'fleet_tab_standard', fallback: 'Стандарт', pax: 3, bags: 3 },
+      comfort: { field: 'elegant', i18nKey: 'fleet_tab_comfort', fallback: 'Комфорт', pax: 4, bags: 3 },
+      premium: { field: 'premium', i18nKey: 'fleet_tab_premium', fallback: 'Премиум', pax: 3, bags: 3 }
+    };
+    var key = map[clsKey] ? clsKey : 'standard';
+    state.popClass = key;
+    var cfg = map[key];
+    if (typeof document === 'undefined') return;
+
+    document.querySelectorAll('#popTransferClassTabs [data-pop-cls]').forEach(function (b) {
+      b.classList.toggle('is-active', b.getAttribute('data-pop-cls') === key);
+    });
+
+    var lang = getLang();
+    var dict = (global.AMARAS_I18N && global.AMARAS_I18N[lang]) ? global.AMARAS_I18N[lang] : {};
+    var nameEl = document.getElementById('popVehName');
+    if (nameEl) {
+      nameEl.setAttribute('data-i18n', cfg.i18nKey);
+      nameEl.textContent = dict[cfg.i18nKey] || cfg.fallback;
+    }
+
+    var capEl = document.getElementById('popVehCap');
+    if (capEl) {
+      var spans = capEl.querySelectorAll('span');
+      if (spans[0]) spans[0].lastChild.textContent = 'x ' + cfg.pax;
+      if (spans[1]) spans[1].lastChild.textContent = 'x ' + cfg.bags;
+    }
+
+    document.querySelectorAll('.amaras-pop-route-box[data-route-from][data-route-to]').forEach(function (box) {
+      var f = box.getAttribute('data-route-from');
+      var t = box.getAttribute('data-route-to');
+      var data = getRouteData(f, t);
+      var priceAmd = data[cfg.field] || data.comfort || 0;
+      var priceEl = box.querySelector('.amaras-pop-route-price');
+      if (priceEl && priceAmd > 0) {
+        priceEl.setAttribute('data-base-price', String(priceAmd));
+        priceEl.textContent = formatMoney(priceAmd);
+      }
+    });
+
+    if (typeof global.updatePageCurrencyDisplay === 'function') {
+      global.updatePageCurrencyDisplay();
+    }
+  }
+
   function onLangChange() {
     syncSelectLabels();
     runTransferCalc();
     renderHourlyUI();
+    switchPopularTransferClass(state.popClass || 'standard');
     var searchInp = document.getElementById('transferSearchInput');
     if (searchInp && searchInp.value.trim()) {
       renderSearchSuggestions(searchInp.value);
@@ -1422,6 +1471,7 @@
     global.addEventListener('amarasCurrencyChanged', function () {
       runTransferCalc();
       renderHourlyUI();
+      switchPopularTransferClass(state.popClass || 'standard');
       var b = state.activeBooking;
       var modal = document.getElementById('transferBookingModal');
       var bPrice = document.getElementById('modalBadgePrice');
@@ -1534,6 +1584,7 @@
   global.setTransferTripType = setTripType;
   global.toggleTransferFaq = toggleTransferFaq;
   global.amarasSharePage = sharePage;
+  global.switchPopularTransferClass = switchPopularTransferClass;
 
   if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') {

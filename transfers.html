@@ -501,11 +501,11 @@
       </div>
     </div>
   </div>
-  <script src="js/translations.js?v=110"></script>
+  <script src="js/translations.js?v=111"></script>
   <script src="js/currency.js?v=95"></script>
   <script src="js/auth.js?v=1"></script>
   <script src="js/global-search.js?v=2"></script>
-  <script src="js/transport-stage3.js?v=3"></script>
+  <script src="js/transport-stage3.js?v=4"></script>
   <div class="w-dyn-list">
     <div class="w-dyn-items" role="list">
       <div class="w-dyn-item" role="listitem">
@@ -1101,12 +1101,18 @@
                                 <div class="amaras-transfer-accent-bar"></div>
                               </div>
 
+                              
+                              <div class="amaras-transfer-class-pills" id="popTransferClassTabs" role="group" aria-label="Класс автомобиля" style="justify-content:center; margin-bottom:18px;">
+                                <button type="button" class="amaras-transfer-class-pill is-active" data-pop-cls="standard" data-i18n="fleet_tab_standard" onclick="switchPopularTransferClass('standard', this)">Стандарт</button>
+                                <button type="button" class="amaras-transfer-class-pill" data-pop-cls="comfort" data-i18n="fleet_tab_comfort" onclick="switchPopularTransferClass('comfort', this)">Комфорт</button>
+                                <button type="button" class="amaras-transfer-class-pill" data-pop-cls="premium" data-i18n="fleet_tab_premium" onclick="switchPopularTransferClass('premium', this)">Премиум</button>
+                              </div>
+
                               <div class="amaras-pop-carousel-wrapper">
                                 <!-- Left Vehicle Card -->
                                 <div class="amaras-pop-veh-feature-card" id="popVehFeatureCard">
                                   <div class="amaras-pop-veh-header">
-                                    <h4 class="amaras-pop-veh-name" id="popVehName" data-i18n="veh_comfort_sedan">
-                                      Comfort Sedan</h4>
+                                    <h4 class="amaras-pop-veh-name" id="popVehName" data-i18n="fleet_tab_standard">Стандарт</h4>
                                     <div class="amaras-pop-veh-cap" id="popVehCap">
                                       <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
                                           stroke="currentColor" stroke-width="2.2" stroke-linecap="round"

@@ -6485,6 +6485,14 @@ Object.keys(AMARAS_TRUST_CART_PARITY_I18N).forEach(function (code) {
   }
 });
 
+// Clean 3-class labels without "Sedan"
+['RU', 'ENG', 'HY', 'FR', 'DE', 'IT', 'ES'].forEach(function (code) {
+  if (!AMARAS_I18N[code]) return;
+  AMARAS_I18N[code].veh_comfort_sedan = AMARAS_I18N[code].fleet_tab_standard || 'Standard';
+  AMARAS_I18N[code].veh_elegant_sedan = AMARAS_I18N[code].fleet_tab_comfort || 'Comfort';
+  AMARAS_I18N[code].veh_premium_sedan = AMARAS_I18N[code].fleet_tab_premium || 'Premium';
+});
+
 const LANG_SHORT_LABELS = {
   RU: 'Рус',
   ENG: 'Eng',
