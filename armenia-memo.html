@@ -72,7 +72,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Noto+Sans+Armenian:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link href="css/custom.css?v=108" rel="stylesheet" />
+  <link href="css/custom.css?v=111" rel="stylesheet" />
 </head>
 
 <body class="rebrand-body">
@@ -434,10 +434,11 @@
       </div>
     </div>
   </div>
-  <script src="js/translations.js?v=105"></script>
+  <script src="js/translations.js?v=108"></script>
   <script src="js/currency.js?v=95"></script>
   <script src="js/auth.js?v=1"></script>
   <script src="js/global-search.js?v=2"></script>
+  <script src="js/guide-stage5.js?v=2" defer></script>
   <div class="w-dyn-list">
     <div class="w-dyn-items" role="list">
       <div class="w-dyn-item" role="listitem">
@@ -467,6 +468,31 @@
 </div><div class="amaras-cat-content-section">
     <div class="amaras-cat-container">
       <div class="amaras-cat-grid-header"><div><h2 class="amaras-cat-grid-title" data-i18n="memo_grid_title">Что взять и что знать</h2></div></div>
+
+      <!-- Quick Facts Strip (Hyur parity) -->
+      <div class="amaras-memo-facts-strip" aria-label="Быстрые факты об Армении">
+        <div class="amaras-memo-fact-card">
+          <span class="amaras-memo-fact-lbl" data-i18n="memo_fact_tz_lbl">Часовой пояс</span>
+          <strong class="amaras-memo-fact-val" data-i18n="memo_fact_tz_val">UTC+4 (AMT)</strong>
+        </div>
+        <div class="amaras-memo-fact-card">
+          <span class="amaras-memo-fact-lbl" data-i18n="memo_fact_code_lbl">Телефонный код</span>
+          <strong class="amaras-memo-fact-val" data-i18n="memo_fact_code_val">+374</strong>
+        </div>
+        <div class="amaras-memo-fact-card">
+          <span class="amaras-memo-fact-lbl" data-i18n="memo_fact_curr_lbl">Валюта</span>
+          <strong class="amaras-memo-fact-val" data-i18n="memo_fact_curr_val">Армянский драм (AMD)</strong>
+        </div>
+        <div class="amaras-memo-fact-card">
+          <span class="amaras-memo-fact-lbl" data-i18n="memo_fact_plug_lbl">Розетки</span>
+          <strong class="amaras-memo-fact-val" data-i18n="memo_fact_plug_val">Type C / F • 220V</strong>
+        </div>
+        <div class="amaras-memo-fact-card">
+          <span class="amaras-memo-fact-lbl" data-i18n="memo_fact_emerg_lbl">Экстренный</span>
+          <strong class="amaras-memo-fact-val" data-i18n="memo_fact_emerg_val">112 (24/7)</strong>
+        </div>
+      </div>
+
       <div class="amaras-memo-grid">
         <div class="amaras-memo-card">
           <div class="amaras-memo-card-head"><span class="amaras-memo-card-num">1</span><h3 class="amaras-memo-card-title" data-i18n="memo_s1_title">Документы и въезд</h3></div>
@@ -537,8 +563,51 @@
             <li data-i18n="memo_s8_b1">Приходите на место сбора за 10 минут до выезда.</li>
             <li data-i18n="memo_s8_b2">Возьмите воду, головной убор, наличные драмы и заряженный телефон (лучше с powerbank).</li>
             <li data-i18n="memo_s8_b3">Сообщите заранее, если едете с детьми или у вас есть особые пожелания.</li>
-            <li data-i18n="memo_s8_b4">Гид говорит по-русски, по-английски или по-армянски — язык выбирается при бронировании.</li>
+            <li data-i18n="memo_s8_b4">Наши гиды проводят туры на 10 языках: армянский, английский, русский, французский, немецкий, голландский, китайский, персидский, итальянский и арабский — язык выбирается при бронировании.</li>
           </ul>
+        </div>
+      </div>
+
+      <!-- Seasonal Weather & Packing Table -->
+      <div class="amaras-memo-weather-card">
+        <h3 class="amaras-memo-weather-title" data-i18n="memo_weather_title">Погода по сезонам и что надеть</h3>
+        <div class="amaras-memo-weather-scroll">
+          <table class="amaras-memo-weather-table">
+            <thead>
+              <tr>
+                <th data-i18n="memo_w_col_season">Сезон</th>
+                <th data-i18n="memo_w_col_yerevan">Ереван</th>
+                <th data-i18n="memo_w_col_mountains">Горы (Севан / Татев)</th>
+                <th data-i18n="memo_w_col_pack">Что взять с собой</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong data-i18n="memo_w_spring">Весна (март–май)</strong></td>
+                <td>+12°C … +24°C</td>
+                <td>+4°C … +15°C</td>
+                <td data-i18n="memo_w_spring_pack">Ветровка, удобные кроссовки, зонт на случай коротких дождей</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="memo_w_summer">Лето (июнь–август)</strong></td>
+                <td>+26°C … +37°C</td>
+                <td>+16°C … +24°C</td>
+                <td data-i18n="memo_w_summer_pack">Лёгкая одежда, головной убор, SPF-крем и лёгкая кофта для гор</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="memo_w_autumn">Осень (сентябрь–ноябрь)</strong></td>
+                <td>+10°C … +26°C</td>
+                <td>+3°C … +16°C</td>
+                <td data-i18n="memo_w_autumn_pack">Многослойная одежда, лёгкая куртка для вечеров и горных перевалов</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="memo_w_winter">Зима (декабрь–февраль)</strong></td>
+                <td>−5°C … +6°C</td>
+                <td>−12°C … −2°C</td>
+                <td data-i18n="memo_w_winter_pack">Тёплая куртка, шарф, перчатки, непромокаемая обувь с протектором</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
       <div class="amaras-help-cta">

@@ -18382,3 +18382,179 @@ a[href*="tawk.to"],
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   ARMENIA GUIDE & MEMO PARITY
+   ========================================================================== */
+.amaras-guide-toolbar {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 18px;
+  padding: 18px 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 16px rgba(17, 24, 39, 0.04);
+}
+
+.amaras-guide-toolbar-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.amaras-guide-search-box {
+  flex: 1 1 280px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid #E5E7EB;
+  background: #F9FAFB;
+  color: #6B7280;
+}
+
+.amaras-guide-search-box:focus-within {
+  border-color: #586EFF;
+  background: #FFFFFF;
+}
+
+.amaras-guide-search-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+  color: #111827;
+}
+
+.amaras-guide-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.amaras-guide-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #F3F4F6;
+}
+
+.amaras-guide-empty {
+  text-align: center;
+  padding: 36px 20px;
+  color: #6B7280;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Memo Quick Facts Strip */
+.amaras-memo-facts-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.amaras-memo-fact-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04);
+}
+
+.amaras-memo-fact-lbl {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6B7280;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.amaras-memo-fact-val {
+  font-size: 15px;
+  font-weight: 800;
+  color: #1F2937;
+}
+
+/* Memo Seasonal Weather Table */
+.amaras-memo-weather-card {
+  margin-top: 28px;
+  margin-bottom: 28px;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(17, 24, 39, 0.04);
+}
+
+.amaras-memo-weather-title {
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.amaras-memo-weather-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.amaras-memo-weather-table {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.amaras-memo-weather-table th {
+  text-align: left;
+  padding: 12px 14px;
+  background: #F3F4F6;
+  color: #374151;
+  font-weight: 800;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.amaras-memo-weather-table td {
+  padding: 12px 14px;
+  border-top: 1px solid #E5E7EB;
+  color: #374151;
+  line-height: 1.45;
+}
+
+@media (max-width: 1024px) {
+  .amaras-memo-facts-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .amaras-guide-toolbar {
+    padding: 14px;
+  }
+  .amaras-guide-search-input {
+    font-size: 16px;
+  }
+  .amaras-memo-facts-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .amaras-memo-facts-strip .amaras-memo-fact-card:last-child {
+    grid-column: 1 / -1;
+  }
+  .amaras-memo-weather-card {
+    padding: 18px 14px;
+  }
+}
