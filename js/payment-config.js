@@ -8,9 +8,21 @@
 
   var STORAGE_KEY = 'amaras_payment_config';
 
+  function detectDefaultEndpoint() {
+    try {
+      if (typeof window !== 'undefined' && window.location && window.location.hostname) {
+        var host = window.location.hostname.toLowerCase();
+        if (host === 'amarastour.com' || host === 'www.amarastour.com' || host.endsWith('.vercel.app')) {
+          return '/api/create-order';
+        }
+      }
+    } catch (e) {}
+    return '';
+  }
+
   var DEFAULT_CONFIG = {
     prepaymentPercent: 100,
-    endpointUrl: '', // Empty on GitHub Pages; set to '/api/create-order' or full domain URL when deployed to hosting
+    endpointUrl: detectDefaultEndpoint(), // Auto-enables '/api/create-order' on amarastour.com & Vercel; empty on GitHub Pages
     paymentProvider: 'arca', // 'arca' | 'ameriabank' | 'idbank' | 'stripe'
     merchantId: '',
     applePayMerchantId: '',

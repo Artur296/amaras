@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /staff
+Disallow: /staff/
+Disallow: /staff.html
+Disallow: /cart.html
+Disallow: /api/
+
+Sitemap: https://amarastour.com/sitemap.xml
