@@ -10,35 +10,61 @@
   'use strict';
 
   var LOCATIONS = [
-    // Armenia (17)
+    // Armenia (32)
     { id: 'yerevan', group: 'armenia', labels: { RU: 'Ереван', ENG: 'Yerevan', HY: 'Երևան' }, keywords: 'yerevan erevan evn ереван երևան' },
     { id: 'airport', group: 'armenia', labels: { RU: 'Аэропорт Звартноц (EVN)', ENG: 'Yerevan Airport (EVN)', HY: 'Զվարթնոց օդանավակայան (EVN)' }, keywords: 'zvartnots airport evn аэропорт звартноц օդանավակայան զվարթնոց' },
     { id: 'gyumri_airport', group: 'armenia', labels: { RU: 'Аэропорт Гюмри Ширак (LWN)', ENG: 'Gyumri Shirak Airport (LWN)', HY: 'Գյումրի Շիրակ օդանավակայան (LWN)' }, keywords: 'gyumri shirak airport lwn гюмри аэропорт ширак գյումրի օդանավակայան շիրակ' },
     { id: 'aghveran', group: 'armenia', labels: { RU: 'Агверан', ENG: 'Aghveran', HY: 'Աղվերան' }, keywords: 'aghveran агверан աղվերան' },
     { id: 'tsaghkadzor', group: 'armenia', labels: { RU: 'Цахкадзор', ENG: 'Tsaghkadzor', HY: 'Ծաղկաձոր' }, keywords: 'tsaghkadzor cahkadzor цахкадзор ծաղկաձոր' },
     { id: 'sevan', group: 'armenia', labels: { RU: 'Озеро Севан', ENG: 'Lake Sevan', HY: 'Սևանա լիճ' }, keywords: 'sevan lake севан озеро սևան լիճ' },
+    { id: 'sevanavank', group: 'armenia', labels: { RU: 'Севанаванк / Полуостров', ENG: 'Sevanavank Peninsula', HY: 'Սևանավանք' }, keywords: 'sevanavank peninsula севанаванк полуостров սևանավանք' },
     { id: 'dilijan', group: 'armenia', labels: { RU: 'Дилижан', ENG: 'Dilijan', HY: 'Դիլիջան' }, keywords: 'dilijan дилижан դիլիջան' },
+    { id: 'parz_lich', group: 'armenia', labels: { RU: 'Озеро Парз (Дилижан)', ENG: 'Parz Lake (Dilijan)', HY: 'Պարզ լիճ' }, keywords: 'parz lake lich парз озеро պարզ լիճ' },
     { id: 'gyumri', group: 'armenia', labels: { RU: 'Гюмри', ENG: 'Gyumri', HY: 'Գյումրի' }, keywords: 'gyumri kumayri гюмри գյումրի' },
     { id: 'jermuk', group: 'armenia', labels: { RU: 'Джермук', ENG: 'Jermuk', HY: 'Ջերմուկ' }, keywords: 'jermuk джермук ջերմուկ' },
     { id: 'goris', group: 'armenia', labels: { RU: 'Горис / Татев', ENG: 'Goris / Tatev', HY: 'Գորիս / Տաթև' }, keywords: 'goris tatev горис татев գորիս տաթև' },
+    { id: 'tatev', group: 'armenia', labels: { RU: 'Татев / Крылья Татева', ENG: 'Tatev Monastery / Wings', HY: 'Տաթևի վանք' }, keywords: 'tatev wings monastery татев крылья տաթև' },
     { id: 'garni', group: 'armenia', labels: { RU: 'Гарни / Гегард', ENG: 'Garni / Geghard', HY: 'Գառնի / Գեղարդ' }, keywords: 'garni geghard гарни гегард գառնի գեղարդ' },
     { id: 'khorvirap', group: 'armenia', labels: { RU: 'Хор Вирап', ENG: 'Khor Virap', HY: 'Խոր Վիրապ' }, keywords: 'khor virap khorvirap хор вирап խոր վիրապ' },
+    { id: 'echmiadzin', group: 'armenia', labels: { RU: 'Эчмиадзин (Вагаршапат)', ENG: 'Echmiadzin (Vagharshapat)', HY: 'Էջմիածին' }, keywords: 'echmiadzin vagharshapat zvartnots эчмиадзин вагаршапат էջմիածին' },
+    { id: 'ashtarak', group: 'armenia', labels: { RU: 'Аштарак', ENG: 'Ashtarak', HY: 'Աշտարակ' }, keywords: 'ashtarak аштарак աշտարակ' },
+    { id: 'amberd', group: 'armenia', labels: { RU: 'Крепость Амберд / Арагац', ENG: 'Amberd Fortress / Aragats', HY: 'Ամբերդ / Արագած' }, keywords: 'amberd aragats амберд арагац ամբերդ արագած' },
+    { id: 'abovyan', group: 'armenia', labels: { RU: 'Абовян', ENG: 'Abovyan', HY: 'Աբովյան' }, keywords: 'abovyan абовян աբովյան' },
+    { id: 'bjni', group: 'armenia', labels: { RU: 'Бжни', ENG: 'Bjni', HY: 'Բջնի' }, keywords: 'bjni бжни բջնի' },
+    { id: 'hankavan', group: 'armenia', labels: { RU: 'Анкаван', ENG: 'Hankavan', HY: 'Հանքավան' }, keywords: 'hankavan ankavan анкаван հանքավան' },
+    { id: 'aparan', group: 'armenia', labels: { RU: 'Апаран', ENG: 'Aparan', HY: 'Ապարան' }, keywords: 'aparan апаран ապարան' },
     { id: 'vanadzor', group: 'armenia', labels: { RU: 'Ванадзор', ENG: 'Vanadzor', HY: 'Վանաձոր' }, keywords: 'vanadzor ванадзор վանաձոր' },
     { id: 'stepanavan', group: 'armenia', labels: { RU: 'Степанаван', ENG: 'Stepanavan', HY: 'Ստեփանավան' }, keywords: 'stepanavan dendropark степанаван ստեփանավան' },
+    { id: 'lori_berd', group: 'armenia', labels: { RU: 'Лори Берд', ENG: 'Lori Berd', HY: 'Լոռի Բերդ' }, keywords: 'lori berd лори берд լոռի բերդ' },
+    { id: 'alaverdi', group: 'armenia', labels: { RU: 'Алаверди / Ахпат', ENG: 'Alaverdi / Haghpat', HY: 'Ալավերդի / Հաղպատ' }, keywords: 'alaverdi haghpat sanahin алаверди ахпат санаин ալավերդի հաղպատ' },
     { id: 'ijewan', group: 'armenia', labels: { RU: 'Иджеван', ENG: 'Ijevan', HY: 'Իջևան' }, keywords: 'ijewan ijevan иджеван իջևան' },
+    { id: 'areni', group: 'armenia', labels: { RU: 'Арени / Нораванк', ENG: 'Areni / Noravank', HY: 'Արենի / Նորավանք' }, keywords: 'areni noravank арени нораванк արենի նորավանք' },
+    { id: 'yeghegnadzor', group: 'armenia', labels: { RU: 'Ехегнадзор', ENG: 'Yeghegnadzor', HY: 'Եղեգնաձոր' }, keywords: 'yeghegnadzor ехегнадзор եղեգնաձոր' },
+    { id: 'sisian', group: 'armenia', labels: { RU: 'Сисиан / Водопад Шаки', ENG: 'Sisian / Shaki Waterfall', HY: 'Սիսիան / Շաքի' }, keywords: 'sisian shaki zorats karer сисиан шаки սիսիան շաքի' },
     { id: 'kapan', group: 'armenia', labels: { RU: 'Капан', ENG: 'Kapan', HY: 'Կապան' }, keywords: 'kapan капан կապան' },
-    { id: 'areni', group: 'armenia', labels: { RU: 'Арени / Нораванк', ENG: 'Areni / Noravank', HY: 'Արենի / Նորավանք' }, keywords: 'areni noravank арени нораванք արենի նորավանք' },
+    { id: 'meghri', group: 'armenia', labels: { RU: 'Мегри (граница с Ираном)', ENG: 'Meghri (Iran Border)', HY: 'Մեղրի' }, keywords: 'meghri iran border мегри иран граница մեղրի' },
 
-    // Georgia (10)
+    // Georgia (21)
     { id: 'tbilisi', group: 'georgia', labels: { RU: 'Тбилиси (Грузия)', ENG: 'Tbilisi (Georgia)', HY: 'Թբիլիսի (Վրաստան)' }, keywords: 'tbilisi georgia тбилиси грузия թբիլիսի վրաստան' },
     { id: 'tbilisi_airport', group: 'georgia', labels: { RU: 'Аэропорт Тбилиси (TBS)', ENG: 'Tbilisi Airport (TBS)', HY: 'Թբիլիսիի օդանավակայան (TBS)' }, keywords: 'tbilisi airport tbs аэропорт тбилиси թբիլիսի օդանավակայան' },
+    { id: 'mtskheta', group: 'georgia', labels: { RU: 'Мцхета (Грузия)', ENG: 'Mtskheta (Georgia)', HY: 'Մցխեթա (Վրաստան)' }, keywords: 'mtskheta jvari мцхета джвари մցխեթա' },
+    { id: 'signagi', group: 'georgia', labels: { RU: 'Сигнахи / Кахетия (Грузия)', ENG: 'Sighnaghi / Kakheti (Georgia)', HY: 'Սիղնաղի / Կախեթի' }, keywords: 'sighnaghi signagi kakheti сигнахи кахетия սիղնաղի' },
+    { id: 'telavi', group: 'georgia', labels: { RU: 'Телави (Грузия)', ENG: 'Telavi (Georgia)', HY: 'Թելավի (Վրաստան)' }, keywords: 'telavi kakheti телави թելավի' },
     { id: 'batumi', group: 'georgia', labels: { RU: 'Батуми (Грузия)', ENG: 'Batumi (Georgia)', HY: 'Բաթումի (Վրաստան)' }, keywords: 'batumi батуми грузия բաթումի' },
-    { id: 'kutaisi', group: 'georgia', labels: { RU: 'Кутаиси (Грузия)', ENG: 'Kutaisi (Georgia)', HY: 'Քութայիսի (Վրաստան)' }, keywords: 'kutaisi bus кутаиси քութայիսի' },
+    { id: 'batumi_airport', group: 'georgia', labels: { RU: 'Аэропорт Батуми (BUS)', ENG: 'Batumi Airport (BUS)', HY: 'Բաթումիի օդանավակայան (BUS)' }, keywords: 'batumi airport bus аэропорт батуми բաթումի օդանավակայան' },
+    { id: 'kutaisi', group: 'georgia', labels: { RU: 'Кутаиси (Грузия)', ENG: 'Kutaisi (Georgia)', HY: 'Քութայիսի (Վրաստան)' }, keywords: 'kutaisi кутаиси քութայիսի' },
+    { id: 'kutaisi_airport', group: 'georgia', labels: { RU: 'Аэропорт Кутаиси (KUT)', ENG: 'Kutaisi Airport (KUT)', HY: 'Քութայիսիի օդանավակայան (KUT)' }, keywords: 'kutaisi airport kut аэропорт кутаиси քութայիսի օդանավակայան' },
     { id: 'gudauri', group: 'georgia', labels: { RU: 'Гудаури (Грузия)', ENG: 'Gudauri (Georgia)', HY: 'Գուդաուրի (Վրաստան)' }, keywords: 'gudauri гудаури лыжи գուդաուրի' },
     { id: 'kazbegi', group: 'georgia', labels: { RU: 'Степанцминда / Казбеги', ENG: 'Stepantsminda / Kazbegi', HY: 'Ստեփանծմինդա / Ղազբեգի' }, keywords: 'kazbegi stepantsminda казбеги степанцминда ղազբեգի' },
     { id: 'borjomi', group: 'georgia', labels: { RU: 'Боржоми (Грузия)', ENG: 'Borjomi (Georgia)', HY: 'Բորժոմի (Վրաստան)' }, keywords: 'borjomi боржоми բորժոմի' },
+    { id: 'bakuriani', group: 'georgia', labels: { RU: 'Бакуриани (Грузия)', ENG: 'Bakuriani (Georgia)', HY: 'Բակուրիանի (Վրաստան)' }, keywords: 'bakuriani бакуриани лыжи բակուրիանի' },
+    { id: 'akhaltsikhe', group: 'georgia', labels: { RU: 'Ахалцихе / Рабат (Грузия)', ENG: 'Akhaltsikhe / Rabati (Georgia)', HY: 'Ախալցխա / Ռաբաթ' }, keywords: 'akhaltsikhe rabati ахалцихе рабат ախալցխա' },
+    { id: 'vardzia', group: 'georgia', labels: { RU: 'Вардзия (Грузия)', ENG: 'Vardzia (Georgia)', HY: 'Վարձիա (Վրաստան)' }, keywords: 'vardzia вардзия վարձիա' },
+    { id: 'gori', group: 'georgia', labels: { RU: 'Гори (Грузия)', ENG: 'Gori (Georgia)', HY: 'Գորի (Վրաստան)' }, keywords: 'gori гори գորի' },
     { id: 'kobuleti', group: 'georgia', labels: { RU: 'Кобулети (Грузия)', ENG: 'Kobuleti (Georgia)', HY: 'Քոբուլեթի (Վրաստան)' }, keywords: 'kobuleti кобулети քոբուլեթի' },
-    { id: 'sadakhlo', group: 'georgia', labels: { RU: 'Граница Садахло (КПП)', ENG: 'Sadakhlo Border (Georgia)', HY: 'Սադախլո սահման' }, keywords: 'sadakhlo border садахло граница կպպ սադախլո' },
+    { id: 'zugdidi', group: 'georgia', labels: { RU: 'Зугдиди (Грузия)', ENG: 'Zugdidi (Georgia)', HY: 'Զուգդիդի (Վրաստան)' }, keywords: 'zugdidi зугдиди զուգդիդի' },
+    { id: 'mestia', group: 'georgia', labels: { RU: 'Местия / Сванетия (Грузия)', ENG: 'Mestia / Svaneti (Georgia)', HY: 'Մեստիա / Սվանեթի' }, keywords: 'mestia svaneti местия сванетия մեստիա' },
+    { id: 'sadakhlo', group: 'georgia', labels: { RU: 'Граница Садахло (КПП)', ENG: 'Sadakhlo Border (Georgia)', HY: 'Սադախլո սահման' }, keywords: 'sadakhlo bagratashen border садахло баграташен граница կպպ սադախլո' },
     { id: 'bavra', group: 'georgia', labels: { RU: 'Граница Бавра (КПП)', ENG: 'Bavra Border (Georgia)', HY: 'Բավրա սահման' }, keywords: 'bavra border бавра граница կպպ բավրա' },
 
     // Custom (1)
@@ -84,7 +110,37 @@
     'yerevan_sadakhlo': { dist: '190 km', dur: '3 hours', comfort: 55000, elegant: 68000, premium: 170000, suv: 75000, minivan: 85000, minibus: 130000, bus: 240000, coach_bus: 320000 },
     'yerevan_bavra': { dist: '175 km', dur: '2 h 45 min', comfort: 50000, elegant: 62000, premium: 155000, suv: 68000, minivan: 78000, minibus: 120000, bus: 220000, coach_bus: 295000 },
     'gyumri_tbilisi': { dist: '200 km', dur: '3 h 30 min', comfort: 60000, elegant: 75000, premium: 185000, suv: 82000, minivan: 92000, minibus: 140000, bus: 260000, coach_bus: 340000 },
-    'gyumri_batumi': { dist: '370 km', dur: '6 hours', comfort: 120000, elegant: 145000, premium: 330000, suv: 155000, minivan: 175000, minibus: 250000, bus: 460000, coach_bus: 580000 }
+    'gyumri_batumi': { dist: '370 km', dur: '6 hours', comfort: 120000, elegant: 145000, premium: 330000, suv: 155000, minivan: 175000, minibus: 250000, bus: 460000, coach_bus: 580000 },
+    // Extended Armenia routes
+    'yerevan_echmiadzin': { dist: '22 km', dur: '30 min', comfort: 12000, elegant: 15000, premium: 42000 },
+    'yerevan_ashtarak': { dist: '25 km', dur: '35 min', comfort: 14000, elegant: 17500, premium: 48000 },
+    'yerevan_amberd': { dist: '55 km', dur: '1 h 10 min', comfort: 26000, elegant: 32000, premium: 92000 },
+    'yerevan_abovyan': { dist: '18 km', dur: '25 min', comfort: 10000, elegant: 13000, premium: 36000 },
+    'yerevan_bjni': { dist: '45 km', dur: '50 min', comfort: 21000, elegant: 26000, premium: 76000 },
+    'yerevan_hankavan': { dist: '82 km', dur: '1 h 25 min', comfort: 30000, elegant: 37000, premium: 108000 },
+    'yerevan_aparan': { dist: '60 km', dur: '1 hour', comfort: 25000, elegant: 31000, premium: 88000 },
+    'yerevan_sevanavank': { dist: '68 km', dur: '1 h 05 min', comfort: 27500, elegant: 34000, premium: 98000 },
+    'yerevan_parz_lich': { dist: '110 km', dur: '1 h 50 min', comfort: 35000, elegant: 43000, premium: 122000 },
+    'yerevan_lori_berd': { dist: '150 km', dur: '2 h 30 min', comfort: 42000, elegant: 51000, premium: 145000 },
+    'yerevan_alaverdi': { dist: '175 km', dur: '3 hours', comfort: 48000, elegant: 58000, premium: 162000 },
+    'yerevan_yeghegnadzor': { dist: '125 km', dur: '2 hours', comfort: 36000, elegant: 44000, premium: 125000 },
+    'yerevan_sisian': { dist: '215 km', dur: '3 h 30 min', comfort: 60000, elegant: 72000, premium: 192000 },
+    'yerevan_tatev': { dist: '255 km', dur: '4 h 15 min', comfort: 72000, elegant: 86000, premium: 225000 },
+    'yerevan_meghri': { dist: '375 km', dur: '6 h 30 min', comfort: 112000, elegant: 135000, premium: 320000 },
+    'airport_echmiadzin': { dist: '12 km', dur: '18 min', comfort: 8000, elegant: 10500, premium: 28000 },
+    'airport_tatev': { dist: '265 km', dur: '4 h 30 min', comfort: 76000, elegant: 90000, premium: 235000 },
+    // Extended Georgia routes
+    'yerevan_mtskheta': { dist: '300 km', dur: '5 h 20 min', comfort: 92000, elegant: 112000, premium: 278000 },
+    'yerevan_signagi': { dist: '350 km', dur: '6 hours', comfort: 112000, elegant: 136000, premium: 305000 },
+    'yerevan_telavi': { dist: '360 km', dur: '6 h 10 min', comfort: 116000, elegant: 140000, premium: 315000 },
+    'yerevan_bakuriani': { dist: '320 km', dur: '5 h 30 min', comfort: 105000, elegant: 128000, premium: 292000 },
+    'yerevan_akhaltsikhe': { dist: '265 km', dur: '4 h 45 min', comfort: 82000, elegant: 100000, premium: 245000 },
+    'yerevan_vardzia': { dist: '245 km', dur: '4 h 30 min', comfort: 78000, elegant: 95000, premium: 232000 },
+    'yerevan_gori': { dist: '355 km', dur: '6 hours', comfort: 114000, elegant: 138000, premium: 310000 },
+    'yerevan_zugdidi': { dist: '470 km', dur: '7 h 30 min', comfort: 150000, elegant: 180000, premium: 405000 },
+    'yerevan_mestia': { dist: '560 km', dur: '9 hours', comfort: 185000, elegant: 220000, premium: 480000 },
+    'yerevan_kutaisi_airport': { dist: '405 km', dur: '6 h 45 min', comfort: 130000, elegant: 156000, premium: 352000 },
+    'yerevan_batumi_airport': { dist: '485 km', dur: '7 h 35 min', comfort: 158000, elegant: 188000, premium: 425000 }
   };
 
   var VEHICLES = [
@@ -281,6 +337,7 @@
     customRouteText: '',
     hourlyDate: '',
     hourlyTime: '10:00',
+    hourlyPickupCity: 'yerevan',
     hourlyYerevanOnly: true,
     hourlyHours: 4,
     hourlyChildSeat: false,
@@ -292,11 +349,13 @@
     if (!l && typeof localStorage !== 'undefined') {
       try { l = localStorage.getItem('amaras_preferred_lang'); } catch (e) { }
     }
-    return (l === 'ENG' || l === 'HY') ? l : 'RU';
+    return (l === 'ENG' || l === 'HY' || l === 'FR' || l === 'DE' || l === 'IT' || l === 'ES') ? l : 'RU';
   }
 
   function getTxt(lang) {
-    return LOCAL_TEXT[lang || getLang()] || LOCAL_TEXT.RU;
+    var l = lang || getLang();
+    if (LOCAL_TEXT[l]) return LOCAL_TEXT[l];
+    return LOCAL_TEXT.ENG;
   }
 
   function formatAmdFallback(amount) {
@@ -340,8 +399,76 @@
   function getLocationLabel(id, lang) {
     var l = lang || getLang();
     var loc = getLocationById(id);
-    if (loc && loc.labels && loc.labels[l]) return loc.labels[l];
+    if (loc && loc.labels) return loc.labels[l] || loc.labels.ENG || loc.labels.RU;
     return id;
+  }
+
+  function populateTransferSelects() {
+    if (typeof document === 'undefined') return;
+    var lang = getLang();
+    var dict = (global.AMARAS_I18N && global.AMARAS_I18N[lang]) ? global.AMARAS_I18N[lang] : {};
+    var groupLabels = {
+      armenia: dict.grp_armenia || (lang === 'RU' ? 'Армения' : (lang === 'HY' ? 'Հայաստան' : 'Armenia')),
+      georgia: dict.grp_georgia || (lang === 'RU' ? 'Грузия' : (lang === 'HY' ? 'Վրաստան' : 'Georgia')),
+      other: dict.grp_other || (lang === 'RU' ? 'Другие направления' : (lang === 'HY' ? 'Այլ ուղղություններ' : 'Other destinations'))
+    };
+    var configs = [
+      { id: 'transferFrom', def: 'yerevan' },
+      { id: 'transferTo', def: 'aghveran' }
+    ];
+    for (var c = 0; c < configs.length; c++) {
+      var sel = document.getElementById(configs[c].id);
+      if (!sel) continue;
+      var curVal = sel.value || configs[c].def;
+      var html = '';
+      var groups = ['armenia', 'georgia', 'other'];
+      for (var g = 0; g < groups.length; g++) {
+        var gKey = groups[g];
+        html += '<optgroup label="' + escapeHtml(groupLabels[gKey]) + '">';
+        for (var i = 0; i < LOCATIONS.length; i++) {
+          var loc = LOCATIONS[i];
+          if (loc.group !== gKey) continue;
+          html += '<option value="' + escapeHtml(loc.id) + '">' + escapeHtml(getLocationLabel(loc.id, lang)) + '</option>';
+        }
+        html += '</optgroup>';
+      }
+      sel.innerHTML = html;
+      if (getLocationById(curVal)) {
+        sel.value = curVal;
+      } else {
+        sel.value = configs[c].def;
+      }
+    }
+
+    // Also localize hourly pickup city dropdown
+    var hrCitySel = document.getElementById('hourlyPickupCity');
+    if (hrCitySel) {
+      var hrVal = hrCitySel.value || state.hourlyPickupCity || 'yerevan';
+      var hrIds = ['yerevan', 'airport', 'tsaghkadzor', 'sevan', 'dilijan', 'gyumri', 'aghveran', 'jermuk'];
+      hrCitySel.innerHTML = hrIds.map(function (id) {
+        return '<option value="' + id + '">' + escapeHtml(getLocationLabel(id, lang)) + '</option>';
+      }).join('');
+      hrCitySel.value = hrVal;
+    }
+  }
+
+  function computeHourlyEndLabel(dateIso, timeStr, hours, lang) {
+    var parts = String(timeStr || '10:00').split(':');
+    var startH = parseInt(parts[0], 10);
+    var startM = parseInt(parts[1], 10);
+    if (isNaN(startH)) startH = 10;
+    if (isNaN(startM)) startM = 0;
+    var totalMins = startH * 60 + startM + (Number(hours) || 4) * 60;
+    var extraDays = Math.floor(totalMins / (24 * 60));
+    var endMins = totalMins % (24 * 60);
+    var endH = String(Math.floor(endMins / 60)).padStart(2, '0');
+    var endM = String(endMins % 60).padStart(2, '0');
+    var label = endH + ':' + endM;
+    if (extraDays > 0) {
+      var dayWord = lang === 'RU' ? '+1 день' : (lang === 'HY' ? '+1 օր' : '+1 day');
+      label += ' (' + dayWord + ')';
+    }
+    return label;
   }
 
   function getRouteData(from, to) {
@@ -466,18 +593,8 @@
 
   function syncSelectLabels() {
     if (typeof document === 'undefined') return;
+    populateTransferSelects();
     var lang = getLang();
-    var selects = [document.getElementById('transferFrom'), document.getElementById('transferTo')];
-    for (var s = 0; s < selects.length; s++) {
-      var sel = selects[s];
-      if (!sel) continue;
-      var opts = sel.querySelectorAll('option');
-      for (var i = 0; i < opts.length; i++) {
-        var opt = opts[i];
-        var label = getLocationLabel(opt.value, lang);
-        if (label) opt.textContent = label;
-      }
-    }
     // Update popular route box titles using LOCATIONS
     document.querySelectorAll('.amaras-pop-route-box[data-route-from][data-route-to]').forEach(function (box) {
       var f = box.getAttribute('data-route-from');
@@ -653,6 +770,16 @@
     } else {
       runTransferCalc();
     }
+
+    // Update 3rd inclusion badge dynamically (Photo stops vs Unlimited mileage)
+    var inc3Text = document.getElementById('trIncModeText');
+    if (inc3Text) {
+      var iKey = (state.mode === 'hourly') ? 'tr_inc_mileage' : 'tr_inc_photo';
+      inc3Text.setAttribute('data-i18n', iKey);
+      var langNow = getLang();
+      var dictNow = (global.AMARAS_I18N && global.AMARAS_I18N[langNow]) ? global.AMARAS_I18N[langNow] : {};
+      if (dictNow[iKey]) inc3Text.textContent = dictNow[iKey];
+    }
   }
 
   function filterTransferTab(mode, tabEl) {
@@ -744,6 +871,14 @@
     var zoneHint = document.getElementById('hourlyZoneHint');
     if (zoneHint) {
       zoneHint.textContent = state.hourlyYerevanOnly ? txt.zoneYerevan : txt.zoneArmenia;
+    }
+
+    // Sync calculated end time readout
+    var endDisplay = document.getElementById('hourlyEndTimeDisplay');
+    if (endDisplay) {
+      var tVal = (document.getElementById('hourlyTime') && document.getElementById('hourlyTime').value) || state.hourlyTime || '10:00';
+      var dVal = (document.getElementById('hourlyDate') && document.getElementById('hourlyDate').value) || state.hourlyDate || '';
+      endDisplay.textContent = computeHourlyEndLabel(dVal, tVal, state.hourlyHours, lang);
     }
 
     // Sync duration pills active state
@@ -921,6 +1056,9 @@
 
     var dateVal = (document.getElementById('hourlyDate') && document.getElementById('hourlyDate').value) || state.hourlyDate || getDefaultTomorrowIso();
     var timeVal = (document.getElementById('hourlyTime') && document.getElementById('hourlyTime').value) || state.hourlyTime || '10:00';
+    var pickupId = (document.getElementById('hourlyPickupCity') && document.getElementById('hourlyPickupCity').value) || state.hourlyPickupCity || 'yerevan';
+    var pickupLabel = getLocationLabel(pickupId, lang);
+    var endLabel = computeHourlyEndLabel(dateVal, timeVal, state.hourlyHours, lang);
 
     var booking = {
       mode: 'hourly',
@@ -931,6 +1069,8 @@
       durLabel: durLabel,
       yerevanOnly: state.hourlyYerevanOnly,
       zoneLabel: zoneLabel,
+      pickupCity: pickupLabel,
+      endLabel: endLabel,
       childSeat: state.hourlyChildSeat,
       date: dateVal,
       time: timeVal,
@@ -1001,8 +1141,8 @@
       lines = [
         txt.waGreetingHourly,
         txt.waClass + ': ' + b.classTitle + ' (' + b.models + ')',
-        txt.waZone + ': ' + b.zoneLabel,
-        txt.waDuration + ': ' + b.durLabel,
+        txt.waZone + ': ' + (b.pickupCity ? (b.pickupCity + ' • ') : '') + b.zoneLabel,
+        txt.waDuration + ': ' + b.durLabel + (b.endLabel ? (' (→ ' + b.endLabel + ')') : ''),
         txt.waChildSeat + ': ' + (b.childSeat ? txt.yes : txt.no),
         txt.waPrice + ': ' + formatNumber(b.price) + ' AMD',
         txt.waDateTime + ': ' + (dt || (b.date + ' ' + b.time)),
@@ -1203,13 +1343,34 @@
       var minDate = getDefaultTomorrowIso();
       if (!hrDate.value) hrDate.value = minDate;
       state.hourlyDate = hrDate.value;
-      hrDate.addEventListener('change', function () { state.hourlyDate = hrDate.value; });
+      hrDate.addEventListener('change', function () {
+        state.hourlyDate = hrDate.value;
+        renderHourlyUI();
+      });
     }
     var hrTime = document.getElementById('hourlyTime');
     if (hrTime) {
       if (!hrTime.value) hrTime.value = '10:00';
       state.hourlyTime = hrTime.value;
-      hrTime.addEventListener('change', function () { state.hourlyTime = hrTime.value; });
+      hrTime.addEventListener('change', function () {
+        state.hourlyTime = hrTime.value;
+        renderHourlyUI();
+      });
+    }
+    var hrCity = document.getElementById('hourlyPickupCity');
+    if (hrCity) {
+      state.hourlyPickupCity = hrCity.value || 'yerevan';
+      hrCity.addEventListener('change', function () {
+        state.hourlyPickupCity = hrCity.value || 'yerevan';
+        if (state.hourlyPickupCity !== 'yerevan' && state.hourlyPickupCity !== 'airport') {
+          var yCb = document.getElementById('hourlyYerevanOnly');
+          if (yCb && yCb.checked) {
+            yCb.checked = false;
+            state.hourlyYerevanOnly = false;
+          }
+        }
+        renderHourlyUI();
+      });
     }
     var hrYerevan = document.getElementById('hourlyYerevanOnly');
     if (hrYerevan) {
@@ -1252,6 +1413,11 @@
       });
     }
 
+    // Language change sync (all 7 languages)
+    global.addEventListener('amarasLangChanged', function () {
+      onLangChange();
+    });
+
     // Currency change sync
     global.addEventListener('amarasCurrencyChanged', function () {
       runTransferCalc();
@@ -1288,6 +1454,51 @@
     renderHourlyUI();
   }
 
+  function sharePage(channel, btnEl) {
+    var url = (global.location && global.location.href) ? global.location.href : '';
+    var title = (typeof document !== 'undefined' && document.title) ? document.title : 'Amaras Tour';
+    var lang = getLang();
+    var dict = (global.AMARAS_I18N && global.AMARAS_I18N[lang]) ? global.AMARAS_I18N[lang] : {};
+    if (channel === 'whatsapp') {
+      global.open('https://wa.me/?text=' + encodeURIComponent(title + ' — ' + url), '_blank', 'noopener');
+      return;
+    }
+    if (channel === 'telegram') {
+      global.open('https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(title), '_blank', 'noopener');
+      return;
+    }
+    // Copy link
+    var copiedLabel = dict.share_copied || 'Скопировано!';
+    var origLabel = dict.share_copy || 'Копировать ссылку';
+    var done = function () {
+      if (btnEl) {
+        var span = btnEl.querySelector('span');
+        if (span) span.textContent = copiedLabel;
+        btnEl.classList.add('is-copied');
+        setTimeout(function () {
+          if (span) span.textContent = origLabel;
+          btnEl.classList.remove('is-copied');
+        }, 2000);
+      }
+      if (global.AmarasToast && typeof global.AmarasToast.show === 'function') {
+        global.AmarasToast.show(copiedLabel, 'success');
+      }
+    };
+    if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(done);
+    } else if (typeof document !== 'undefined') {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) { }
+      document.body.removeChild(ta);
+      done();
+    }
+  }
+
   // Expose Stage 3 API + override legacy transfer globals cleanly
   global.AmarasStage3 = {
     LOCATIONS: LOCATIONS,
@@ -1322,6 +1533,7 @@
   global.switchTransportMode = switchTransportMode;
   global.setTransferTripType = setTripType;
   global.toggleTransferFaq = toggleTransferFaq;
+  global.amarasSharePage = sharePage;
 
   if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') {

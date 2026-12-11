@@ -74,7 +74,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;family=Noto+Sans+Armenian:wght@400;500;600;700;800;900&amp;display=swap"
     rel="stylesheet" />
-  <link href="css/custom.css?v=108" rel="stylesheet" />
+  <link href="css/custom.css?v=109" rel="stylesheet" />
 </head>
 
 <body class="rebrand-body">
@@ -505,11 +505,11 @@
       </div>
     </div>
   </div>
-  <script src="js/translations.js?v=105"></script>
+  <script src="js/translations.js?v=106"></script>
   <script src="js/currency.js?v=95"></script>
   <script src="js/auth.js?v=1"></script>
   <script src="js/global-search.js?v=2"></script>
-  <script src="js/transport-stage3.js?v=2"></script>
+  <script src="js/transport-stage3.js?v=3"></script>
   <div class="w-dyn-list">
     <div class="w-dyn-items" role="list">
       <div class="w-dyn-item" role="listitem">
@@ -585,23 +585,74 @@
           <div class="amaras-transfer-container">
 
             <!-- TRANSPORT MODE SWITCHER (Transfers vs Hourly Rental with Driver) -->
-            <div class="amaras-tr-mode-switch" id="transportModeSwitch" role="tablist" aria-label="Режим транспорта">
-              <button type="button" class="amaras-tr-mode-btn is-active" data-mode="transfer"
-                onclick="switchTransportMode('transfer')">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1" />
-                  <polygon points="12 15 17 21 7 21 12 15" />
-                </svg>
-                <span data-i18n="tr_mode_transfer">Трансферы (A → B)</span>
-              </button>
-              <button type="button" class="amaras-tr-mode-btn" data-mode="hourly"
-                onclick="switchTransportMode('hourly')">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <circle cx="12" cy="12" r="10" />
-                  <polyline points="12 6 12 12 16 14" />
-                </svg>
-                <span data-i18n="tr_mode_hourly">Почасовая аренда с водителем</span>
-              </button>
+            <div class="amaras-tr-top-row">
+              <div class="amaras-tr-mode-switch" id="transportModeSwitch" role="tablist" aria-label="Режим транспорта">
+                <button type="button" class="amaras-tr-mode-btn is-active" data-mode="transfer"
+                  onclick="switchTransportMode('transfer')">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1" />
+                    <polygon points="12 15 17 21 7 21 12 15" />
+                  </svg>
+                  <span data-i18n="tr_mode_transfer">Трансферы (A → B)</span>
+                </button>
+                <button type="button" class="amaras-tr-mode-btn" data-mode="hourly"
+                  onclick="switchTransportMode('hourly')">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  <span data-i18n="tr_mode_hourly">Почасовая аренда с водителем</span>
+                </button>
+              </div>
+              <div class="amaras-share-bar" aria-label="Поделиться страницей">
+                <span class="amaras-share-label" data-i18n="share_label">Поделиться:</span>
+                <button type="button" class="amaras-share-btn" onclick="amarasSharePage('copy', this)">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <span data-i18n="share_copy">Копировать ссылку</span>
+                </button>
+                <button type="button" class="amaras-share-btn is-wa" onclick="amarasSharePage('whatsapp', this)" aria-label="WhatsApp" title="WhatsApp">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.92.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>
+                  <span>WhatsApp</span>
+                </button>
+                <button type="button" class="amaras-share-btn is-tg" onclick="amarasSharePage('telegram', this)" aria-label="Telegram" title="Telegram">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.56 8.16l-1.92 9.07c-.14.65-.53.81-1.07.51l-2.95-2.18-1.42 1.37c-.16.16-.29.29-.6.29l.21-3.01 5.48-4.95c.24-.21-.05-.33-.37-.12l-6.77 4.26-2.92-.91c-.63-.2-.64-.63.13-.94l11.41-4.4c.53-.19.99.13.82.91z"/></svg>
+                  <span>Telegram</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 5 INCLUSION ICONS STRIP (Hyur parity) -->
+            <div class="amaras-tr-inclusions-strip" id="trInclusionsStrip">
+              <div class="amaras-tr-inc-item">
+                <span class="amaras-tr-inc-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </span>
+                <span class="amaras-tr-inc-text" data-i18n="tr_inc_drivers">Профессиональные водители</span>
+              </div>
+              <div class="amaras-tr-inc-item">
+                <span class="amaras-tr-inc-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </span>
+                <span class="amaras-tr-inc-text" data-i18n="tr_inc_insurance">Страховка в транспорте</span>
+              </div>
+              <div class="amaras-tr-inc-item">
+                <span class="amaras-tr-inc-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                </span>
+                <span class="amaras-tr-inc-text" id="trIncModeText" data-i18n="tr_inc_photo">Остановки для фото</span>
+              </div>
+              <div class="amaras-tr-inc-item">
+                <span class="amaras-tr-inc-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>
+                </span>
+                <span class="amaras-tr-inc-text" data-i18n="tr_inc_ac">Кондиционер и Wi-Fi</span>
+              </div>
+              <div class="amaras-tr-inc-item">
+                <span class="amaras-tr-inc-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                </span>
+                <span class="amaras-tr-inc-text" data-i18n="tr_inc_water">Бутилированная вода и зонтики</span>
+              </div>
             </div>
 
             <!-- ==================== MODE 1: TRANSFER CALCULATOR ==================== -->
@@ -977,7 +1028,20 @@
                   <p class="amaras-hr-subtitle" data-i18n="hr_subtitle">Арендуйте комфортабельный автомобиль с профессиональным водителем на нужное вам количество часов — для деловых встреч, шопинга, прогулок по Еревану или поездок по всей Армении.</p>
                 </div>
 
-                <div class="amaras-hr-controls-grid">
+                <div class="amaras-hr-controls-grid is-extended">
+                  <div class="amaras-transfer-field-group">
+                    <label class="amaras-transfer-field-label" for="hourlyPickupCity" data-i18n="hr_lbl_pickup">Пункт подачи</label>
+                    <select id="hourlyPickupCity" class="amaras-hr-input">
+                      <option value="yerevan" selected>Ереван</option>
+                      <option value="airport">Аэропорт Звартноц (EVN)</option>
+                      <option value="tsaghkadzor">Цахкадзор</option>
+                      <option value="sevan">Озеро Севан</option>
+                      <option value="dilijan">Дилижан</option>
+                      <option value="gyumri">Гюмри</option>
+                      <option value="aghveran">Агверан</option>
+                      <option value="jermuk">Джермук</option>
+                    </select>
+                  </div>
                   <div class="amaras-transfer-field-group">
                     <label class="amaras-transfer-field-label" for="hourlyDate" data-i18n="hr_lbl_date">Дата подачи</label>
                     <input type="date" id="hourlyDate" class="amaras-hr-input" />
@@ -985,6 +1049,10 @@
                   <div class="amaras-transfer-field-group">
                     <label class="amaras-transfer-field-label" for="hourlyTime" data-i18n="hr_lbl_time">Время начала</label>
                     <input type="time" id="hourlyTime" class="amaras-hr-input" value="10:00" />
+                  </div>
+                  <div class="amaras-transfer-field-group">
+                    <label class="amaras-transfer-field-label" data-i18n="hr_lbl_end">Окончание аренды</label>
+                    <div class="amaras-hr-end-readout" id="hourlyEndTimeDisplay">14:00</div>
                   </div>
                   <div class="amaras-hr-zone-box">
                     <label class="amaras-tr-check-pill is-zone">
@@ -1306,6 +1374,53 @@
                               </div>
                             </div>
 
+                            <!-- 4.5 FLEET SHOWCASE PREVIEW (3 Classes) -->
+                            <div class="amaras-tr-fleet-showcase" id="transferFleetShowcase">
+                              <div class="amaras-transfer-calc-head">
+                                <h2 class="amaras-transfer-calc-title" data-i18n="tr_fleet_title">Наш автопарк — 3 класса комфорта</h2>
+                                <div class="amaras-transfer-accent-bar"></div>
+                                <p class="amaras-tr-faq-sub" data-i18n="tr_fleet_sub">Собственные автомобили с кондиционером, Wi-Fi и опытными водителями. Класс подбирается под ваши задачи.</p>
+                              </div>
+                              <div class="amaras-tr-fleet-grid">
+                                <div class="amaras-tr-fleet-card">
+                                  <div class="amaras-tr-fleet-img-wrap">
+                                    <img src="assets/fleet/nissan_sentra.png" alt="Стандарт" loading="lazy" />
+                                    <span class="amaras-tr-class-tag is-standard" data-i18n="fleet_tab_standard">Стандарт</span>
+                                  </div>
+                                  <div class="amaras-tr-fleet-body">
+                                    <h3 class="amaras-tr-fleet-name" data-i18n="fleet_tab_standard">Стандарт</h3>
+                                    <p class="amaras-tr-fleet-desc" data-i18n="tr_fleet_std_desc">Hyundai Elantra, Nissan Sentra, Toyota Corolla — экономично и комфортно для города и аэропорта.</p>
+                                  </div>
+                                </div>
+                                <div class="amaras-tr-fleet-card">
+                                  <div class="amaras-tr-fleet-img-wrap">
+                                    <img src="assets/fleet/mercedes_benz_v_class.jpg" alt="Комфорт" loading="lazy" />
+                                    <span class="amaras-tr-class-tag is-comfort" data-i18n="fleet_tab_comfort">Комфорт</span>
+                                  </div>
+                                  <div class="amaras-tr-fleet-body">
+                                    <h3 class="amaras-tr-fleet-name" data-i18n="fleet_tab_comfort">Комфорт</h3>
+                                    <p class="amaras-tr-fleet-desc" data-i18n="tr_fleet_cmf_desc">Toyota Camry, Mercedes V-Class, Mitsubishi Pajero — просторный салон для семьи, горных дорог и багажа.</p>
+                                  </div>
+                                </div>
+                                <div class="amaras-tr-fleet-card">
+                                  <div class="amaras-tr-fleet-img-wrap">
+                                    <img src="assets/fleet/mercedes_benz_s_class_w223.jpg" alt="Премиум" loading="lazy" />
+                                    <span class="amaras-tr-class-tag is-premium" data-i18n="fleet_tab_premium">Премиум</span>
+                                  </div>
+                                  <div class="amaras-tr-fleet-body">
+                                    <h3 class="amaras-tr-fleet-name" data-i18n="fleet_tab_premium">Премиум</h3>
+                                    <p class="amaras-tr-fleet-desc" data-i18n="tr_fleet_prm_desc">Mercedes S-Class / G-Class, Lexus LX, Maybach — представительский уровень и максимальный комфорт.</p>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="amaras-tr-fleet-footer">
+                                <a href="fleet.html" class="amaras-tr-fleet-all-btn">
+                                  <span data-i18n="tr_fleet_btn_all">Смотреть весь автопарк</span>
+                                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                                </a>
+                              </div>
+                            </div>
+
                             <!-- 5. TRANSFER & HOURLY RENTAL FAQ ACCORDION -->
                             <div class="amaras-tr-faq-section" id="transferFaqSection">
                               <div class="amaras-transfer-calc-head">
@@ -1354,7 +1469,35 @@
                                     <span data-i18n="tr_faq_q6">Как происходит оплата и можно ли отменить заказ?</span>
                                     <svg class="amaras-tr-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg>
                                   </button>
-                                  <div class="amaras-tr-faq-a" data-i18n="tr_faq_a6">Оплата возможна наличными (AMD / RUB / USD / EUR) или онлайн картой (ArCa, Visa, Mastercard, МИР, Apple Pay, Google Pay). Бесплатная отмена или перенос времени доступны минимум за 24 часа до подачи автомобиля.</div>
+                                  <div class="amaras-tr-faq-a" data-i18n="tr_faq_a6">Предоплата составляет 100% онлайн картой (ArCa, Visa, Mastercard, МИР, Apple Pay, Google Pay) прямо на сайте. Бесплатная отмена или перенос времени доступны минимум за 24 часа до подачи автомобиля.</div>
+                                </div>
+                                <div class="amaras-tr-faq-item">
+                                  <button type="button" class="amaras-tr-faq-q" aria-expanded="false" onclick="toggleTransferFaq(this)">
+                                    <span data-i18n="tr_faq_q7">Нужна ли отдельная страховка для поездки в Грузию и сколько занимает граница?</span>
+                                    <svg class="amaras-tr-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                  </button>
+                                  <div class="amaras-tr-faq-a" data-i18n="tr_faq_a7">Страховка автомобиля и пассажиров уже включена в стоимость. Прохождение КПП Баграташен / Садахло обычно занимает 20–40 минут; водитель помогает сориентироваться и сопровождает вас на всём маршруте.</div>
+                                </div>
+                                <div class="amaras-tr-faq-item">
+                                  <button type="button" class="amaras-tr-faq-q" aria-expanded="false" onclick="toggleTransferFaq(this)">
+                                    <span data-i18n="tr_faq_q8">Можно ли продлить почасовую аренду уже во время поездки?</span>
+                                    <svg class="amaras-tr-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                  </button>
+                                  <div class="amaras-tr-faq-a" data-i18n="tr_faq_a8">Да, вы можете продлить аренду по согласованию с водителем или нашим оператором в WhatsApp. Дополнительные часы рассчитываются по тарифу выбранного класса автомобиля.</div>
+                                </div>
+                                <div class="amaras-tr-faq-item">
+                                  <button type="button" class="amaras-tr-faq-q" aria-expanded="false" onclick="toggleTransferFaq(this)">
+                                    <span data-i18n="tr_faq_q9">Нужно ли оплачивать питание и ночёвку водителя в дальних поездках?</span>
+                                    <svg class="amaras-tr-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                  </button>
+                                  <div class="amaras-tr-faq-a" data-i18n="tr_faq_a9">В однодневных трансферах и почасовой аренде топливо, парковки и работа водителя уже включены. Для многодневных поездок с ночёвкой в регионах или Грузии финальная стоимость фиксируется заранее без скрытых доплат.</div>
+                                </div>
+                                <div class="amaras-tr-faq-item">
+                                  <button type="button" class="amaras-tr-faq-q" aria-expanded="false" onclick="toggleTransferFaq(this)">
+                                    <span data-i18n="tr_faq_q10">Можно ли арендовать автомобиль без водителя?</span>
+                                    <svg class="amaras-tr-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                  </button>
+                                  <div class="amaras-tr-faq-a" data-i18n="tr_faq_a10">Мы предоставляем автомобили исключительно с профессиональным водителем — без залога и депозита, с полной страховкой и уверенным вождением на горных дорогах Армении и Грузии.</div>
                                 </div>
                               </div>
                             </div>

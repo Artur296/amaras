@@ -17603,3 +17603,281 @@ a[href*="tawk.to"],
   .amaras-tour-highlights-list { grid-template-columns: 1fr; }
   .amaras-tour-video-grid { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   TRANSPORT PARITY (transfers.html & fleet.html)
+   ========================================================================== */
+.amaras-tr-top-row,
+.amaras-fleet-quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.amaras-tr-top-row .amaras-tr-mode-switch,
+.amaras-fleet-quick-row .amaras-fleet-quick-links {
+  margin-bottom: 0;
+}
+
+.amaras-share-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.amaras-share-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6B7280;
+  margin-right: 2px;
+}
+
+.amaras-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid #E5E7EB;
+  background: #FFFFFF;
+  color: #1F2937;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.amaras-share-btn:hover {
+  border-color: #586EFF;
+  color: #586EFF;
+  background: #F5F7FF;
+}
+
+.amaras-share-btn.is-copied {
+  border-color: #16A34A;
+  background: #F0FDF4;
+  color: #15803D;
+}
+
+.amaras-share-btn.is-wa:hover {
+  border-color: #25D366;
+  color: #15803D;
+  background: #F0FDF4;
+}
+
+.amaras-share-btn.is-tg:hover {
+  border-color: #229ED9;
+  color: #0369A1;
+  background: #F0F9FF;
+}
+
+/* 5 Inclusion Icons Strip */
+.amaras-tr-inclusions-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.amaras-tr-inc-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 14px;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04);
+}
+
+.amaras-tr-inc-icon {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: #EEF2FF;
+  color: #586EFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.amaras-tr-inc-text {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1F2937;
+  line-height: 1.3;
+}
+
+/* Hourly Extended Controls (Pickup City + End Time Readout) */
+.amaras-hr-controls-grid.is-extended {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.85fr 0.85fr 1.1fr;
+  gap: 14px;
+  align-items: end;
+}
+
+.amaras-hr-end-readout {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: #F3F4F6;
+  border: 1px solid #E5E7EB;
+  color: #1F2937;
+  font-size: 14.5px;
+  font-weight: 800;
+}
+
+/* Fleet Showcase Card on transfers.html */
+.amaras-tr-fleet-showcase {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 22px;
+  padding: 32px;
+  margin-top: 32px;
+  margin-bottom: 32px;
+  box-shadow: 0 8px 28px rgba(17, 24, 39, 0.05);
+}
+
+.amaras-tr-fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.amaras-tr-fleet-card {
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.amaras-tr-fleet-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(17, 24, 39, 0.08);
+}
+
+.amaras-tr-fleet-img-wrap {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #EEF2F7;
+  overflow: hidden;
+}
+
+.amaras-tr-fleet-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.amaras-tr-fleet-img-wrap .amaras-tr-class-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+}
+
+.amaras-tr-fleet-body {
+  padding: 16px 18px 18px;
+}
+
+.amaras-tr-fleet-name {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 800;
+  color: #1F2937;
+}
+
+.amaras-tr-fleet-desc {
+  margin: 0;
+  font-size: 13.5px;
+  color: #4B5563;
+  line-height: 1.5;
+}
+
+.amaras-tr-fleet-footer {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+}
+
+.amaras-tr-fleet-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: #312F2F;
+  color: #FFFFFF !important;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.18s ease;
+}
+
+.amaras-tr-fleet-all-btn:hover {
+  background: #586EFF;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 1024px) {
+  .amaras-tr-inclusions-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .amaras-hr-controls-grid.is-extended {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .amaras-tr-fleet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .amaras-tr-top-row,
+  .amaras-fleet-quick-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .amaras-share-bar {
+    justify-content: flex-start;
+  }
+  .amaras-share-btn {
+    min-height: 44px;
+  }
+  .amaras-tr-inclusions-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .amaras-tr-inclusions-strip .amaras-tr-inc-item:last-child {
+    grid-column: 1 / -1;
+  }
+  .amaras-hr-controls-grid.is-extended {
+    grid-template-columns: 1fr;
+  }
+  .amaras-hr-controls-grid.is-extended select,
+  .amaras-hr-controls-grid.is-extended input {
+    font-size: 16px;
+  }
+  .amaras-tr-fleet-showcase {
+    padding: 20px 16px;
+  }
+  .amaras-tr-fleet-grid {
+    grid-template-columns: 1fr;
+  }
+  .amaras-tr-fleet-all-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
