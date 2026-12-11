@@ -10,6 +10,7 @@
   const audio = document.getElementById('amarasAtmosphereAudio');
   const btn = document.getElementById('amarasMusicBtn');
   if (!audio || !btn) return;
+  audio.preload = 'none';
 
   const STORAGE_KEY = 'amaras_music_pref';
   const STATE_KEY = 'amaras_music_state';
