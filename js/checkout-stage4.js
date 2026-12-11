@@ -70,11 +70,107 @@
       servicesWord: 'Ծառայություններ',
       commentWord: 'Մեկնաբանություն',
       defaultDate: 'Ճշտվում է'
+    },
+    FR: {
+      applePayBtn: 'Payer 100 % avec Apple Pay',
+      googlePayBtn: 'Payer 100 % avec Google Pay',
+      cardPayBtn: 'Payer 100 % par carte en ligne',
+      applePayLabel: 'Apple Pay (100 %)',
+      googlePayLabel: 'Google Pay (100 %)',
+      cardPayLabel: 'Carte (ArCa / Visa / MC / MIR)',
+      errRequired: 'Veuillez indiquer votre nom, téléphone et e-mail pour recevoir le bon.',
+      errConsent: 'Veuillez accepter les Conditions de réservation et la Politique de confidentialité.',
+      processing: 'Traitement de la commande...',
+      copied: 'Détails copiés !',
+      guestsUnit: 'pers.',
+      prepayWord: 'Prépaiement 100 %',
+      methodWord: 'Paiement',
+      orderGreeting: 'Bonjour ! Nouvelle commande Amaras Tour (paiement 100 %) :',
+      clientWord: 'Client',
+      dateWord: 'Date',
+      totalWord: 'Total (100 %)',
+      servicesWord: 'Services',
+      commentWord: 'Commentaire',
+      defaultDate: 'À préciser'
+    },
+    DE: {
+      applePayBtn: '100 % mit Apple Pay zahlen',
+      googlePayBtn: '100 % mit Google Pay zahlen',
+      cardPayBtn: '100 % online per Karte zahlen',
+      applePayLabel: 'Apple Pay (100 %)',
+      googlePayLabel: 'Google Pay (100 %)',
+      cardPayLabel: 'Karte (ArCa / Visa / MC / MIR)',
+      errRequired: 'Bitte geben Sie Name, Telefon und E-Mail für den Voucher an.',
+      errConsent: 'Bitte akzeptieren Sie die Buchungsbedingungen und Datenschutzerklärung.',
+      processing: 'Bestellung wird verarbeitet...',
+      copied: 'Bestelldetails kopiert!',
+      guestsUnit: 'Pers.',
+      prepayWord: '100 % Vorauszahlung',
+      methodWord: 'Zahlungsart',
+      orderGreeting: 'Hallo! Neue Bestellung bei Amaras Tour (100 % Zahlung):',
+      clientWord: 'Kunde',
+      dateWord: 'Datum',
+      totalWord: 'Gesamt (100 %)',
+      servicesWord: 'Leistungen',
+      commentWord: 'Hinweis',
+      defaultDate: 'Flexibel'
+    },
+    IT: {
+      applePayBtn: 'Paga 100% con Apple Pay',
+      googlePayBtn: 'Paga 100% con Google Pay',
+      cardPayBtn: 'Paga 100% con carta online',
+      applePayLabel: 'Apple Pay (100%)',
+      googlePayLabel: 'Google Pay (100%)',
+      cardPayLabel: 'Carta (ArCa / Visa / MC / MIR)',
+      errRequired: 'Inserisci nome, telefono ed email per ricevere il voucher.',
+      errConsent: 'Accetta le Condizioni di prenotazione e la Privacy Policy.',
+      processing: 'Elaborazione ordine...',
+      copied: 'Dettagli copiati!',
+      guestsUnit: 'pers.',
+      prepayWord: 'Pagamento 100%',
+      methodWord: 'Metodo di pagamento',
+      orderGreeting: 'Ciao! Nuovo ordine su Amaras Tour (pagamento 100%):',
+      clientWord: 'Cliente',
+      dateWord: 'Data',
+      totalWord: 'Totale (100%)',
+      servicesWord: 'Servizi',
+      commentWord: 'Note',
+      defaultDate: 'Flessibile'
+    },
+    ES: {
+      applePayBtn: 'Pagar 100 % con Apple Pay',
+      googlePayBtn: 'Pagar 100 % con Google Pay',
+      cardPayBtn: 'Pagar 100 % con tarjeta online',
+      applePayLabel: 'Apple Pay (100 %)',
+      googlePayLabel: 'Google Pay (100 %)',
+      cardPayLabel: 'Tarjeta (ArCa / Visa / MC / MIR)',
+      errRequired: 'Indica nombre, teléfono y correo para recibir el comprobante.',
+      errConsent: 'Acepta las Condiciones de reserva y la Política de privacidad.',
+      processing: 'Procesando pedido...',
+      copied: '¡Detalles copiados!',
+      guestsUnit: 'pers.',
+      prepayWord: 'Prepago 100 %',
+      methodWord: 'Método de pago',
+      orderGreeting: '¡Hola! Nuevo pedido en Amaras Tour (pago 100 %):',
+      clientWord: 'Cliente',
+      dateWord: 'Fecha',
+      totalWord: 'Total (100 %)',
+      servicesWord: 'Servicios',
+      commentWord: 'Notas',
+      defaultDate: 'Flexible'
     }
+  };
+
+  var PROMO_CODES = {
+    AMARAS5: 5,
+    WELCOME10: 10,
+    AMARAS10: 10
   };
 
   var state = {
     paymentMethod: 'card', // 'apple_pay' | 'google_pay' | 'card'
+    promoCode: '',
+    promoPercent: 0,
     lastOrder: null,
     isSubmitting: false
   };
@@ -84,7 +180,7 @@
     if (!l && typeof localStorage !== 'undefined') {
       try { l = localStorage.getItem('amaras_preferred_lang'); } catch (e) { }
     }
-    return (l === 'ENG' || l === 'HY') ? l : 'RU';
+    return (l === 'ENG' || l === 'HY' || l === 'FR' || l === 'DE' || l === 'IT' || l === 'ES') ? l : 'RU';
   }
 
   function getCurrency() {
@@ -130,12 +226,17 @@
       totalAmd += itemSubtotal(list[i]);
     }
     totalAmd = Math.round(totalAmd);
+    var discountAmd = state.promoPercent > 0 ? Math.round(totalAmd * state.promoPercent / 100) : 0;
+    var payable = Math.max(0, totalAmd - discountAmd);
     return {
       itemCount: list.length,
       totalGuests: totalGuests,
-      totalAmd: totalAmd,
+      subtotalAmd: totalAmd,
+      discountAmd: discountAmd,
+      promoCode: state.promoCode || '',
+      totalAmd: payable,
       prepaymentPercent: 100,
-      payableNowAmd: totalAmd
+      payableNowAmd: payable
     };
   }
 
@@ -256,6 +357,30 @@
     var totalStr = formatMoney(totals.payableNowAmd);
     var prepayAmtEl = document.getElementById('cartPrepayAmount');
     if (prepayAmtEl) prepayAmtEl.textContent = totalStr;
+    var sumTotalEl = document.getElementById('cartSumTotalPrice');
+    if (sumTotalEl) sumTotalEl.textContent = totalStr;
+
+    var discRow = document.getElementById('cartDiscountRow');
+    var discVal = document.getElementById('cartDiscountAmount');
+    if (discRow && discVal) {
+      if (totals.discountAmd > 0) {
+        discRow.style.display = 'flex';
+        discVal.textContent = '−' + formatMoney(totals.discountAmd) + ' (' + state.promoCode + ')';
+      } else {
+        discRow.style.display = 'none';
+      }
+    }
+
+    // Show Airport Transfer upsell only if cart doesn't already contain a transfer
+    var upsell = document.getElementById('cartAirportUpsell');
+    if (upsell) {
+      var hasTransfer = cart.some(function (it) {
+        var id = String(it.id || it.tourId || '').toLowerCase();
+        var ttl = String(it.title || '').toLowerCase();
+        return id.indexOf('transfer') !== -1 || ttl.indexOf('звартноц') !== -1 || ttl.indexOf('airport') !== -1;
+      });
+      upsell.style.display = (cart.length > 0 && !hasTransfer) ? 'flex' : 'none';
+    }
 
     var payBtn = document.getElementById('btnCartPayOnline');
     if (payBtn) {
@@ -480,6 +605,19 @@
       return;
     }
 
+    var consentCb = document.getElementById('cartConsentCheckbox');
+    if (consentCb && !consentCb.checked) {
+      var consentWrap = consentCb.closest('.amaras-cart-consent');
+      if (consentWrap) consentWrap.classList.add('is-invalid');
+      var errConsent = t.errConsent || 'Пожалуйста, подтвердите согласие с Условиями бронирования и Политикой конфиденциальности.';
+      if (global.AmarasToast && global.AmarasToast.show) {
+        global.AmarasToast.show(errConsent, 'error');
+      } else if (typeof global.alert === 'function') {
+        global.alert(errConsent);
+      }
+      return;
+    }
+
     var totals = computeCheckoutTotals(cart);
     var cfg = getConfig();
     var orderId = 'AMR-' + Math.floor(100000 + Math.random() * 900000);
@@ -550,6 +688,100 @@
     });
 
     global.addEventListener('amarasCurrencyChanged', updateCheckoutUI);
+    global.addEventListener('amarasLangChanged', onLangChange);
+
+    var consentCb = document.getElementById('cartConsentCheckbox');
+    if (consentCb) {
+      consentCb.addEventListener('change', function () {
+        var wrap = consentCb.closest('.amaras-cart-consent');
+        if (wrap) wrap.classList.remove('is-invalid');
+      });
+    }
+  }
+
+  function applyPromoCode() {
+    if (typeof document === 'undefined') return;
+    var inp = document.getElementById('cartPromoInput');
+    var msgEl = document.getElementById('cartPromoMsg');
+    if (!inp) return;
+    var code = inp.value.trim().toUpperCase();
+    var dict = (global.AMARAS_I18N && global.AMARAS_I18N[getLang()]) ? global.AMARAS_I18N[getLang()] : {};
+    if (PROMO_CODES[code]) {
+      state.promoCode = code;
+      state.promoPercent = PROMO_CODES[code];
+      if (msgEl) {
+        msgEl.textContent = (dict.cart_promo_ok || 'Промокод применён!') + ' (−' + state.promoPercent + '%)';
+        msgEl.className = 'amaras-cart-promo-msg is-ok';
+      }
+    } else {
+      state.promoCode = '';
+      state.promoPercent = 0;
+      if (msgEl) {
+        msgEl.textContent = dict.cart_promo_bad || 'Промокод не найден';
+        msgEl.className = 'amaras-cart-promo-msg is-err';
+      }
+    }
+    updateCheckoutUI();
+  }
+
+  function addAirportTransferUpsell() {
+    var lang = getLang();
+    var title = lang === 'RU'
+      ? 'Трансфер: Аэропорт Звартноц → Ереван (Стандарт)'
+      : (lang === 'HY' ? 'Տրանսֆեր՝ Զվարթնոց → Երևան (Ստանդարտ)' : 'Transfer: Zvartnots Airport → Yerevan (Standard)');
+    var item = {
+      id: 'transfer_airport_upsell',
+      tourId: 'transfer_airport_upsell',
+      title: title,
+      price: 8000,
+      image: 'assets/fleet/nissan_sentra.png',
+      route: 'EVN → Yerevan',
+      date: (document.getElementById('cartInputDate') && document.getElementById('cartInputDate').value) || '',
+      metaNote: 'Meet & Greet (Free)',
+      quantity: 1
+    };
+    if (typeof global.addToCart === 'function') {
+      global.addToCart(item);
+    } else {
+      var list = getCartItemsSafe();
+      list.push(item);
+      if (typeof global.saveCart === 'function') global.saveCart(list);
+      else if (typeof localStorage !== 'undefined') localStorage.setItem('amaras_cart_items', JSON.stringify(list));
+    }
+    if (typeof global.renderCartPage === 'function') global.renderCartPage();
+    updateCheckoutUI();
+  }
+
+  function printVoucher() {
+    var order = state.lastOrder;
+    if (!order || typeof global.open !== 'function') return;
+    var win = global.open('', '_blank', 'width=820,height=900');
+    if (!win) return;
+    var rows = (order.items || []).map(function (it, idx) {
+      return '<tr><td>' + (idx + 1) + '</td><td><strong>' + String(it.title || '') + '</strong>' +
+        (it.metaNote ? '<div style="color:#6b7280;font-size:12px;">' + String(it.metaNote) + '</div>' : '') +
+        '</td><td>' + (it.quantity || 1) + '</td><td style="text-align:right;font-weight:700;">' + formatMoney(it.subtotalAmd || it.priceAmd || 0) + '</td></tr>';
+    }).join('');
+    var html =
+      '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Amaras Tour Voucher ' + order.orderId + '</title>' +
+      '<style>body{font-family:Montserrat,Arial,sans-serif;color:#111827;padding:32px;max-width:740px;margin:0 auto;}' +
+      '.hd{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #312F2F;padding-bottom:16px;margin-bottom:22px;}' +
+      '.badge{background:#312F2F;color:#C7FF32;padding:6px 14px;border-radius:999px;font-weight:800;font-size:13px;}' +
+      '.meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px;background:#F9FAFB;padding:16px;border-radius:12px;font-size:13.5px;}' +
+      'table{width:100%;border-collapse:collapse;margin-bottom:22px;font-size:13.5px;}th,td{padding:10px;border-bottom:1px solid #E5E7EB;text-align:left;}th{background:#F3F4F6;}' +
+      '.tot{text-align:right;font-size:20px;font-weight:900;margin-bottom:24px;}' +
+      '.ft{border-top:1px solid #E5E7EB;padding-top:14px;font-size:12.5px;color:#4B5563;line-height:1.6;}</style></head><body>' +
+      '<div class="hd"><div><h1 style="margin:0;font-size:22px;">Amaras Tour — Booking Voucher</h1><div style="color:#6B7280;font-size:13px;">Order #' + order.orderId + '</div></div>' +
+      '<span class="badge">PAID 100%</span></div>' +
+      '<div class="meta"><div><strong>Guest:</strong> ' + String(order.customer.name || '') + '<br><strong>Phone:</strong> ' + String(order.customer.phone || '') + '<br><strong>Email:</strong> ' + String(order.customer.email || '') + '</div>' +
+      '<div><strong>Date:</strong> ' + String(order.travelDate || '—') + '<br><strong>Method:</strong> ' + getMethodLabel(order.paymentMethod, getLang()) + '</div></div>' +
+      '<table><thead><tr><th>#</th><th>Service</th><th>Qty</th><th style="text-align:right;">Amount</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<div class="tot">Total (100%): ' + formatMoney(order.totalAmd) + '</div>' +
+      '<div class="ft"><strong>Amaras Travel Agency</strong><br>Office: Verin Antarayin St 144/3, Yerevan, Armenia<br>24/7 Support / WhatsApp: +374 99 250 525 • Telegram: @amarastour • Email: info@amaras.am</div>' +
+      '<script>window.onload=function(){window.print();};</script></body></html>';
+    win.document.open();
+    win.document.write(html);
+    win.document.close();
   }
 
   function onLangChange() {
@@ -586,6 +818,9 @@
   global.processAmarasOnlineCheckout = processOnlineCheckout;
   global.closeCartOrderSuccessModal = closeOrderSuccessModal;
   global.copyAmarasOrderDetails = copyOrderDetails;
+  global.applyCartPromoCode = applyPromoCode;
+  global.addCartAirportTransfer = addAirportTransferUpsell;
+  global.printAmarasVoucher = printVoucher;
 
   if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') {

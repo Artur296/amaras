@@ -72,7 +72,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Noto+Sans+Armenian:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link href="css/custom.css?v=108" rel="stylesheet" />
+  <link href="css/custom.css?v=112" rel="stylesheet" />
 </head>
 
 <body class="rebrand-body">
@@ -434,7 +434,7 @@
       </div>
     </div>
   </div>
-  <script src="js/translations.js?v=105"></script>
+  <script src="js/translations.js?v=109"></script>
   <script src="js/currency.js?v=95"></script>
   <script src="js/auth.js?v=1"></script>
   <script src="js/global-search.js?v=2"></script>
@@ -458,51 +458,83 @@
         <div class="amaras-help-trust-item"><span class="amaras-help-trust-num">1</span><div><strong data-i18n="trust_1_title">Онлайн-оплата 100%</strong><span data-i18n="trust_1_desc">Карты, Apple Pay и Google Pay — заказ сразу уходит операторам.</span></div></div>
         <div class="amaras-help-trust-item"><span class="amaras-help-trust-num">2</span><div><strong data-i18n="trust_2_title">Поддержка в мессенджерах</strong><span data-i18n="trust_2_desc">WhatsApp и Telegram: отвечаем до и во время поездки.</span></div></div>
         <div class="amaras-help-trust-item"><span class="amaras-help-trust-num">3</span><div><strong data-i18n="trust_3_title">Понятные цены</strong><span data-i18n="trust_3_desc">Итоговая стоимость видна до оплаты. Детское кресло в трансферах — бесплатно.</span></div></div>
-        <div class="amaras-help-trust-item"><span class="amaras-help-trust-num">4</span><div><strong data-i18n="trust_4_title">Три языка</strong><span data-i18n="trust_4_desc">Гиды и поддержка на русском, английском и армянском.</span></div></div>
+        <div class="amaras-help-trust-item"><span class="amaras-help-trust-num">4</span><div><strong data-i18n="trust_4_title">10 языков гидов</strong><span data-i18n="trust_4_desc">Сайт на 7 языках и гиды на 10 языках: HY, ENG, RU, FR, DE, NL, ZH, FA, IT, AR.</span></div></div>
       </div>
       <div class="amaras-cat-grid-header"><div><h2 class="amaras-cat-grid-title" data-i18n="help_faq_grid_title">Частые вопросы</h2></div></div>
-      <div class="amaras-help-faq">
-        <details class="amaras-help-item" open>
+      <!-- FAQ Search & Category Filter -->
+      <div class="amaras-faq-toolbar">
+        <div class="amaras-guide-search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="search" id="faqSearchInput" class="amaras-guide-search-input" placeholder="Поиск по вопросам (оплата, отмена, трансфер, дети...)" data-i18n-placeholder="faq_search_ph" oninput="filterAmarasFaq()" />
+        </div>
+        <div class="amaras-guide-chips" id="faqCatTabs" role="group">
+          <button type="button" class="amaras-ldg-pill is-active" data-fcat="all" onclick="setAmarasFaqCat('all', this)" data-i18n="faq_cat_all">Все вопросы</button>
+          <button type="button" class="amaras-ldg-pill" data-fcat="pay" onclick="setAmarasFaqCat('pay', this)" data-i18n="faq_cat_pay">Оплата и отмена</button>
+          <button type="button" class="amaras-ldg-pill" data-fcat="tours" onclick="setAmarasFaqCat('tours', this)" data-i18n="faq_cat_tours">Туры и гиды</button>
+          <button type="button" class="amaras-ldg-pill" data-fcat="transport" onclick="setAmarasFaqCat('transport', this)" data-i18n="faq_cat_transport">Трансферы и связь</button>
+        </div>
+      </div>
+      <div class="amaras-help-faq" id="amarasFaqList">
+        <details class="amaras-help-item" data-faq-cat="pay" open>
           <summary data-i18n="help_faq_q1">Как оплатить тур или трансфер?</summary>
           <p data-i18n="help_faq_a1">Оплата — 100% онлайн при оформлении заказа: ArCa, Visa, Mastercard, МИР, Apple Pay или Google Pay. После оплаты заказ сразу поступает нашим операторам.</p>
         </details>
-        <details class="amaras-help-item">
+        <details class="amaras-help-item" data-faq-cat="pay">
           <summary data-i18n="help_faq_q2">Как я узнаю, что заказ принят?</summary>
           <p data-i18n="help_faq_a2">После оплаты вы увидите окно подтверждения, а оператор свяжется с вами в WhatsApp, Telegram или по e-mail, чтобы уточнить детали.</p>
         </details>
-        <details class="amaras-help-item">
+        <details class="amaras-help-item" data-faq-cat="pay">
           <summary data-i18n="help_faq_q3">Можно ли отменить или перенести заказ?</summary>
           <p data-i18n="help_faq_a3">Да. Бесплатная отмена и перенос — за 48 часов и более до начала. Подробности — на странице «Условия бронирования».</p>
         </details>
-        <details class="amaras-help-item">
+        <details class="amaras-help-item" data-faq-cat="tours">
           <summary data-i18n="help_faq_q4">Что входит в стоимость тура?</summary>
           <p data-i18n="help_faq_a4">Состав указан на странице каждого тура: транспорт, сопровождение гида и посещения по программе. Входные билеты и обеды включены, если это указано в программе.</p>
         </details>
-        <details class="amaras-help-item">
+        <details class="amaras-help-item" data-faq-cat="tours">
           <summary data-i18n="help_faq_q5">На каких языках проходят туры?</summary>
-          <p data-i18n="help_faq_a5">Туры проводятся на русском, английском и армянском языках. Язык гида вы выбираете при бронировании.</p>
+          <p data-i18n="help_faq_a5">Наши гиды проводят туры на 10 языках: армянский, английский, русский, французский, немецкий, голландский, китайский, персидский, итальянский и арабский. Язык гида выбирается при бронировании.</p>
         </details>
-        <details class="amaras-help-item">
+        <details class="amaras-help-item" data-faq-cat="tours">
           <summary data-i18n="help_faq_q6">Где место встречи?</summary>
-          <p data-i18n="help_faq_a6">Обычно — в центре Еревана или у вашего отеля в Ереване по договорённости. Точное место и время подтвердит оператор.</p>
+          <p data-i18n="help_faq_a6">Место сбора групповых туров — офис Amaras Tour: ул. Верин Антараин 144/3, Ереван (или забор из вашего отеля в Ереване по договорённости).</p>
         </details>
-        <details class="amaras-help-item">
+        <details class="amaras-help-item" data-faq-cat="tours">
           <summary data-i18n="help_faq_q7">Можно ли ехать с детьми?</summary>
           <p data-i18n="help_faq_a7">Да. Для детей действует сниженная цена, а в трансферах детское кресло предоставляется бесплатно.</p>
         </details>
-        <details class="amaras-help-item">
+        <details class="amaras-help-item" data-faq-cat="pay">
           <summary data-i18n="help_faq_q8">Что если погода испортится?</summary>
           <p data-i18n="help_faq_a8">Безопасность — в приоритете. Если тур невозможно провести, мы предложим другую дату или вернём 100% оплаты.</p>
         </details>
-        <details class="amaras-help-item">
+        <details class="amaras-help-item" data-faq-cat="transport">
           <summary data-i18n="help_faq_q9">Как заказать трансфер или авто с водителем?</summary>
           <p data-i18n="help_faq_a9">На странице «Трансферы» выберите маршрут или режим «Почасовая аренда с водителем». Классы автомобилей: Стандарт, Комфорт и Премиум.</p>
         </details>
-        <details class="amaras-help-item">
+        <details class="amaras-help-item" data-faq-cat="transport">
           <summary data-i18n="help_faq_q10">Как с вами связаться?</summary>
           <p data-i18n="help_faq_a10">Напишите нам в WhatsApp или Telegram — ссылки есть внизу каждой страницы. Мы также в Instagram: @amarastour.</p>
         </details>
       </div>
+      <script>
+        var _amarasFaqCat = 'all';
+        function setAmarasFaqCat(cat, btn) {
+          _amarasFaqCat = cat || 'all';
+          document.querySelectorAll('#faqCatTabs .amaras-ldg-pill').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          filterAmarasFaq();
+        }
+        function filterAmarasFaq() {
+          var q = (document.getElementById('faqSearchInput') ? document.getElementById('faqSearchInput').value : '').trim().toLowerCase();
+          document.querySelectorAll('#amarasFaqList .amaras-help-item').forEach(function (el) {
+            var cat = el.getAttribute('data-faq-cat') || 'all';
+            var matchCat = (_amarasFaqCat === 'all' || cat === _amarasFaqCat);
+            var matchQ = (!q || el.textContent.toLowerCase().indexOf(q) !== -1);
+            el.style.display = (matchCat && matchQ) ? '' : 'none';
+          });
+        }
+      </script>
       <div class="amaras-help-cta">
         <div class="amaras-help-cta-text">
           <strong data-i18n="help_cta_title">Остались вопросы?</strong>

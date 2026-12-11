@@ -72,7 +72,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Noto+Sans+Armenian:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link href="css/custom.css?v=108" rel="stylesheet" />
+  <link href="css/custom.css?v=112" rel="stylesheet" />
 </head>
 
 <body class="rebrand-body">
@@ -434,7 +434,7 @@
       </div>
     </div>
   </div>
-  <script src="js/translations.js?v=105"></script>
+  <script src="js/translations.js?v=109"></script>
   <script src="js/currency.js?v=95"></script>
   <script src="js/auth.js?v=1"></script>
   <script src="js/global-search.js?v=2"></script>
@@ -454,35 +454,52 @@
     </div>
   </div><div class="amaras-cat-content-section">
     <div class="amaras-cat-container">
-      <p class="amaras-legal-updated" data-i18n="legal_updated">Редакция: декабрь 2026</p>
+      <div class="amaras-legal-top-row">
+        <p class="amaras-legal-updated" data-i18n="legal_updated">Редакция: декабрь 2026</p>
+        <button type="button" class="amaras-share-btn" onclick="window.print()">
+          <span data-i18n="legal_btn_print">Распечатать</span>
+        </button>
+      </div>
+      <nav class="amaras-legal-toc" aria-label="Содержание">
+        <span class="amaras-legal-toc-title" data-i18n="legal_toc_title">Содержание</span>
+        <div class="amaras-legal-toc-links">
+          <a href="#priv-1" data-i18n="priv_s1_title">Какие данные мы собираем</a>
+          <a href="#priv-2" data-i18n="priv_s2_title">Зачем нам эти данные</a>
+          <a href="#priv-3" data-i18n="priv_s3_title">Платёжные данные</a>
+          <a href="#priv-4" data-i18n="priv_s4_title">Передача третьим лицам</a>
+          <a href="#priv-5" data-i18n="priv_s5_title">Cookies и локальное хранилище</a>
+          <a href="#priv-6" data-i18n="priv_s6_title">Хранение и защита</a>
+          <a href="#priv-7" data-i18n="priv_s7_title">Ваши права</a>
+        </div>
+      </nav>
       <div class="amaras-legal">
-        <section class="amaras-legal-block">
+        <section class="amaras-legal-block" id="priv-1">
           <h2 data-i18n="priv_s1_title">Какие данные мы собираем</h2>
           <p data-i18n="priv_s1_text">Имя, телефон, e-mail, даты поездки, количество гостей и пожелания, которые вы указываете в заказе или заявке.</p>
         </section>
-        <section class="amaras-legal-block">
+        <section class="amaras-legal-block" id="priv-2">
           <h2 data-i18n="priv_s2_title">Зачем нам эти данные</h2>
           <p data-i18n="priv_s2_text">Для оформления и выполнения заказа, связи с вами, подтверждения деталей и улучшения сервиса.</p>
         </section>
-        <section class="amaras-legal-block">
+        <section class="amaras-legal-block" id="priv-3">
           <h2 data-i18n="priv_s3_title">Платёжные данные</h2>
           <p data-i18n="priv_s3_text">Оплата проходит через платёжные сервисы (карты, Apple Pay, Google Pay). Мы не храним полные данные банковских карт на нашем сайте.</p>
         </section>
-        <section class="amaras-legal-block">
+        <section class="amaras-legal-block" id="priv-4">
           <h2 data-i18n="priv_s4_title">Передача третьим лицам</h2>
           <p data-i18n="priv_s4_text">Данные передаются только операторам, водителям и гидам в объёме, необходимом для выполнения заказа, и платёжным провайдерам. Мы не продаём персональные данные.</p>
         </section>
-        <section class="amaras-legal-block">
+        <section class="amaras-legal-block" id="priv-5">
           <h2 data-i18n="priv_s5_title">Cookies и локальное хранилище</h2>
           <p data-i18n="priv_s5_text">Сайт сохраняет в вашем браузере язык, валюту, корзину и настройку музыки, чтобы вам было удобнее. Вы можете очистить эти данные в настройках браузера.</p>
         </section>
-        <section class="amaras-legal-block">
+        <section class="amaras-legal-block" id="priv-6">
           <h2 data-i18n="priv_s6_title">Хранение и защита</h2>
           <p data-i18n="priv_s6_text">Мы храним данные столько, сколько нужно для выполнения заказа и требований законодательства, и принимаем разумные меры для их защиты.</p>
         </section>
-        <section class="amaras-legal-block">
+        <section class="amaras-legal-block" id="priv-7">
           <h2 data-i18n="priv_s7_title">Ваши права</h2>
-          <p data-i18n="priv_s7_text">Вы можете запросить доступ к своим данным, их исправление или удаление, написав нам в WhatsApp или Telegram.</p>
+          <p data-i18n="priv_s7_text">Вы можете запросить доступ, исправление или удаление ваших данных по адресу info@amaras.am, в WhatsApp (+374 99 250 525) или в офисе: ул. Верин Антараин 144/3, Ереван.</p>
         </section>
       </div>
       <div class="amaras-help-cta">

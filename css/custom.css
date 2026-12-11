@@ -18558,3 +18558,212 @@ a[href*="tawk.to"],
     padding: 18px 14px;
   }
 }
+
+/* ==========================================================================
+   CART, FAQ & LEGAL TRUST PARITY
+   ========================================================================== */
+.amaras-cart-upsell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 16px 0;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #F5F7FF;
+  border: 1px dashed #586EFF;
+}
+
+.amaras-cart-upsell-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: 460px;
+}
+
+.amaras-cart-upsell-info strong {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #1F2937;
+}
+
+.amaras-cart-upsell-info span {
+  font-size: 13px;
+  color: #4B5563;
+  line-height: 1.4;
+}
+
+.amaras-cart-upsell-btn {
+  min-height: 42px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 999px;
+  background: #586EFF;
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.amaras-cart-upsell-btn:hover {
+  background: #4357E0;
+}
+
+.amaras-cart-promo-wrap {
+  margin-bottom: 16px;
+}
+
+.amaras-cart-promo-row {
+  display: flex;
+  gap: 8px;
+}
+
+.amaras-cart-promo-row .amaras-cart-input {
+  flex: 1 1 auto;
+}
+
+.amaras-cart-promo-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1.5px solid #312F2F;
+  background: #312F2F;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.amaras-cart-promo-btn:hover {
+  background: #586EFF;
+  border-color: #586EFF;
+}
+
+.amaras-cart-promo-msg {
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.amaras-cart-promo-msg.is-ok { color: #15803D; }
+.amaras-cart-promo-msg.is-err { color: #DC2626; }
+
+.amaras-cart-summary-row.is-discount strong {
+  color: #15803D;
+}
+
+.amaras-cart-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 14px 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #E5E7EB;
+  background: #F9FAFB;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #374151;
+  cursor: pointer;
+}
+
+.amaras-cart-consent input {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  flex-shrink: 0;
+  accent-color: #586EFF;
+}
+
+.amaras-cart-consent a {
+  color: #586EFF;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.amaras-cart-consent.is-invalid {
+  border-color: #DC2626;
+  background: #FEF2F2;
+}
+
+.amaras-faq-toolbar {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+}
+
+.amaras-legal-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.amaras-legal-top-row .amaras-legal-updated {
+  margin: 0;
+}
+
+.amaras-legal-toc {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 24px;
+}
+
+.amaras-legal-toc-title {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6B7280;
+  margin-bottom: 10px;
+}
+
+.amaras-legal-toc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.amaras-legal-toc-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: #F3F4F6;
+  color: #1F2937;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.amaras-legal-toc-links a:hover {
+  background: #EEF2FF;
+  color: #586EFF;
+}
+
+@media (max-width: 767px) {
+  .amaras-cart-upsell-btn {
+    width: 100%;
+  }
+  .amaras-cart-promo-row {
+    flex-direction: column;
+  }
+  .amaras-cart-promo-row .amaras-cart-input {
+    font-size: 16px;
+  }
+  .amaras-cart-promo-btn {
+    width: 100%;
+  }
+}

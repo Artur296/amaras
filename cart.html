@@ -72,7 +72,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Noto+Sans+Armenian:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link href="css/custom.css?v=108" rel="stylesheet" />
+  <link href="css/custom.css?v=112" rel="stylesheet" />
 </head>
 
 <body class="rebrand-body">
@@ -434,12 +434,12 @@
       </div>
     </div>
   </div>
-  <script src="js/translations.js?v=105"></script>
+  <script src="js/translations.js?v=109"></script>
   <script src="js/currency.js?v=95"></script>
   <script src="js/auth.js?v=1"></script>
   <script src="js/global-search.js?v=2"></script>
   <script src="js/payment-config.js?v=1"></script>
-  <script src="js/checkout-stage4.js?v=1"></script>
+  <script src="js/checkout-stage4.js?v=2"></script>
   <div class="w-dyn-list">
     <div class="w-dyn-items" role="list">
       <div class="w-dyn-item" role="listitem">
@@ -490,6 +490,14 @@
             <div id="cartItemsList" class="amaras-cart-items-list">
               <!-- Dynamically rendered by renderCartPage() -->
             </div>
+            <!-- Cross-sell: 1-click Zvartnots Airport Transfer -->
+            <div class="amaras-cart-upsell" id="cartAirportUpsell" style="display: none;">
+              <div class="amaras-cart-upsell-info">
+                <strong data-i18n="cart_upsell_title">Добавить трансфер из аэропорта Звартноц?</strong>
+                <span data-i18n="cart_upsell_sub">Встреча с табличкой в зале прилёта + доставка до вашего отеля в Ереване (класс Стандарт).</span>
+              </div>
+              <button type="button" class="amaras-cart-upsell-btn" onclick="addCartAirportTransfer()" data-i18n="cart_upsell_btn">+ Добавить за 8 000 ֏</button>
+            </div>
             <div class="amaras-cart-items-footer">
               <a href="tours-group.html" class="amaras-cart-btn-back" data-i18n="cart_btn_continue">← Продолжить выбор туров</a>
               <button type="button" class="amaras-cart-btn-clear" onclick="clearCart()" data-i18n="cart_btn_clear">Очистить корзину</button>
@@ -509,6 +517,10 @@
                 <span data-i18n="cart_total_guests">Всего участников:</span>
                 <strong id="cartSumGuestsCount">0</strong>
               </div>
+              <div class="amaras-cart-summary-row is-discount" id="cartDiscountRow" style="display: none;">
+                <span data-i18n="cart_promo_discount">Скидка по промокоду:</span>
+                <strong id="cartDiscountAmount">−0 ֏</strong>
+              </div>
               <div class="amaras-cart-summary-row is-prepay" id="cartPrepayRow">
                 <span data-i18n="cart_prepay_label">Предоплата (100%):</span>
                 <strong id="cartPrepayAmount">0 ֏</strong>
@@ -520,6 +532,15 @@
                 <span data-i18n="cart_total_price">Итого к оплате:</span>
                 <strong id="cartSumTotalPrice">0 ֏</strong>
               </div>
+            </div>
+
+            <!-- Promo Code -->
+            <div class="amaras-cart-promo-wrap">
+              <div class="amaras-cart-promo-row">
+                <input type="text" id="cartPromoInput" class="amaras-cart-input" placeholder="Промокод (например AMARAS5)" data-i18n-placeholder="cart_promo_ph" autocomplete="off" />
+                <button type="button" class="amaras-cart-promo-btn" onclick="applyCartPromoCode()" data-i18n="cart_promo_apply">Применить</button>
+              </div>
+              <div id="cartPromoMsg" class="amaras-cart-promo-msg"></div>
             </div>
 
             <!-- Booking Form -->
@@ -576,6 +597,17 @@
               </div>
             </div>
 
+            <!-- Legal Consent Checkbox (required for 100% online acquiring) -->
+            <label class="amaras-cart-consent" for="cartConsentCheckbox">
+              <input type="checkbox" id="cartConsentCheckbox" checked />
+              <span>
+                <span data-i18n="cart_consent_prefix">Я согласен(на) с</span>
+                <a href="terms.html" target="_blank" data-i18n="cart_consent_terms">Условиями бронирования</a>
+                <span data-i18n="cart_consent_and">и</span>
+                <a href="privacy.html" target="_blank" data-i18n="cart_consent_privacy">Политикой конфиденциальности</a>
+              </span>
+            </label>
+
             <button type="button" class="amaras-btn-pay-online is-card" id="btnCartPayOnline" onclick="processAmarasOnlineCheckout()">
               <span data-i18n="cart_btn_pay_100">Оплатить 100% онлайн</span>
             </button>
@@ -623,6 +655,7 @@
         <a href="https://t.me/amarastour" target="_blank" rel="noopener" class="amaras-btn-secondary" id="orderSuccessTgBtn">
           <span data-i18n="cart_order_send_tg">Отправить в Telegram</span>
         </a>
+        <button type="button" class="amaras-btn-secondary" onclick="printAmarasVoucher()" data-i18n="cart_btn_print_voucher">Распечатать / Сохранить ваучер (PDF)</button>
         <button type="button" class="amaras-btn-secondary" onclick="copyAmarasOrderDetails()" data-i18n="cart_order_copy">Скопировать детали заказа</button>
         <button type="button" class="amaras-btn-secondary" onclick="closeCartOrderSuccessModal()" data-i18n="cart_order_close">Готово</button>
       </div>

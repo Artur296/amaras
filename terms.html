@@ -72,7 +72,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Noto+Sans+Armenian:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link href="css/custom.css?v=108" rel="stylesheet" />
+  <link href="css/custom.css?v=112" rel="stylesheet" />
 </head>
 
 <body class="rebrand-body">
@@ -434,7 +434,7 @@
       </div>
     </div>
   </div>
-  <script src="js/translations.js?v=105"></script>
+  <script src="js/translations.js?v=109"></script>
   <script src="js/currency.js?v=95"></script>
   <script src="js/auth.js?v=1"></script>
   <script src="js/global-search.js?v=2"></script>
@@ -454,39 +454,57 @@
     </div>
   </div><div class="amaras-cat-content-section">
     <div class="amaras-cat-container">
-      <p class="amaras-legal-updated" data-i18n="legal_updated">Редакция: декабрь 2026</p>
+      <div class="amaras-legal-top-row">
+        <p class="amaras-legal-updated" data-i18n="legal_updated">Редакция: декабрь 2026</p>
+        <button type="button" class="amaras-share-btn" onclick="window.print()">
+          <span data-i18n="legal_btn_print">Распечатать</span>
+        </button>
+      </div>
+      <nav class="amaras-legal-toc" aria-label="Содержание">
+        <span class="amaras-legal-toc-title" data-i18n="legal_toc_title">Содержание</span>
+        <div class="amaras-legal-toc-links">
+          <a href="#terms-1" data-i18n="terms_s1_title">Общие положения</a>
+          <a href="#terms-2" data-i18n="terms_s2_title">Бронирование и оплата</a>
+          <a href="#terms-3" data-i18n="terms_s3_title">Отмена и возврат</a>
+          <a href="#terms-4" data-i18n="terms_s4_title">Перенос даты</a>
+          <a href="#terms-5" data-i18n="terms_s5_title">Отмена по нашей инициативе</a>
+          <a href="#terms-6" data-i18n="terms_s6_title">Дети и особые пожелания</a>
+          <a href="#terms-7" data-i18n="terms_s7_title">Ответственность туриста</a>
+          <a href="#terms-8" data-i18n="terms_s8_title">Контакты</a>
+        </div>
+      </nav>
       <div class="amaras-legal">
-        <section class="amaras-legal-block">
+        <section class="amaras-legal-block" id="terms-1">
           <h2 data-i18n="terms_s1_title">Общие положения</h2>
           <p data-i18n="terms_s1_text">Сайт принадлежит Amaras Travel Agency (далее — «Компания»). Оформляя заказ, вы соглашаетесь с настоящими условиями.</p>
         </section>
-        <section class="amaras-legal-block">
+        <section class="amaras-legal-block" id="terms-2">
           <h2 data-i18n="terms_s2_title">Бронирование и оплата</h2>
           <p data-i18n="terms_s2_text">Стоимость услуги оплачивается онлайн в размере 100% при оформлении заказа: картой (ArCa, Visa, Mastercard, МИР), Apple Pay или Google Pay. После оплаты заявка передаётся операторам, и с вами связываются для подтверждения деталей.</p>
         </section>
-        <section class="amaras-legal-block">
+        <section class="amaras-legal-block" id="terms-3">
           <h2 data-i18n="terms_s3_title">Отмена и возврат</h2>
           <p data-i18n="terms_s3_text">Отмена за 48 часов и более до начала услуги — возврат 100%. Отмена за 24–48 часов — возврат 50%. Отмена менее чем за 24 часа или неявка — оплата не возвращается. Возврат производится тем же способом, которым была произведена оплата.</p>
         </section>
-        <section class="amaras-legal-block">
+        <section class="amaras-legal-block" id="terms-4">
           <h2 data-i18n="terms_s4_title">Перенос даты</h2>
           <p data-i18n="terms_s4_text">Перенос на другую дату бесплатен при обращении за 48 часов и более до начала, при наличии свободных мест.</p>
         </section>
-        <section class="amaras-legal-block">
+        <section class="amaras-legal-block" id="terms-5">
           <h2 data-i18n="terms_s5_title">Отмена по нашей инициативе</h2>
           <p data-i18n="terms_s5_text">Если тур не может состояться (погода, безопасность, форс-мажор), мы предложим другую дату или вернём 100% оплаты.</p>
         </section>
-        <section class="amaras-legal-block">
+        <section class="amaras-legal-block" id="terms-6">
           <h2 data-i18n="terms_s6_title">Дети и особые пожелания</h2>
           <p data-i18n="terms_s6_text">Для детей действует сниженная стоимость, указанная на странице тура. О детях, аллергиях и особых пожеланиях сообщайте заранее.</p>
         </section>
-        <section class="amaras-legal-block">
+        <section class="amaras-legal-block" id="terms-7">
           <h2 data-i18n="terms_s7_title">Ответственность туриста</h2>
           <p data-i18n="terms_s7_text">Турист отвечает за действительность документов, соблюдение указаний гида и правил безопасности, а также за своевременную явку на место сбора.</p>
         </section>
-        <section class="amaras-legal-block">
+        <section class="amaras-legal-block" id="terms-8">
           <h2 data-i18n="terms_s8_title">Контакты</h2>
-          <p data-i18n="terms_s8_text">Вопросы по заказу — через WhatsApp или Telegram, ссылки есть внизу страницы.</p>
+          <p data-i18n="terms_s8_text">Офис Amaras Tour: ул. Верин Антараин 144/3, Ереван • Тел./WhatsApp: +374 99 250 525 • Email: info@amaras.am • Telegram: @amarastour.</p>
         </section>
       </div>
       <div class="amaras-help-cta">
