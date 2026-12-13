@@ -819,6 +819,145 @@
     bar.__refreshAll = renderAll;
   }
 
+  // 5. Dual-Handle Price Range Filter (Hyur Service style, Amaras design, 7 languages, 4 currencies)
+  var PRICE_FILTER_COPY = {
+    RU: { title: 'Цена', reset: 'Сбросить', shown: 'Найдено туров' },
+    ENG: { title: 'Price', reset: 'Reset', shown: 'Tours found' },
+    HY: { title: 'Գինը', reset: 'Վերականգնել', shown: 'Գտնված տուրեր' },
+    FR: { title: 'Prix', reset: 'Réinitialiser', shown: 'Excursions trouvées' },
+    DE: { title: 'Preis', reset: 'Zurücksetzen', shown: 'Touren gefunden' },
+    IT: { title: 'Prezzo', reset: 'Ripristina', shown: 'Tour trovati' },
+    ES: { title: 'Precio', reset: 'Restablecer', shown: 'Tours encontrados' }
+  };
+
+  function initPriceRangeFilter() {
+    var grid = document.querySelector('.amaras-cat-tours-grid');
+    if (!grid || document.getElementById('amarasPriceFilterWrap')) return;
+
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.amaras-cat-tour-card'));
+    if (cards.length < 2) return;
+
+    function getCardPrice(card) {
+      var el = card.querySelector('.amaras-cat-card-price-val');
+      if (!el) return 0;
+      var raw = el.getAttribute('data-pkg-per-adult') || el.getAttribute('data-base-price') || '';
+      var n = parseInt(raw, 10);
+      if (isFinite(n) && n > 0) return n;
+      var digits = (el.textContent || '').replace(/[^\d]/g, '');
+      return parseInt(digits, 10) || 0;
+    }
+
+    var prices = cards.map(getCardPrice).filter(function (n) { return n > 0; });
+    if (!prices.length) return;
+
+    var minLimit = Math.floor(Math.min.apply(null, prices) / 500) * 500;
+    var maxLimit = Math.ceil(Math.max.apply(null, prices) / 500) * 500;
+    if (maxLimit <= minLimit) maxLimit = minLimit + 5000;
+    var step = (maxLimit - minLimit) >= 50000 ? 1000 : 500;
+
+    var pfState = { min: minLimit, max: maxLimit };
+
+    var wrap = document.createElement('div');
+    wrap.id = 'amarasPriceFilterWrap';
+    wrap.className = 'amaras-price-filter-bar';
+    wrap.innerHTML =
+      '<div class="amaras-pf-head">' +
+        '<span class="amaras-pf-title" id="amarasPfTitle">Цена (AMD)</span>' +
+        '<div class="amaras-pf-meta">' +
+          '<span class="amaras-pf-count" id="amarasPfCount"></span>' +
+          '<button type="button" class="amaras-pf-reset" id="amarasPfReset" style="display:none;">Сбросить</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="amaras-pf-values">' +
+        '<span class="amaras-pf-val" id="amarasPfMinVal"></span>' +
+        '<span class="amaras-pf-val" id="amarasPfMaxVal"></span>' +
+      '</div>' +
+      '<div class="amaras-pf-slider-wrap">' +
+        '<div class="amaras-pf-track"></div>' +
+        '<div class="amaras-pf-fill" id="amarasPfFill"></div>' +
+        '<input type="range" class="amaras-pf-range" id="amarasPfMin" min="' + minLimit + '" max="' + maxLimit + '" step="' + step + '" value="' + minLimit + '" aria-label="Min price" />' +
+        '<input type="range" class="amaras-pf-range" id="amarasPfMax" min="' + minLimit + '" max="' + maxLimit + '" step="' + step + '" value="' + maxLimit + '" aria-label="Max price" />' +
+      '</div>';
+
+    var qfBar = document.getElementById('amarasCatalogQuickFilter') || document.getElementById('amarasPkgFilterBar');
+    if (qfBar && qfBar.parentNode) {
+      qfBar.parentNode.insertBefore(wrap, qfBar.nextSibling);
+    } else if (grid.parentNode) {
+      grid.parentNode.insertBefore(wrap, grid);
+    }
+
+    var minInp = document.getElementById('amarasPfMin');
+    var maxInp = document.getElementById('amarasPfMax');
+    var minValEl = document.getElementById('amarasPfMinVal');
+    var maxValEl = document.getElementById('amarasPfMaxVal');
+    var fillEl = document.getElementById('amarasPfFill');
+    var titleEl = document.getElementById('amarasPfTitle');
+    var countEl = document.getElementById('amarasPfCount');
+    var resetBtn = document.getElementById('amarasPfReset');
+
+    function updatePriceFilter() {
+      var lang = getLang();
+      var copy = PRICE_FILTER_COPY[lang] || PRICE_FILTER_COPY.RU;
+      var cur = (typeof localStorage !== 'undefined' && localStorage.getItem('amaras_currency')) || 'AMD';
+
+      if (titleEl) titleEl.textContent = copy.title + ' (' + cur + ')';
+      if (resetBtn) resetBtn.textContent = copy.reset;
+      if (minValEl) minValEl.textContent = formatPrice(pfState.min);
+      if (maxValEl) maxValEl.textContent = formatPrice(pfState.max);
+
+      var pctMin = ((pfState.min - minLimit) / (maxLimit - minLimit)) * 100;
+      var pctMax = ((pfState.max - minLimit) / (maxLimit - minLimit)) * 100;
+      if (fillEl) {
+        fillEl.style.left = pctMin + '%';
+        fillEl.style.width = Math.max(0, pctMax - pctMin) + '%';
+      }
+
+      var isFiltered = pfState.min > minLimit || pfState.max < maxLimit;
+      if (resetBtn) resetBtn.style.display = isFiltered ? 'inline-flex' : 'none';
+
+      var visible = 0;
+      cards.forEach(function (card) {
+        var p = getCardPrice(card);
+        var ok = p <= 0 || (p >= pfState.min && p <= pfState.max);
+        card.classList.toggle('is-price-hidden', !ok);
+        if (ok && !card.classList.contains('is-qf-hidden') && card.style.display !== 'none') visible++;
+      });
+
+      if (countEl) countEl.textContent = copy.shown + ': ' + visible;
+    }
+
+    minInp.addEventListener('input', function () {
+      var v = parseInt(minInp.value, 10);
+      if (v > pfState.max - step) {
+        v = pfState.max - step;
+        minInp.value = String(v);
+      }
+      pfState.min = v;
+      updatePriceFilter();
+    });
+
+    maxInp.addEventListener('input', function () {
+      var v = parseInt(maxInp.value, 10);
+      if (v < pfState.min + step) {
+        v = pfState.min + step;
+        maxInp.value = String(v);
+      }
+      pfState.max = v;
+      updatePriceFilter();
+    });
+
+    resetBtn.addEventListener('click', function () {
+      pfState.min = minLimit;
+      pfState.max = maxLimit;
+      minInp.value = String(minLimit);
+      maxInp.value = String(maxLimit);
+      updatePriceFilter();
+    });
+
+    wrap.__refreshPrice = updatePriceFilter;
+    updatePriceFilter();
+  }
+
   function refreshAll() {
     var type = getPageType();
     if (!type) return;
@@ -827,6 +966,8 @@
     if (qf && qf.__refreshLabels) qf.__refreshLabels();
     var pkg = document.getElementById('amarasPkgFilterBar');
     if (pkg && pkg.__refreshAll) pkg.__refreshAll();
+    var pf = document.getElementById('amarasPriceFilterWrap');
+    if (pf && pf.__refreshPrice) pf.__refreshPrice();
     document.querySelectorAll('.amaras-cat-tour-card').forEach(function (card) {
       if (card.__qbRefresh) card.__qbRefresh();
     });
@@ -846,6 +987,7 @@
     } else if (type === 'jeep' || type === 'gastro') {
       initLandmarkSearchAndChips(type);
     }
+    initPriceRangeFilter();
 
     global.addEventListener('amarasLangChanged', refreshAll);
     global.addEventListener('amarasCurrencyChanged', refreshAll);

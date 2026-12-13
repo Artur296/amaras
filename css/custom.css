@@ -19089,3 +19089,144 @@ textarea[aria-invalid="true"],
     bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
+
+/* 6. Dual-Handle Price Range Filter on Tour Catalog Pages */
+.amaras-cat-tour-card.is-price-hidden {
+  display: none !important;
+}
+
+.amaras-price-filter-bar {
+  background: #FFFFFF;
+  border: 1px solid rgba(49, 47, 47, 0.1);
+  border-radius: 16px;
+  padding: 16px 20px 18px;
+  margin: 0 0 22px;
+  box-shadow: 0 4px 18px rgba(49, 47, 47, 0.04);
+}
+
+.amaras-pf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.amaras-pf-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #312F2F;
+}
+
+.amaras-pf-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.amaras-pf-count {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #52525B;
+}
+
+.amaras-pf-reset {
+  border: 1px solid rgba(88, 110, 255, 0.28);
+  background: #F3F5FF;
+  color: #586EFF;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 30px;
+  align-items: center;
+}
+
+.amaras-pf-values {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.amaras-pf-val {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #312F2F;
+  background: #F7F8FA;
+  border: 1px solid rgba(49, 47, 47, 0.08);
+  border-radius: 8px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+.amaras-pf-slider-wrap {
+  position: relative;
+  height: 32px;
+  display: flex;
+  align-items: center;
+}
+
+.amaras-pf-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 5px;
+  border-radius: 999px;
+  background: #E5E7EB;
+}
+
+.amaras-pf-fill {
+  position: absolute;
+  height: 5px;
+  border-radius: 999px;
+  background: #586EFF;
+}
+
+.amaras-pf-range {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  background: transparent;
+  pointer-events: none;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 32px;
+}
+
+.amaras-pf-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #586EFF;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(88, 110, 255, 0.42);
+  cursor: pointer;
+}
+
+.amaras-pf-range::-moz-range-thumb {
+  pointer-events: auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #586EFF;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(88, 110, 255, 0.42);
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .amaras-price-filter-bar {
+    padding: 14px 16px 16px;
+  }
+  .amaras-pf-range::-webkit-slider-thumb {
+    width: 26px;
+    height: 26px;
+  }
+}
