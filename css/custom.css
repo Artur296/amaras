@@ -19081,3 +19081,11 @@ textarea[aria-invalid="true"],
     transition-duration: 0.01ms !important;
   }
 }
+
+/* 5. Prevent Tawk.to chat bubble from overlapping sticky mobile booking bar on tour.html */
+@media (max-width: 991px) {
+  body:has(.amaras-tour-mobile-bar) iframe[title*="chat" i],
+  body:has(.amaras-tour-mobile-bar) .widget-visible {
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}

@@ -75,7 +75,7 @@
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;family=Noto+Sans+Armenian:wght@400;500;600;700;800;900&amp;display=swap"
     rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" />
-  <link href="css/custom.css?v=116" rel="stylesheet" />
+  <link href="css/custom.css?v=117" rel="stylesheet" />
   <link rel="canonical" href="https://amarastour.com/tour.html" />
   <meta property="og:url" content="https://amarastour.com/tour.html" />
   <link rel="dns-prefetch" href="https://embed.tawk.to" />
@@ -1138,7 +1138,7 @@
         {
           keys: ['гарни', 'garni', 'գառնի'],
           coords: [40.1124, 44.7303],
-          img: 'assets/armenia/attr-garni.jpg',
+          img: 'assets/armenia/attr-garni.jpg?v=2',
           dur: { RU: '50–60 мин.', ENG: '50–60 min', HY: '50–60 րոպե' },
           desc: {
             RU: 'Единственный сохранившийся эллинистический языческий храм I века в регионе и руины царских бань.',
@@ -1149,7 +1149,7 @@
         {
           keys: ['симфония камней', 'symphony of stones', 'քարերի սիմֆոնիա'],
           coords: [40.1112, 44.7426],
-          img: 'assets/armenia/attr-garni.jpg',
+          img: 'assets/armenia/attr-garni.jpg?v=2',
           dur: { RU: '30–40 мин.', ENG: '30–40 min', HY: '30–40 րոպե' },
           desc: {
             RU: 'Природный памятник в ущелье реки Азат — гигантские шестигранные базальтовые колонны, похожие на орган.',
@@ -1160,7 +1160,7 @@
         {
           keys: ['гегард', 'geghard', 'գեղարդ'],
           coords: [40.1406, 44.8185],
-          img: 'assets/armenia/attr-geghard.jpg',
+          img: 'assets/armenia/attr-geghard.jpg?v=2',
           dur: { RU: '50–60 мин.', ENG: '50–60 min', HY: '50–60 րոպե' },
           desc: {
             RU: 'Скальный монастырский комплекс IV–XIII веков из списка ЮНЕСКО с потрясающей акустикой пещерных залов.',
@@ -1193,7 +1193,7 @@
         {
           keys: ['агарцин', 'haghartsin', 'հաղարծին'],
           coords: [40.8017, 44.8906],
-          img: 'assets/armenia/attr-geghard.jpg',
+          img: 'assets/armenia/attr-geghard.jpg?v=2',
           dur: { RU: '45–50 мин.', ENG: '45–50 min', HY: '45–50 րոպե' },
           desc: {
             RU: 'Спрятанный среди буковых лесов средневековый монастырский ансамбль с белоснежными стенами.',
@@ -1303,7 +1303,7 @@
         {
           keys: ['сагмосаванк', 'saghmosavank', 'սաղմոսավանք'],
           coords: [40.3153, 44.3753],
-          img: 'assets/armenia/attr-geghard.jpg',
+          img: 'assets/armenia/attr-geghard.jpg?v=2',
           dur: { RU: '40–50 мин.', ENG: '40–50 min', HY: '40–50 րոպե' },
           desc: {
             RU: 'Монастырь XIII века на краю глубокого каньона реки Касах с видом на Арагац.',
@@ -1314,7 +1314,7 @@
         {
           keys: ['ованаванк', 'оганаванк', 'hovhannavank', 'հովհաննավանք'],
           coords: [40.3417, 44.3672],
-          img: 'assets/armenia/attr-geghard.jpg',
+          img: 'assets/armenia/attr-geghard.jpg?v=2',
           dur: { RU: '40–50 мин.', ENG: '40–50 min', HY: '40–50 րոպե' },
           desc: {
             RU: 'Один из древнейших монастырских комплексов Армении (IV–XIII вв.) над каньоном Касах.',
@@ -1325,7 +1325,7 @@
         {
           keys: ['аштарак', 'ashtarak', 'աշտարակ'],
           coords: [40.2994, 44.3622],
-          img: 'assets/armenia/attr-geghard.jpg',
+          img: 'assets/armenia/attr-geghard.jpg?v=2',
           dur: { RU: '30–40 мин.', ENG: '30–40 min', HY: '30–40 րոպե' },
           desc: {
             RU: 'Старинный город над каньоном Касах: средневековые мосты и церковь Кармравор (VII век).',
@@ -1336,7 +1336,7 @@
         {
           keys: ['ахпат', 'агпат', 'санаин', 'haghpat', 'sanahin', 'հաղպատ', 'սանահին'],
           coords: [41.0944, 44.7156],
-          img: 'assets/armenia/attr-geghard.jpg',
+          img: 'assets/armenia/attr-geghard.jpg?v=2',
           dur: { RU: '60–80 мин.', ENG: '60–80 min', HY: '60–80 րոպե' },
           desc: {
             RU: 'Монастырские комплексы X века Ахпат и Санаин — шедевры средневековой архитектуры (ЮНЕСКО).',
@@ -1724,7 +1724,7 @@
             }
 
             return '<div class="amaras-tour-stop' + extraCls + '">' +
-              '<div class="amaras-tour-stop-num">' + escHtml(badgeText) + '</div>' +
+              '<div class="amaras-tour-stop-num">' + (stop.isLunch ? badgeText : escHtml(badgeText)) + '</div>' +
               '<div class="amaras-tour-stop-card">' +
               thumbHtml +
               '<div class="amaras-tour-stop-body">' +
