@@ -742,7 +742,7 @@
       id: 'transfer_airport_upsell',
       tourId: 'transfer_airport_upsell',
       title: title,
-      price: 8000,
+      price: 7000,
       image: 'assets/fleet/nissan_sentra.png',
       route: 'EVN → Yerevan',
       date: (document.getElementById('cartInputDate') && document.getElementById('cartInputDate').value) || '',

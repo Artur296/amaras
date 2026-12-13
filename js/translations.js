@@ -6305,7 +6305,7 @@ const AMARAS_TRUST_CART_PARITY_I18N = {
     cart_consent_privacy: "Политикой конфиденциальности",
     cart_upsell_title: "Добавить трансфер из аэропорта Звартноц?",
     cart_upsell_sub: "Встреча с табличкой в зале прилёта + доставка до вашего отеля в Ереване (класс Стандарт).",
-    cart_upsell_btn: "+ Добавить за 8 000 ֏",
+    cart_upsell_btn: "+ Добавить за 7 000 ֏",
     cart_btn_print_voucher: "Распечатать / Сохранить ваучер (PDF)",
     legal_toc_title: "Содержание",
     legal_btn_print: "Распечатать"
@@ -6333,7 +6333,7 @@ const AMARAS_TRUST_CART_PARITY_I18N = {
     cart_consent_privacy: "Privacy Policy",
     cart_upsell_title: "Add Zvartnots Airport transfer?",
     cart_upsell_sub: "Meet & greet with name sign at arrivals + private ride to your Yerevan hotel (Standard class).",
-    cart_upsell_btn: "+ Add for 8,000 ֏",
+    cart_upsell_btn: "+ Add for 7,000 ֏",
     cart_btn_print_voucher: "Print / Save Voucher (PDF)",
     legal_toc_title: "Contents",
     legal_btn_print: "Print"
@@ -6361,7 +6361,7 @@ const AMARAS_TRUST_CART_PARITY_I18N = {
     cart_consent_privacy: "Գաղտնիության քաղաքականությանը",
     cart_upsell_title: "Ավելացնե՞լ տրանսֆեր Զվարթնոց օդանավակայանից",
     cart_upsell_sub: "Դիմավորում ցուցանակով և հարմարավետ ուղևորություն մինչև Երևանի ձեր հյուրանոց (Ստանդարտ դաս)։",
-    cart_upsell_btn: "+ Ավելացնել 8 000 ֏",
+    cart_upsell_btn: "+ Ավելացնել 7 000 ֏",
     cart_btn_print_voucher: "Տպել / Պահպանել վաուչերը (PDF)",
     legal_toc_title: "Բովանդակություն",
     legal_btn_print: "Տպել"
@@ -6389,7 +6389,7 @@ const AMARAS_TRUST_CART_PARITY_I18N = {
     cart_consent_privacy: "Politique de confidentialité",
     cart_upsell_title: "Ajouter un transfert depuis l'aéroport Zvartnots ?",
     cart_upsell_sub: "Accueil avec pancarte + trajet privé jusqu'à votre hôtel à Erevan (classe Standard).",
-    cart_upsell_btn: "+ Ajouter pour 8 000 ֏",
+    cart_upsell_btn: "+ Ajouter pour 7 000 ֏",
     cart_btn_print_voucher: "Imprimer / Enregistrer le bon (PDF)",
     legal_toc_title: "Sommaire",
     legal_btn_print: "Imprimer"
@@ -6417,7 +6417,7 @@ const AMARAS_TRUST_CART_PARITY_I18N = {
     cart_consent_privacy: "Datenschutzerklärung",
     cart_upsell_title: "Flughafentransfer ab Zvartnots hinzufügen?",
     cart_upsell_sub: "Abholung mit Namensschild + Direktfahrt zu Ihrem Hotel in Jerewan (Standard-Klasse).",
-    cart_upsell_btn: "+ Für 8.000 ֏ hinzufügen",
+    cart_upsell_btn: "+ Für 7.000 ֏ hinzufügen",
     cart_btn_print_voucher: "Voucher drucken / als PDF speichern",
     legal_toc_title: "Inhalt",
     legal_btn_print: "Drucken"
@@ -6445,7 +6445,7 @@ const AMARAS_TRUST_CART_PARITY_I18N = {
     cart_consent_privacy: "Informativa sulla privacy",
     cart_upsell_title: "Aggiungere transfer dall'aeroporto Zvartnots?",
     cart_upsell_sub: "Accoglienza con cartello + transfer privato al tuo hotel a Yerevan (classe Standard).",
-    cart_upsell_btn: "+ Aggiungi a 8.000 ֏",
+    cart_upsell_btn: "+ Aggiungi a 7.000 ֏",
     cart_btn_print_voucher: "Stampa / Salva Voucher (PDF)",
     legal_toc_title: "Indice",
     legal_btn_print: "Stampa"
@@ -6473,7 +6473,7 @@ const AMARAS_TRUST_CART_PARITY_I18N = {
     cart_consent_privacy: "Política de privacidad",
     cart_upsell_title: "¿Añadir traslado desde el aeropuerto Zvartnots?",
     cart_upsell_sub: "Recibimiento con cartel + viaje privado a tu hotel en Ereván (clase Estándar).",
-    cart_upsell_btn: "+ Añadir por 8.000 ֏",
+    cart_upsell_btn: "+ Añadir por 7.000 ֏",
     cart_btn_print_voucher: "Imprimir / Guardar comprobante (PDF)",
     legal_toc_title: "Contenido",
     legal_btn_print: "Imprimir"
@@ -7649,30 +7649,30 @@ document.addEventListener('DOMContentLoaded', () => {
 // ==========================================================================
 
 const AMARAS_TRANSFER_ROUTES = {
-  'yerevan_aghveran': { dist: '50 km', dur: '54 min', comfort: 23700, elegant: 29100, premium: 85400, suv: 32300, minivan: 34700, minibus: 55200, bus: 110000, coach_bus: 143300 },
-  'yerevan_airport': { dist: '14 km', dur: '20 min', comfort: 8000, elegant: 10500, premium: 28000, suv: 12000, minivan: 14000, minibus: 20000, bus: 40000, coach_bus: 55000 },
-  'yerevan_tsaghkadzor': { dist: '58 km', dur: '1 hour', comfort: 25600, elegant: 31000, premium: 90000, suv: 35000, minivan: 38000, minibus: 60000, bus: 120000, coach_bus: 155000 },
-  'yerevan_sevan': { dist: '65 km', dur: '1 hour', comfort: 26500, elegant: 33000, premium: 95000, suv: 37000, minivan: 40000, minibus: 65000, bus: 130000, coach_bus: 165000 },
-  'yerevan_dilijan': { dist: '98 km', dur: '1 h 35 min', comfort: 32000, elegant: 39000, premium: 115000, suv: 44000, minivan: 48000, minibus: 78000, bus: 155000, coach_bus: 198000 },
-  'yerevan_gyumri': { dist: '122 km', dur: '2 hours', comfort: 35000, elegant: 43000, premium: 125000, suv: 48000, minivan: 54000, minibus: 85000, bus: 170000, coach_bus: 220000 },
-  'yerevan_jermuk': { dist: '170 km', dur: '2 h 45 min', comfort: 45000, elegant: 54000, premium: 150000, suv: 60000, minivan: 68000, minibus: 110000, bus: 210000, coach_bus: 270000 },
-  'yerevan_goris': { dist: '240 km', dur: '4 hours', comfort: 68000, elegant: 80000, premium: 210000, suv: 88000, minivan: 98000, minibus: 155000, bus: 290000, coach_bus: 380000 },
-  'yerevan_garni': { dist: '38 km', dur: '45 min', comfort: 18000, elegant: 22000, premium: 65000, suv: 25000, minivan: 28000, minibus: 45000, bus: 90000, coach_bus: 120000 },
-  'yerevan_khorvirap': { dist: '45 km', dur: '50 min', comfort: 20000, elegant: 24000, premium: 70000, suv: 27000, minivan: 30000, minibus: 50000, bus: 100000, coach_bus: 130000 },
-  'yerevan_tbilisi': { dist: '280 km', dur: '5 hours', comfort: 85000, elegant: 105000, premium: 260000, suv: 115000, minivan: 130000, minibus: 195000, bus: 360000, coach_bus: 470000 },
-  'airport_tbilisi': { dist: '295 km', dur: '5 h 15 min', comfort: 90000, elegant: 110000, premium: 275000, suv: 120000, minivan: 138000, minibus: 205000, bus: 380000, coach_bus: 490000 },
-  'yerevan_batumi': { dist: '480 km', dur: '7 h 30 min', comfort: 155000, elegant: 185000, premium: 420000, suv: 195000, minivan: 220000, minibus: 310000, bus: 580000, coach_bus: 720000 },
-  'airport_batumi': { dist: '495 km', dur: '7 h 45 min', comfort: 160000, elegant: 190000, premium: 435000, suv: 200000, minivan: 228000, minibus: 320000, bus: 600000, coach_bus: 740000 },
-  'yerevan_kutaisi': { dist: '390 km', dur: '6 h 30 min', comfort: 125000, elegant: 150000, premium: 340000, suv: 160000, minivan: 180000, minibus: 260000, bus: 480000, coach_bus: 610000 },
-  'airport_kutaisi': { dist: '405 km', dur: '6 h 45 min', comfort: 130000, elegant: 155000, premium: 355000, suv: 165000, minivan: 188000, minibus: 270000, bus: 500000, coach_bus: 630000 },
-  'yerevan_gudauri': { dist: '350 km', dur: '6 hours', comfort: 115000, elegant: 140000, premium: 310000, suv: 145000, minivan: 165000, minibus: 240000, bus: 440000, coach_bus: 560000 },
-  'yerevan_kazbegi': { dist: '380 km', dur: '6 h 30 min', comfort: 125000, elegant: 150000, premium: 340000, suv: 160000, minivan: 180000, minibus: 260000, bus: 480000, coach_bus: 610000 },
-  'yerevan_borjomi': { dist: '340 km', dur: '5 h 45 min', comfort: 110000, elegant: 135000, premium: 300000, suv: 140000, minivan: 160000, minibus: 235000, bus: 430000, coach_bus: 550000 },
-  'yerevan_kobuleti': { dist: '450 km', dur: '7 hours', comfort: 145000, elegant: 175000, premium: 395000, suv: 185000, minivan: 210000, minibus: 295000, bus: 550000, coach_bus: 690000 },
-  'yerevan_sadakhlo': { dist: '190 km', dur: '3 hours', comfort: 55000, elegant: 68000, premium: 170000, suv: 75000, minivan: 85000, minibus: 130000, bus: 240000, coach_bus: 320000 },
-  'yerevan_bavra': { dist: '175 km', dur: '2 h 45 min', comfort: 50000, elegant: 62000, premium: 155000, suv: 68000, minivan: 78000, minibus: 120000, bus: 220000, coach_bus: 295000 },
-  'gyumri_tbilisi': { dist: '200 km', dur: '3 h 30 min', comfort: 60000, elegant: 75000, premium: 185000, suv: 82000, minivan: 92000, minibus: 140000, bus: 260000, coach_bus: 340000 },
-  'gyumri_batumi': { dist: '370 km', dur: '6 hours', comfort: 120000, elegant: 145000, premium: 330000, suv: 155000, minivan: 175000, minibus: 250000, bus: 460000, coach_bus: 580000 }
+  'yerevan_aghveran': { dist: '50 km', dur: '54 min', comfort: 23700, elegant: 25500, premium: 74500, suv: 28500, minivan: 30500, minibus: 48500, bus: 96500, coach_bus: 125500 },
+  'yerevan_airport': { dist: '14 km', dur: '20 min', comfort: 7000, elegant: 9000, premium: 24500, suv: 10500, minivan: 12500, minibus: 17500, bus: 35000, coach_bus: 48000 },
+  'yerevan_tsaghkadzor': { dist: '58 km', dur: '1 hour', comfort: 22500, elegant: 27000, premium: 79000, suv: 30500, minivan: 33500, minibus: 52500, bus: 105000, coach_bus: 135500 },
+  'yerevan_sevan': { dist: '65 km', dur: '1 hour', comfort: 23000, elegant: 29000, premium: 83000, suv: 32500, minivan: 35000, minibus: 57000, bus: 114000, coach_bus: 144500 },
+  'yerevan_dilijan': { dist: '98 km', dur: '1 h 35 min', comfort: 28000, elegant: 34000, premium: 100500, suv: 38500, minivan: 42000, minibus: 68500, bus: 135500, coach_bus: 173500 },
+  'yerevan_gyumri': { dist: '122 km', dur: '2 hours', comfort: 30500, elegant: 37500, premium: 109500, suv: 42000, minivan: 47500, minibus: 74500, bus: 149000, coach_bus: 192500 },
+  'yerevan_jermuk': { dist: '170 km', dur: '2 h 45 min', comfort: 39500, elegant: 47500, premium: 131500, suv: 52500, minivan: 59500, minibus: 96500, bus: 184000, coach_bus: 236500 },
+  'yerevan_goris': { dist: '240 km', dur: '4 hours', comfort: 59500, elegant: 70000, premium: 184000, suv: 77000, minivan: 86000, minibus: 135500, bus: 254000, coach_bus: 332500 },
+  'yerevan_garni': { dist: '38 km', dur: '45 min', comfort: 16000, elegant: 19500, premium: 57000, suv: 22000, minivan: 24500, minibus: 39500, bus: 79000, coach_bus: 105000 },
+  'yerevan_khorvirap': { dist: '45 km', dur: '50 min', comfort: 17500, elegant: 21000, premium: 61500, suv: 23500, minivan: 26500, minibus: 44000, bus: 87500, coach_bus: 114000 },
+  'yerevan_tbilisi': { dist: '280 km', dur: '5 hours', comfort: 74500, elegant: 92000, premium: 227500, suv: 100500, minivan: 114000, minibus: 170500, bus: 315000, coach_bus: 411500 },
+  'airport_tbilisi': { dist: '295 km', dur: '5 h 15 min', comfort: 79000, elegant: 96500, premium: 240500, suv: 105000, minivan: 121000, minibus: 179500, bus: 332500, coach_bus: 429000 },
+  'yerevan_batumi': { dist: '480 km', dur: '7 h 30 min', comfort: 135500, elegant: 162000, premium: 367500, suv: 170500, minivan: 192500, minibus: 271500, bus: 507500, coach_bus: 630000 },
+  'airport_batumi': { dist: '495 km', dur: '7 h 45 min', comfort: 140000, elegant: 166500, premium: 380500, suv: 175000, minivan: 199500, minibus: 280000, bus: 525000, coach_bus: 647500 },
+  'yerevan_kutaisi': { dist: '390 km', dur: '6 h 30 min', comfort: 109500, elegant: 131500, premium: 297500, suv: 140000, minivan: 157500, minibus: 227500, bus: 420000, coach_bus: 534000 },
+  'airport_kutaisi': { dist: '405 km', dur: '6 h 45 min', comfort: 114000, elegant: 135500, premium: 310500, suv: 144500, minivan: 164500, minibus: 236500, bus: 437500, coach_bus: 551500 },
+  'yerevan_gudauri': { dist: '350 km', dur: '6 hours', comfort: 100500, elegant: 122500, premium: 271500, suv: 127000, minivan: 144500, minibus: 210000, bus: 385000, coach_bus: 490000 },
+  'yerevan_kazbegi': { dist: '380 km', dur: '6 h 30 min', comfort: 109500, elegant: 131500, premium: 297500, suv: 140000, minivan: 157500, minibus: 227500, bus: 420000, coach_bus: 534000 },
+  'yerevan_borjomi': { dist: '340 km', dur: '5 h 45 min', comfort: 96500, elegant: 118000, premium: 262500, suv: 122500, minivan: 140000, minibus: 205500, bus: 376500, coach_bus: 481500 },
+  'yerevan_kobuleti': { dist: '450 km', dur: '7 hours', comfort: 127000, elegant: 153000, premium: 345500, suv: 162000, minivan: 184000, minibus: 258000, bus: 481500, coach_bus: 604000 },
+  'yerevan_sadakhlo': { dist: '190 km', dur: '3 hours', comfort: 48000, elegant: 59500, premium: 149000, suv: 65500, minivan: 74500, minibus: 114000, bus: 210000, coach_bus: 280000 },
+  'yerevan_bavra': { dist: '175 km', dur: '2 h 45 min', comfort: 44000, elegant: 54500, premium: 135500, suv: 59500, minivan: 68500, minibus: 105000, bus: 192500, coach_bus: 258000 },
+  'gyumri_tbilisi': { dist: '200 km', dur: '3 h 30 min', comfort: 52500, elegant: 65500, premium: 162000, suv: 72000, minivan: 80500, minibus: 122500, bus: 227500, coach_bus: 297500 },
+  'gyumri_batumi': { dist: '370 km', dur: '6 hours', comfort: 105000, elegant: 127000, premium: 289000, suv: 135500, minivan: 153000, minibus: 219000, bus: 402500, coach_bus: 507500 }
 };
 
 let activeBookingTransfer = null;
