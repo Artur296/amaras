@@ -8,4 +8,35 @@ Disallow: /staff.html
 Disallow: /cart.html
 Disallow: /api/
 
+# AI Search & Answer Engines (GEO)
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /staff
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /staff
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /staff
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /staff
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin
+Disallow: /staff
+Disallow: /api/
+
 Sitemap: https://amarastour.com/sitemap.xml

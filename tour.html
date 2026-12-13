@@ -14,7 +14,7 @@
   <meta
     content="Подробная программа тура, маршрут на карте, стоимость, включённые услуги и онлайн-бронирование с гидом на 10 языках в Amaras Tour."
     property="og:description" />
-  <meta content="assets/hero/tour-1-khorvirap.webp" property="og:image" />
+  <meta content="https://amarastour.com/assets/hero/tour-1-khorvirap.webp" property="og:image" />
   <meta content="Экскурсионный тур по Армении — Amaras Tour" name="twitter:title" />
   <meta
     content="Подробная программа тура, маршрут на карте, стоимость, включённые услуги и онлайн-бронирование с гидом на 10 языках в Amaras Tour."
@@ -78,6 +78,8 @@
   <link href="css/custom.css?v=116" rel="stylesheet" />
   <link rel="canonical" href="https://amarastour.com/tour.html" />
   <meta property="og:url" content="https://amarastour.com/tour.html" />
+  <link rel="dns-prefetch" href="https://embed.tawk.to" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://amarastour.com/"},{"@type":"ListItem","position":2,"name":"Туры","item":"https://amarastour.com/tours-group.html"},{"@type":"ListItem","position":3,"name":"Программа тура","item":"https://amarastour.com/tour.html"}]}</script>
 </head>
 
 <body class="rebrand-body">
@@ -85,7 +87,7 @@
   <div aria-hidden="true" class="amaras-preloader" id="amarasPreloader">
     <div class="amaras-preloader-center">
       <div class="amaras-preloader-logo-wrap">
-        <img alt="Amaras Tour" class="amaras-preloader-logo" src="assets/amaras-logo-navbar.svg" />
+        <img alt="Amaras Tour" class="amaras-preloader-logo" src="assets/amaras-logo-navbar.svg" decoding="async" />
         <div class="amaras-preloader-glow"></div>
       </div>
       <div class="amaras-preloader-bar-track">
@@ -98,7 +100,7 @@
     <div class="amaras-nav-container">
       <!-- Brand Logo -->
       <a class="amaras-nav-logo" href="index.html">
-        <img alt="Amaras Travel Agency" src="assets/amaras-logo-navbar.svg" />
+        <img alt="Amaras Travel Agency" src="assets/amaras-logo-navbar.svg" decoding="async" />
       </a>
       <!-- Center Navigation Capsule (Image 1) -->
       <nav class="amaras-nav-capsule" role="navigation">
@@ -374,7 +376,7 @@
     <div class="amaras-mobile-drawer">
       <div class="amaras-mobile-drawer-header">
         <a class="amaras-nav-logo" href="index.html">
-          <img alt="Amaras" src="assets/amaras-logo-navbar.svg" style="height:32px;width:auto;" />
+          <img alt="Amaras" src="assets/amaras-logo-navbar.svg" style="height:32px;width:auto;" decoding="async" />
         </a>
         <button class="amaras-mobile-close" onclick="toggleMobileNav()">✕</button>
       </div>
@@ -604,7 +606,7 @@
           <div class="amaras-tour-gallery">
             <div class="amaras-tour-gallery-main">
               <img id="tourMainImage" src="assets/hero/tour-1-khorvirap.webp" alt="Amaras Tour"
-                class="amaras-tour-gallery-img" />
+                class="amaras-tour-gallery-img" decoding="async" loading="lazy" />
               <div class="amaras-tour-gallery-dots" id="tourGalleryDots"></div>
             </div>
             <div class="amaras-tour-gallery-strip" id="tourGalleryStrip">
@@ -1700,7 +1702,7 @@
               durText = stop.dur;
               descText = stop.desc;
               extraCls = ' is-lunch';
-              thumbHtml = '<div class="amaras-tour-stop-thumb"><img src="' + escHtml(stop.img) + '" alt="' + escHtml(stop.title) + '" loading="lazy" /></div>';
+              thumbHtml = '<div class="amaras-tour-stop-thumb"><img src="' + escHtml(stop.img) + '" alt="' + escHtml(stop.title) + '" loading="lazy" decoding="async" /></div>';
             } else if (stop.endpointType === 'start') {
               badgeText = 'A';
               titleText = meetTitle;
@@ -1717,7 +1719,7 @@
               durText = (meta && meta.dur[lang]) || (lang === 'ENG' ? '40–50 min' : (lang === 'HY' ? '40–50 րոպե' : '40–50 мин.'));
               descText = (meta && meta.desc[lang]) || defaultStopDesc[lang];
               if (meta && meta.img) {
-                thumbHtml = '<div class="amaras-tour-stop-thumb"><img src="' + escHtml(meta.img) + '" alt="' + escHtml(stop.title) + '" loading="lazy" /></div>';
+                thumbHtml = '<div class="amaras-tour-stop-thumb"><img src="' + escHtml(meta.img) + '" alt="' + escHtml(stop.title) + '" loading="lazy" decoding="async" /></div>';
               }
             }
 
@@ -1916,7 +1918,7 @@
             const thumb = v.thumb || ('https://img.youtube.com/vi/' + encodeURIComponent(v.ytId) + '/hqdefault.jpg');
             return '<button type="button" class="amaras-tour-video-card" onclick="openTourVideoModal(\'' + escHtml(v.ytId) + '\')">' +
               '<div class="amaras-tour-video-thumb">' +
-              '<img src="' + escHtml(thumb) + '" alt="' + escHtml(v.title || 'Video') + '" loading="lazy" />' +
+              '<img src="' + escHtml(thumb) + '" alt="' + escHtml(v.title || 'Video') + '" loading="lazy" decoding="async" />' +
               '<span class="amaras-tour-video-play" aria-hidden="true">▶</span>' +
               '</div>' +
               '<span class="amaras-tour-video-cap">' + escHtml(v.title || '') + '</span>' +
@@ -1975,7 +1977,7 @@
           const dur = item.duration || '8–9 ч.';
           return '<a href="tour.html?id=' + encodeURIComponent(item.id) + '" class="amaras-tour-similar-card" data-sim-idx="' + idx + '">' +
             '<div class="amaras-tour-similar-img-wrap">' +
-            '<img src="' + escHtml(img) + '" alt="' + escHtml(item.title) + '" loading="lazy" />' +
+            '<img src="' + escHtml(img) + '" alt="' + escHtml(item.title) + '" loading="lazy" decoding="async" />' +
             '<span class="amaras-tour-similar-dur">' + escHtml(dur) + '</span>' +
             '</div>' +
             '<div class="amaras-tour-similar-body">' +
@@ -2110,7 +2112,7 @@
           dotsEl.style.display = 'flex';
           thumbsEl.innerHTML = images.map((imgSrc, idx) =>
             '<button type="button" class="amaras-tour-thumb-btn' + (idx === 0 ? ' is-active' : '') + '" data-idx="' + idx + '">' +
-            '<img src="' + escHtml(imgSrc) + '" alt="" loading="lazy" />' +
+            '<img src="' + escHtml(imgSrc) + '" alt="" loading="lazy" decoding="async" />' +
             '</button>'
           ).join('');
           dotsEl.innerHTML = images.map((_, idx) =>
@@ -2627,7 +2629,7 @@
     <div class="rebrand-section-footer-bottom">
       <div class="amaras-footer-middle-row">
         <div class="amaras-footer-brand">
-          <img alt="Amaras Travel Agency" class="amaras-footer-logo-img" src="assets/amaras-logo-white.svg" />
+          <img alt="Amaras Travel Agency" class="amaras-footer-logo-img" src="assets/amaras-logo-white.svg" decoding="async" />
         </div>
         <div class="amaras-footer-payments">
           <span class="amaras-footer-payments-title" data-i18n="footer_payments_title">Способы оплаты:</span>
@@ -2635,32 +2637,32 @@
             <!-- ArCa (Armenian Card) -->
             <div class="amaras-payment-badge" title="ArCa (Armenian Card)">
               <img alt="ArCa" class="amaras-payment-badge-img is-arca" loading="lazy"
-                src="assets/pay_method_logo/arca.png" />
+                src="assets/pay_method_logo/arca.png" decoding="async" />
             </div>
             <!-- Visa -->
             <div class="amaras-payment-badge" title="Visa">
               <img alt="Visa" class="amaras-payment-badge-img is-visa" loading="lazy"
-                src="assets/pay_method_logo/visa.svg" />
+                src="assets/pay_method_logo/visa.svg" decoding="async" />
             </div>
             <!-- Mastercard -->
             <div class="amaras-payment-badge" title="Mastercard">
               <img alt="Mastercard" class="amaras-payment-badge-img is-mc" loading="lazy"
-                src="assets/pay_method_logo/mastercard.svg" />
+                src="assets/pay_method_logo/mastercard.svg" decoding="async" />
             </div>
             <!-- МИР -->
             <div class="amaras-payment-badge" title="МИР">
               <img alt="МИР" class="amaras-payment-badge-img is-mir" loading="lazy"
-                src="assets/pay_method_logo/mir.svg" />
+                src="assets/pay_method_logo/mir.svg" decoding="async" />
             </div>
             <!-- Apple Pay -->
             <div class="amaras-payment-badge" title="Apple Pay">
               <img alt="Apple Pay" class="amaras-payment-badge-img is-apple-pay" loading="lazy"
-                src="assets/pay_method_logo/apple-pay.svg" />
+                src="assets/pay_method_logo/apple-pay.svg" decoding="async" />
             </div>
             <!-- Google Pay -->
             <div class="amaras-payment-badge" title="Google Pay">
               <img alt="Google Pay" class="amaras-payment-badge-img is-gpay" loading="lazy"
-                src="assets/pay_method_logo/google-pay.svg" />
+                src="assets/pay_method_logo/google-pay.svg" decoding="async" />
             </div>
           </div>
         </div>
