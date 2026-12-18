@@ -637,6 +637,8 @@
       items: cart,
       totalAmd: totals.totalAmd,
       currency: getCurrency(),
+      language: lang,
+      originUrl: (typeof global.location !== 'undefined' && global.location.origin) ? global.location.origin : 'https://amarastour.com',
       paymentMethod: state.paymentMethod,
       travelDate: dateEl ? dateEl.value : '',
       comment: commentEl ? commentEl.value.trim() : ''
@@ -657,18 +659,30 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
-        if (resp && resp.ok) {
-          var resData = await resp.json();
+        var resData = null;
+        try { resData = await resp.json(); } catch (e) { resData = null; }
+        if (resp && resp.ok && resData) {
           deliveredRemote = Boolean(resData.ok);
-          saveOrderLocally(payload, Boolean(walletToken || resData.paymentUrl));
           if (resData.paymentUrl) {
-            if (typeof global.saveCart === 'function') global.saveCart([]);
+            saveOrderLocally(payload, false);
+            try {
+              if (typeof localStorage !== 'undefined') {
+                localStorage.setItem('amaras_pending_order', JSON.stringify(payload));
+              }
+            } catch (e) { }
             global.location.href = resData.paymentUrl;
             return;
           }
+          saveOrderLocally(payload, Boolean(walletToken));
           if (typeof global.saveCart === 'function') global.saveCart([]);
           if (typeof global.renderCartPage === 'function') global.renderCartPage();
           showSuccessModal(payload, Boolean(resData.operatorNotified));
+          return;
+        }
+        if (resData && resData.error) {
+          if (global.AmarasToast && global.AmarasToast.show) {
+            global.AmarasToast.show(resData.error, 'error');
+          }
           return;
         }
       }
@@ -803,11 +817,88 @@
     }
   }
 
+  async function handlePaymentReturn() {
+    if (typeof global.location === 'undefined' || !global.location.search) return;
+    var params = new URLSearchParams(global.location.search);
+    var isReturn = params.get('payment_return') === '1' || params.has('orderId');
+    if (!isReturn) return;
+
+    var gatewayOrderId = params.get('orderId') || '';
+    var orderNumber = params.get('orderNumber') || '';
+    var paymentStatus = params.get('payment_status') || '';
+    var cfg = getConfig();
+    var statusUrl = cfg.orderStatusEndpointUrl || (cfg.endpointUrl ? cfg.endpointUrl.replace(/\/create-order$/, '/order-status') : '');
+
+    var pendingOrder = null;
+    try {
+      if (typeof localStorage !== 'undefined') {
+        var raw = localStorage.getItem('amaras_pending_order');
+        if (raw) pendingOrder = JSON.parse(raw);
+      }
+    } catch (e) { }
+
+    if (typeof global.history !== 'undefined' && typeof global.history.replaceState === 'function') {
+      global.history.replaceState({}, document.title, global.location.pathname);
+    }
+
+    if (paymentStatus === 'fail' && !gatewayOrderId) {
+      if (global.AmarasToast && global.AmarasToast.show) {
+        global.AmarasToast.show('Payment was cancelled or declined. You can try again.', 'error');
+      }
+      return;
+    }
+
+    if (!statusUrl || typeof global.fetch !== 'function' || (!gatewayOrderId && !orderNumber)) return;
+
+    try {
+      var resp = await global.fetch(statusUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          orderId: gatewayOrderId,
+          orderNumber: orderNumber,
+          language: getLang()
+        })
+      });
+      var data = resp && resp.ok ? await resp.json() : null;
+      if (data && data.paid) {
+        try {
+          if (typeof localStorage !== 'undefined') {
+            localStorage.removeItem('amaras_pending_order');
+            var orders = JSON.parse(localStorage.getItem('amaras_admin_orders') || '[]');
+            var matchId = (pendingOrder && pendingOrder.orderId) || data.orderNumber || orderNumber;
+            orders.forEach(function (o) {
+              if (o && o.id === matchId) {
+                o.status = 'confirmed';
+                o.source = 'IDBank EPG (Paid 100%)';
+              }
+            });
+            localStorage.setItem('amaras_admin_orders', JSON.stringify(orders));
+          }
+        } catch (e) { }
+        if (typeof global.saveCart === 'function') global.saveCart([]);
+        if (typeof global.renderCartPage === 'function') global.renderCartPage();
+        updateCheckoutUI();
+        if (pendingOrder) {
+          showSuccessModal(pendingOrder, true);
+        } else if (global.AmarasToast && global.AmarasToast.show) {
+          global.AmarasToast.show('Payment confirmed! Order #' + (data.orderNumber || orderNumber), 'success');
+        }
+      } else if (data && data.configured) {
+        var reason = data.actionCodeDescription || data.errorMessage || 'Payment was not completed. Please try again.';
+        if (global.AmarasToast && global.AmarasToast.show) {
+          global.AmarasToast.show(reason, 'error');
+        }
+      }
+    } catch (e) { }
+  }
+
   function init() {
     if (typeof document === 'undefined') return;
     if (!document.getElementById('cartPageContainer')) return;
     bindInputs();
     updateCheckoutUI();
+    handlePaymentReturn();
   }
 
   global.AmarasCheckoutStage4 = {

@@ -6,9 +6,10 @@
  * - TELEGRAM_BOT_TOKEN   : Bot token to alert operators immediately
  * - TELEGRAM_CHAT_ID     : Operator/group Telegram chat ID
  * - OPERATOR_WEBHOOK_URL : Optional external CRM / webhook endpoint
- * - PAYMENT_GATEWAY_URL  : Acquiring gateway endpoint (ArCa / Ameriabank / IDBank / Stripe)
- * - MERCHANT_ID          : Merchant identifier from your bank
- * - MERCHANT_SECRET      : API secret / password for gateway signature
+ * - IDBANK_API_URL       : IDBank / ArCa EPG REST base URL (e.g. https://ipay.arca.am/payment/rest)
+ * - IDBANK_USERNAME      : Merchant API login (userName) issued by IDBank
+ * - IDBANK_PASSWORD      : Merchant API password issued by IDBank
+ *   (Legacy aliases PAYMENT_GATEWAY_URL / MERCHANT_ID / MERCHANT_SECRET are also supported)
  */
 
 const VALID_METHODS = ['apple_pay', 'google_pay', 'card'];
@@ -168,34 +169,82 @@ module.exports = async function handler(req, res) {
     } catch (e) { }
   }
 
-  // Acquiring handoff hook (ArCa / Ameriabank / IDBank / Stripe)
+  // IDBank SmartVista / ArCa EPG Web API (register.do — one-phase payment)
+  const epgRawUrl = process.env.IDBANK_API_URL || process.env.PAYMENT_GATEWAY_URL || '';
+  const epgUser = process.env.IDBANK_USERNAME || process.env.MERCHANT_ID || '';
+  const epgPassword = process.env.IDBANK_PASSWORD || process.env.MERCHANT_SECRET || '';
   let paymentUrl = '';
-  if (process.env.PAYMENT_GATEWAY_URL && process.env.MERCHANT_ID && typeof fetch === 'function') {
+  let gatewayOrderId = '';
+  let mode = 'telegram_only';
+
+  if (epgRawUrl && epgUser && epgPassword && typeof fetch === 'function') {
+    const epgBase = epgRawUrl.replace(/\/+$/, '').replace(/\/register\.do$/i, '');
+    const orderNumber = orderId.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32) || ('AMR' + Date.now());
+    const langMap = { RU: 'ru', ENG: 'en', EN: 'en', HY: 'hy', AM: 'hy', FR: 'fr', DE: 'de', IT: 'it', ES: 'es' };
+    const epgLang = langMap[String(body.language || 'RU').toUpperCase()] || 'ru';
+    const rawOrigin = String(body.originUrl || (req.headers && (req.headers.origin || (req.headers.host ? 'https://' + req.headers.host : ''))) || 'https://amarastour.com');
+    const safeOrigin = /^https?:\/\/[^/]+/i.test(rawOrigin) ? rawOrigin.match(/^https?:\/\/[^/]+/i)[0] : 'https://amarastour.com';
+    const returnUrl = `${safeOrigin}/cart.html?payment_return=1&orderNumber=${encodeURIComponent(orderNumber)}`;
+    const failUrl = `${safeOrigin}/cart.html?payment_return=1&payment_status=fail&orderNumber=${encodeURIComponent(orderNumber)}`;
+    const paymentWay = paymentMethod === 'apple_pay'
+      ? 'APPLE_PAY'
+      : (paymentMethod === 'google_pay' ? 'GOOGLE_PAY' : 'CARD');
+    const firstTitle = (items[0] && items[0].title) ? String(items[0].title) : 'Amaras Tour';
+    const description = `Amaras Tour #${orderNumber} - ${firstTitle}`.slice(0, 250);
+
+    const formParams = new URLSearchParams({
+      userName: epgUser,
+      password: epgPassword,
+      orderNumber,
+      amount: String(Math.round(normalizedOrder.totalAmd) * 100), // Minor units (luma)
+      currency: '051', // ISO 4217 AMD
+      returnUrl,
+      description,
+      language: epgLang,
+      paymentWay,
+      jsonParams: JSON.stringify({
+        failURL: failUrl,
+        customerPhone: normalizedOrder.customer.phone,
+        customerEmail: normalizedOrder.customer.email
+      })
+    });
+
     try {
-      const gwResp = await fetch(process.env.PAYMENT_GATEWAY_URL, {
+      const gwResp = await fetch(`${epgBase}/register.do`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': process.env.MERCHANT_SECRET ? ('Bearer ' + process.env.MERCHANT_SECRET) : ''
-        },
-        body: JSON.stringify({
-          merchantId: process.env.MERCHANT_ID,
-          orderId,
-          amountAmd: normalizedOrder.totalAmd,
-          paymentMethod,
-          prepaymentPercent: 100
-        })
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+        body: formParams.toString()
       });
-      if (gwResp && gwResp.ok) {
-        const gwJson = await gwResp.json();
-        paymentUrl = gwJson.paymentUrl || gwJson.formUrl || gwJson.redirectUrl || '';
+      const gwJson = await gwResp.json();
+      if (gwJson && gwJson.formUrl && (!gwJson.errorCode || String(gwJson.errorCode) === '0')) {
+        paymentUrl = gwJson.formUrl;
+        gatewayOrderId = gwJson.orderId || '';
+        mode = 'idbank_epg';
+      } else {
+        return sendJson(res, 502, {
+          ok: false,
+          error: (gwJson && gwJson.errorMessage) || 'IDBank EPG registration failed',
+          errorCode: gwJson && gwJson.errorCode,
+          orderId,
+          operatorNotified
+        });
       }
-    } catch (e) { }
+    } catch (e) {
+      return sendJson(res, 502, {
+        ok: false,
+        error: 'Payment gateway connection error',
+        orderId,
+        operatorNotified
+      });
+    }
   }
 
   return sendJson(res, 200, {
     ok: true,
+    mode,
+    provider: 'idbank',
     orderId,
+    gatewayOrderId,
     prepaymentPercent: 100,
     paymentMethod,
     totalAmd: normalizedOrder.totalAmd,

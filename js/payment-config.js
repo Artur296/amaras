@@ -8,12 +8,12 @@
 
   var STORAGE_KEY = 'amaras_payment_config';
 
-  function detectDefaultEndpoint() {
+  function detectDefaultEndpoint(path) {
     try {
       if (typeof window !== 'undefined' && window.location && window.location.hostname) {
         var host = window.location.hostname.toLowerCase();
         if (host === 'amarastour.com' || host === 'www.amarastour.com' || host.endsWith('.vercel.app')) {
-          return '/api/create-order';
+          return path;
         }
       }
     } catch (e) {}
@@ -22,8 +22,9 @@
 
   var DEFAULT_CONFIG = {
     prepaymentPercent: 100,
-    endpointUrl: detectDefaultEndpoint(), // Auto-enables '/api/create-order' on amarastour.com & Vercel; empty on GitHub Pages
-    paymentProvider: 'arca', // 'arca' | 'ameriabank' | 'idbank' | 'stripe'
+    endpointUrl: detectDefaultEndpoint('/api/create-order'), // Auto-enables '/api/create-order' on amarastour.com & Vercel; empty on GitHub Pages
+    orderStatusEndpointUrl: detectDefaultEndpoint('/api/order-status'),
+    paymentProvider: 'idbank', // 'idbank' (Visa/MC/ArCa/ApplePay/GooglePay) | 'vtb' (MIR, coming soon) | 'arca' | 'ameriabank' | 'stripe'
     merchantId: '',
     applePayMerchantId: '',
     googlePayMerchantId: '',
