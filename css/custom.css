@@ -16360,16 +16360,26 @@ a[href*="tawk.to"],
   display: inline-block;
 }
 
+.amaras-drawer-lang-switcher,
 .amaras-drawer-lang-tabs {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
+  border-radius: 16px;
+  padding: 6px;
 }
 
 .amaras-drawer-lang-tab {
-  min-height: 36px;
-  min-width: 44px;
-  padding: 6px 10px;
+  min-height: 38px;
+  min-width: 0;
+  padding: 7px 6px;
+  gap: 5px;
+  font-size: 12px;
+  border-radius: 10px;
+}
+
+.amaras-mobile-drawer-footer {
+  padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
 }
 
 /* 2. Shared Homepage Section Wrapper */

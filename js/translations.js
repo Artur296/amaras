@@ -6595,16 +6595,16 @@ function hydrateAllLanguageMenus() {
       '</button>';
     }).join('');
   }
-  const drawerTabs = document.querySelector('.amaras-drawer-lang-tabs');
-  if (drawerTabs) {
+  document.querySelectorAll('.amaras-drawer-lang-switcher, .amaras-drawer-lang-tabs').forEach(drawerTabs => {
     const active = window.currentLang || 'RU';
     drawerTabs.innerHTML = LANG_ORDER.map(code => {
       const isAct = code === active ? ' is-active' : '';
       return '<button type="button" class="amaras-drawer-lang-tab' + isAct + '" data-lang="' + code + '" onclick="setLang(\'' + code + '\')">' +
-        (LANG_SHORT_LABELS[code] || code) +
+        (LANG_FLAGS[code] || '') +
+        '<span>' + (LANG_SHORT_LABELS[code] || code) + '</span>' +
       '</button>';
     }).join('');
-  }
+  });
 }
 
 if (typeof document !== 'undefined') {
