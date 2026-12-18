@@ -391,36 +391,42 @@
     var searchInp = document.getElementById('guideSearchInput');
     if (searchInp) searchInp.placeholder = i18n('guide_search_ph', 'Поиск по названию, месту или описанию...');
 
-    // Build unique tag chips from current cards' badges
+    // Build unique tag chips from current cards' badges (skip on armenia-dishes.html which has #amarasDishesCatPills)
     var chipsWrap = document.getElementById('guideTagChips');
     if (chipsWrap) {
-      var seen = {};
-      var tags = [];
-      grid.querySelectorAll('.amaras-cat-card-badge').forEach(function (b) {
-        var txt = b.textContent.trim();
-        if (txt && !seen[txt]) {
-          seen[txt] = true;
-          tags.push(txt);
-        }
-      });
-      if (guideState.activeTag !== 'all' && !seen[guideState.activeTag]) {
+      if (page === 'armenia-dishes.html') {
+        chipsWrap.style.display = 'none';
+        chipsWrap.innerHTML = '';
         guideState.activeTag = 'all';
-      }
-      var allLbl = i18n('guide_all', 'Все');
-      var html = '<button type="button" class="amaras-ldg-pill' + (guideState.activeTag === 'all' ? ' is-active' : '') + '" data-gtag="all">' + esc(allLbl) + '</button>';
-      tags.forEach(function (tg) {
-        html += '<button type="button" class="amaras-ldg-pill' + (guideState.activeTag === tg ? ' is-active' : '') + '" data-gtag="' + esc(tg) + '">' + esc(tg) + '</button>';
-      });
-      chipsWrap.innerHTML = html;
-      chipsWrap.querySelectorAll('[data-gtag]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          guideState.activeTag = btn.getAttribute('data-gtag') || 'all';
-          chipsWrap.querySelectorAll('[data-gtag]').forEach(function (x) {
-            x.classList.toggle('is-active', x === btn);
-          });
-          applyGuideFilters();
+      } else {
+        var seen = {};
+        var tags = [];
+        grid.querySelectorAll('.amaras-cat-card-badge').forEach(function (b) {
+          var txt = b.textContent.trim();
+          if (txt && !seen[txt]) {
+            seen[txt] = true;
+            tags.push(txt);
+          }
         });
-      });
+        if (guideState.activeTag !== 'all' && !seen[guideState.activeTag]) {
+          guideState.activeTag = 'all';
+        }
+        var allLbl = i18n('guide_all', 'Все');
+        var html = '<button type="button" class="amaras-ldg-pill' + (guideState.activeTag === 'all' ? ' is-active' : '') + '" data-gtag="all">' + esc(allLbl) + '</button>';
+        tags.forEach(function (tg) {
+          html += '<button type="button" class="amaras-ldg-pill' + (guideState.activeTag === tg ? ' is-active' : '') + '" data-gtag="' + esc(tg) + '">' + esc(tg) + '</button>';
+        });
+        chipsWrap.innerHTML = html;
+        chipsWrap.querySelectorAll('[data-gtag]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            guideState.activeTag = btn.getAttribute('data-gtag') || 'all';
+            chipsWrap.querySelectorAll('[data-gtag]').forEach(function (x) {
+              x.classList.toggle('is-active', x === btn);
+            });
+            applyGuideFilters();
+          });
+        });
+      }
     }
 
     applyGuideFilters();
