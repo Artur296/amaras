@@ -194,15 +194,39 @@
         off: 'Միացնել ֆոնային երաժշտությունը (Կոմիտաս — Jazz)'
       };
     }
-    if (lang === 'ENG') {
+    if (lang === 'FR') {
       return {
-        on: 'Mute ambient background music (Komitas — Jazz)',
-        off: 'Play ambient background music (Komitas — Jazz)'
+        on: 'Couper la musique d’ambiance (Komitas — Jazz)',
+        off: 'Activer la musique d’ambiance (Komitas — Jazz)'
+      };
+    }
+    if (lang === 'DE') {
+      return {
+        on: 'Hintergrundmusik stummschalten (Komitas — Jazz)',
+        off: 'Hintergrundmusik abspielen (Komitas — Jazz)'
+      };
+    }
+    if (lang === 'IT') {
+      return {
+        on: 'Disattiva la musica di sottofondo (Komitas — Jazz)',
+        off: 'Attiva la musica di sottofondo (Komitas — Jazz)'
+      };
+    }
+    if (lang === 'ES') {
+      return {
+        on: 'Silenciar música ambiental (Komitas — Jazz)',
+        off: 'Reproducir música ambiental (Komitas — Jazz)'
+      };
+    }
+    if (lang === 'RU') {
+      return {
+        on: 'Отключить атмосферную музыку (Комитас — Jazz)',
+        off: 'Включить атмосферную музыку (Комитас — Jazz)'
       };
     }
     return {
-      on: 'Отключить атмосферную музыку (Комитас — Jazz)',
-      off: 'Включить атмосферную музыку (Комитас — Jazz)'
+      on: 'Mute ambient background music (Komitas — Jazz)',
+      off: 'Play ambient background music (Komitas — Jazz)'
     };
   }
 

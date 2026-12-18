@@ -519,12 +519,13 @@
         const bar = document.getElementById("amarasDishesCatPills");
         if (!bar) return;
         const cats = Array.isArray(window.AMARAS_DISH_CATEGORIES) ? window.AMARAS_DISH_CATEGORIES : [];
-        const allLbl = lang === "ENG" ? "All" : (lang === "HY" ? "Բոլորը" : "Все");
+        const allMap = { RU: "Все", ENG: "All", HY: "Բոլորը", FR: "Tous", DE: "Alle", IT: "Tutti", ES: "Todos" };
+        const allLbl = allMap[lang] || "All";
         const counts = {};
         all.forEach(d => { const c = d.category || "other"; counts[c] = (counts[c] || 0) + 1; });
         const pills = [{ id: "all", label: allLbl + " (" + all.length + ")" }].concat(
           cats.map(c => {
-            const lbl = lang === "ENG" ? c.ENG : (lang === "HY" ? c.HY : c.RU);
+            const lbl = c[lang] || c.ENG || c.RU;
             return { id: c.id, label: lbl + " (" + (counts[c.id] || 0) + ")" };
           })
         );
@@ -547,20 +548,31 @@
 
         const lang = (window.currentLang || localStorage.getItem("amaras_preferred_lang") || "RU").toUpperCase();
         const all = getDishesList().filter(d => d.active !== false);
+        const cats = Array.isArray(window.AMARAS_DISH_CATEGORIES) ? window.AMARAS_DISH_CATEGORIES : [];
+        const catById = {};
+        cats.forEach(c => { catById[c.id] = c; });
         renderCategoryPills(all, lang);
 
         const filtered = activeDishCat === "all" ? all : all.filter(d => d.category === activeDishCat);
 
         if (countEl) {
-          if (lang === "ENG") countEl.textContent = filtered.length + " Armenian dishes";
-          else if (lang === "HY") countEl.textContent = "Գտնվել է " + filtered.length + " ուտեստ";
-          else countEl.textContent = "Найдено " + filtered.length + " блюд";
+          const cntTpl = {
+            RU: "Найдено " + filtered.length + " блюд",
+            ENG: filtered.length + " Armenian dishes",
+            HY: "Գտնվել է " + filtered.length + " ուտեստ",
+            FR: filtered.length + " plats arméniens",
+            DE: filtered.length + " armenische Gerichte",
+            IT: filtered.length + " piatti armeni",
+            ES: filtered.length + " platos armenios"
+          };
+          countEl.textContent = cntTpl[lang] || cntTpl.ENG;
         }
 
         grid.innerHTML = filtered.map(d => {
           const title = (lang === "HY" && d.nameHy) ? d.nameHy : (d.name || d.nameRu || "");
           const desc = d.description || "";
-          const tag = (lang === "ENG" && d.tagEn) ? d.tagEn : (lang === "HY" && d.tagHy) ? d.tagHy : (d.tag || "");
+          const catObj = catById[d.category];
+          const tag = (catObj && catObj[lang]) ? catObj[lang] : ((lang === "ENG" && d.tagEn) ? d.tagEn : (lang === "HY" && d.tagHy) ? d.tagHy : (d.tag || ""));
           const img = (Array.isArray(d.images) && d.images[0]) ? d.images[0] : "assets/armenia/card-dishes.jpg";
 
           return '<div class="amaras-cat-tour-card">' +

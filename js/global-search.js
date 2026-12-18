@@ -29,12 +29,16 @@
     { id: 'cart', url: 'cart.html', cat: { RU: 'Оплата', ENG: 'Checkout', HY: 'Վճարում' }, titles: { RU: 'Корзина и оплата 100% (Apple Pay / Google Pay)', ENG: 'Cart & 100% Online Checkout', HY: 'Զամբյուղ և 100% առցանց վճարում' }, keywords: 'корзина оплата apple pay google pay карта заказ бронь cart checkout pay' }
   ];
 
-  var QUICK_IDS = ['tours-group', 'transfers', 'hourly', 'hotels', 'apartments', 'cart'];
+  var QUICK_IDS = ['tours-group', 'transfers', 'fleet', 'hotels', 'apartments', 'cart'];
 
   var TEXT = {
     RU: { popular: 'Популярные разделы', empty: 'Ничего не найдено. Попробуйте: Севан, трансфер, отели, джип' },
     ENG: { popular: 'Popular sections', empty: 'No matches found. Try: Sevan, transfer, hotels, jeep' },
-    HY: { popular: 'Հանրաճանաչ բաժիններ', empty: 'Ոչինչ չի գտնվել: Փորձեք՝ Սևան, տրանսֆեր, հյուրանոց, ջիպ' }
+    HY: { popular: 'Հանրաճանաչ բաժիններ', empty: 'Ոչինչ չի գտնվել: Փորձեք՝ Սևան, տրանսֆեր, հյուրանոց, ջիպ' },
+    FR: { popular: 'Sections populaires', empty: 'Aucun résultat. Essayez : Sevan, transfert, hôtels, jeep' },
+    DE: { popular: 'Beliebte Bereiche', empty: 'Nichts gefunden. Versuchen Sie: Sevan, Transfer, Hotels, Jeep' },
+    IT: { popular: 'Sezioni popolari', empty: 'Nessun risultato. Prova: Sevan, transfer, hotel, jeep' },
+    ES: { popular: 'Secciones populares', empty: 'Sin resultados. Prueba: Sevan, traslado, hoteles, jeep' }
   };
 
   function getLang() {
@@ -42,7 +46,9 @@
     if (!l && typeof localStorage !== 'undefined') {
       try { l = localStorage.getItem('amaras_preferred_lang'); } catch (e) { }
     }
-    return (l === 'ENG' || l === 'HY') ? l : 'RU';
+    l = String(l || 'RU').toUpperCase();
+    if (l === 'RU' || l === 'HY' || l === 'ENG' || l === 'FR' || l === 'DE' || l === 'IT' || l === 'ES') return l;
+    return 'RU';
   }
 
   function querySearchIndex(query, lang) {
@@ -83,9 +89,10 @@
     }
 
     var heading = !q.trim() ? ('<div class="amaras-gs-label">' + esc(t.popular) + '</div>') : '';
+    var entryLang = (lang === 'RU' || lang === 'HY') ? lang : 'ENG';
     var rows = matches.map(function (it) {
-      var title = it.titles[lang] || it.titles.RU;
-      var cat = it.cat[lang] || it.cat.RU;
+      var title = it.titles[lang] || it.titles[entryLang] || it.titles.RU;
+      var cat = it.cat[lang] || it.cat[entryLang] || it.cat.RU;
       return (
         '<a class="amaras-gs-item" href="' + esc(it.url) + '">' +
           '<span class="amaras-gs-cat">' + esc(cat) + '</span>' +
