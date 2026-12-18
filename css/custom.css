@@ -19240,3 +19240,12 @@ textarea[aria-invalid="true"],
     height: 26px;
   }
 }
+
+/* 7. Ensure all 16 Hero Landmark titles fit cleanly inside the Hero card on desktop & mobile */
+.rebrand-section-hero-title-dynamic {
+  white-space: normal !important;
+  line-height: 1.15 !important;
+  font-size: clamp(18px, 2vw, 25px) !important;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
