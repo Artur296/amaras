@@ -166,7 +166,7 @@
       i18nModels: 'hr_std_models',
       i18nCap: 'hr_std_cap',
       labels: { RU: 'Стандарт', ENG: 'Standard', HY: 'Ստանդարտ' },
-      models: { RU: 'Hyundai Elantra, Kia Forte, Toyota Corolla', ENG: 'Hyundai Elantra, Kia Forte, Toyota Corolla', HY: 'Hyundai Elantra, Kia Forte, Toyota Corolla' },
+      models: { RU: 'Toyota Camry, Nissan Sentra, BYD', ENG: 'Toyota Camry, Nissan Sentra, BYD', HY: 'Toyota Camry, Nissan Sentra, BYD' },
       yerevanPrices: { 1: 12000, 2: 18000, 3: 24000, 4: 30000, 5: 36000, 6: 42000, 7: 47000, 8: 52000, 12: 68000 },
       armeniaPrices: { 1: 15000, 2: 22500, 3: 30000, 4: 37500, 5: 45000, 6: 52500, 7: 59000, 8: 65000, 12: 85000 }
     },
