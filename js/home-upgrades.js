@@ -16,7 +16,7 @@
         title: 'Арарат — символ Армении: лучшие смотровые точки и время для фото',
         cta: 'Смотреть тур в Хор Вирап →',
         body: [
-          'Гора Арарат (5137 м) — первое, что ищут глазами путешественники в Армении. Лучше всего вершины Большого и Малого Арарата видны ранним утром с 07:00 до 10:30, когда воздух над Араратской долиной максимально прозрачен.',
+          'Гора Арарат (5165 м над уровнем моря) — первое, что ищут глазами путешественники в Армении. Лучше всего вершины Большого и Малого Арарата видны ранним утром с 07:00 до 10:30, когда воздух над Араратской долиной максимально прозрачен.',
           'Точка №1 — монастырь Хор Вирап. Он расположен всего в ~30 км от подножия горы. Именно здесь получаются культовые кадры древнего монастыря на фоне заснеженного пика.',
           'Точка №2 — вершина Каскада в центре Еревана и парк Победы. В ясный день весь город лежит перед вами, а Арарат замыкает горизонт.',
           'Точка №3 — Арка Чаренца по дороге в Гарни и Гегард. Каменная арка обрамляет гору как живую картину — особенно красиво на закате и весной.'
@@ -28,7 +28,7 @@
         title: 'Mount Ararat: Best Viewpoints & Golden Hour Photo Tips',
         cta: 'View Khor Virap Tour →',
         body: [
-          'Mount Ararat (5,137 m) is the iconic silhouette of Armenia. The clearest views of both peaks appear in the early morning between 07:00 and 10:30 before valley haze builds up.',
+          'Mount Ararat (5,165 m above sea level) is the iconic silhouette of Armenia. The clearest views of both peaks appear in the early morning between 07:00 and 10:30 before valley haze builds up.',
           'Spot #1 is Khor Virap Monastery, sitting closest to the mountain in the Ararat Valley — the classic postcard view of Armenia.',
           'Spot #2 is the top of the Yerevan Cascade and Victory Park, offering a sweeping panorama of pink-tuff Yerevan framed by Ararat.',
           'Spot #3 is Charents Arch on the road to Garni Temple, where the stone arch frames the mountain like a natural canvas.'
@@ -40,7 +40,7 @@
         title: 'Արարատ՝ Հայաստանի խորհրդանիշը. լավագույն դիտակետերը',
         cta: 'Դիտել Խոր Վիրապի տուրը →',
         body: [
-          'Արարատ լեռը (5137 մ) ամենամաքուրը երևում է վաղ առավոտյան՝ 07:00–10:30-ը, երբ Արարատյան դաշտի օդը թափանցիկ է։',
+          'Արարատ լեռը (ծովի մակարդակից 5165 մ) ամենամաքուրը երևում է վաղ առավոտյան՝ 07:00–10:30-ը, երբ Արարատյան դաշտի օդը թափանցիկ է։',
           'Թիվ 1 դիտակետը Խոր Վիրապի վանքն է՝ Արարատին ամենամոտ պատմական կետը, որտեղից բացվում է լեգենդար տեսարանը։',
           'Թիվ 2-ը Երևանի Կասկադի վերին հարթակն է, իսկ թիվ 3-ը՝ Չարենցի կամարը Գառնիի ճանապարհին։'
         ]
