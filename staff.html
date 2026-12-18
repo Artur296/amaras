@@ -668,7 +668,7 @@
           orders = JSON.parse(localStorage.getItem('amaras_admin_orders') || '[]');
         } catch (e) {}
         var filtered = orders.filter(function (o) {
-          var hay = ((o.client || o.customerName || '') + ' ' + (o.phone || '') + ' ' + (o.service || o.tour || '') + ' ' + (o.id || '')).toLowerCase();
+          var hay = ((o.clientName || o.client || o.customerName || '') + ' ' + (o.clientPhone || o.phone || '') + ' ' + (o.serviceName || o.service || o.tour || '') + ' ' + (o.id || '')).toLowerCase();
           return !q || hay.indexOf(q) !== -1;
         });
         document.getElementById('stfOrderCount').textContent = 'Заявок: ' + filtered.length;
@@ -678,18 +678,20 @@
           return;
         }
         grid.innerHTML = filtered.map(function (o, idx) {
-          var phoneDigits = String(o.phone || '').replace(/\D/g, '');
+          var phoneStr = o.clientPhone || o.phone || '';
+          var totalVal = o.totalAmd ? (Number(o.totalAmd).toLocaleString('ru-RU') + ' AMD') : (o.total || '');
+          var phoneDigits = String(phoneStr).replace(/\D/g, '');
           var status = o.status || 'new';
           return (
             '<div class="stf-order-card">' +
               '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">' +
-                '<strong>' + esc(o.client || o.customerName || 'Клиент') + '</strong>' +
+                '<strong>' + esc(o.clientName || o.client || o.customerName || 'Клиент') + '</strong>' +
                 '<span class="stf-cat-badge" style="margin:0;">' + esc(o.id || '#' + (idx + 1)) + '</span>' +
               '</div>' +
               '<div class="stf-order-meta">' +
-                'Услуга: <strong style="color:#fff;">' + esc(o.service || o.tour || 'Бронирование') + '</strong><br/>' +
+                'Услуга: <strong style="color:#fff;">' + esc(o.serviceName || o.service || o.tour || 'Бронирование') + '</strong><br/>' +
                 'Дата: ' + esc(o.date || '—') + ' • Гостей: ' + esc(o.guests || '1') + '<br/>' +
-                'Телефон: ' + esc(o.phone || '—') + (o.total ? ' • Сумма: ' + esc(o.total) : '') +
+                'Телефон: ' + esc(phoneStr || '—') + (totalVal ? ' • Сумма: ' + esc(totalVal) : '') +
               '</div>' +
               '<div class="stf-order-actions">' +
                 '<select class="stf-select" style="flex:1;min-width:150px;" onchange="StaffApp.updateOrderStatus(\'' + esc(o.id || idx) + '\', this.value)">' +

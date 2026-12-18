@@ -839,9 +839,10 @@
                   <div>
                     <label class="amaras-admin-form-label" for="admPayProvider">Эквайринг</label>
                     <select id="admPayProvider" class="amaras-admin-form-select">
+                      <option value="idbank">IDBank EPG (Visa / MC / ArCa / Apple &amp; Google Pay)</option>
+                      <option value="vtb">ВТБ (МИР — скоро)</option>
                       <option value="arca">ArCa (Armenia)</option>
                       <option value="ameriabank">Ameriabank</option>
-                      <option value="idbank">IDBank / Idram</option>
                       <option value="stripe">Stripe</option>
                     </select>
                   </div>
@@ -5001,7 +5002,7 @@
       const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
       const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = (v !== false); };
       setVal('admPayEndpoint', cfg.endpointUrl);
-      setVal('admPayProvider', cfg.paymentProvider || 'arca');
+      setVal('admPayProvider', cfg.paymentProvider || 'idbank');
       setVal('admPayMerchantId', cfg.merchantId);
       setChk('admPayApple', cfg.methods && cfg.methods.apple_pay);
       setChk('admPayGoogle', cfg.methods && cfg.methods.google_pay);
@@ -5018,7 +5019,8 @@
       window.saveAmarasPaymentConfig({
         prepaymentPercent: 100,
         endpointUrl: getVal('admPayEndpoint'),
-        paymentProvider: getVal('admPayProvider') || 'arca',
+        orderStatusEndpointUrl: getVal('admPayEndpoint') ? getVal('admPayEndpoint').replace(/\/create-order$/, '/order-status') : '',
+        paymentProvider: getVal('admPayProvider') || 'idbank',
         merchantId: getVal('admPayMerchantId'),
         methods: {
           apple_pay: getChk('admPayApple'),
