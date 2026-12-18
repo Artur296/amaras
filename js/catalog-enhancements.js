@@ -973,6 +973,29 @@
     });
   }
 
+
+  function initJeepSubTabFromUrl() {
+    if (getPageType() !== 'jeep') return;
+    var params = new URLSearchParams(window.location.search || '');
+    var sub = (params.get('sub') || '').toLowerCase();
+    if (sub !== 'passes' && sub !== 'waterfalls') return;
+
+    // Highlight matching tab link
+    document.querySelectorAll('.amaras-cat-nav-tabs .amaras-cat-tab-link').forEach(function (a) {
+      var href = (a.getAttribute('href') || '').toLowerCase();
+      a.classList.toggle('is-active', href.indexOf('sub=' + sub) !== -1);
+    });
+
+    // Filter matching jeep tour cards
+    var re = sub === 'passes'
+      ? /(ущель|каньон|перевал|спитакавор|веди|аждаак|canyon|gorge|pass|spitakavor|azhdahak)/i
+      : /(водопад|вершин|арагац|кари|аждаак|3597|waterfall|peak|aragats|kari|azhdahak)/i;
+    document.querySelectorAll('.amaras-cat-tours-grid .amaras-cat-tour-card').forEach(function (card) {
+      var ok = re.test(card.textContent || '');
+      card.classList.toggle('is-qf-hidden', !ok);
+    });
+  }
+
   function init() {
     if (typeof document === 'undefined') return;
     var type = getPageType();
@@ -987,6 +1010,7 @@
     } else if (type === 'jeep' || type === 'gastro') {
       initLandmarkSearchAndChips(type);
     }
+    initJeepSubTabFromUrl();
     initPriceRangeFilter();
 
     global.addEventListener('amarasLangChanged', refreshAll);
