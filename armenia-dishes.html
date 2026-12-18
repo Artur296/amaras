@@ -483,579 +483,110 @@
       <div class="amaras-cat-grid-header">
         <div>
           <h2 class="amaras-cat-grid-title" data-i18n="arm_grid_dishes_title">Что обязательно попробовать в Армении</h2>
-          <span class="amaras-cat-grid-count" id="dishesGridCount">Найдено 12 блюд</span>
+          <span class="amaras-cat-grid-count" id="dishesGridCount">Найдено 132 блюд</span>
         </div>
       </div>
+      <div class="amaras-dishes-cat-pills" id="amarasDishesCatPills" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;"></div>
       <div class="amaras-cat-tours-grid" id="amarasDishesGrid">
-        <!-- Dynamically rendered from Admin Panel (amaras_admin_dishes) -->
+        <!-- Dynamically rendered 132 Armenian dishes across 9 categories -->
       </div>
     </div>
   </div>
+  <script src="js/dishes-catalog-132.js?v=1"></script>
   <script>
     (function () {
-      const DISHES_CATALOG_VERSION = 'v2_22';
-      const DEFAULT_DISHES_CATALOG = [
-        {
-                "id": "dish-khorovats",
-                "name": "Хоровац",
-                "nameEn": "Khorovats",
-                "nameHy": "Խորոված",
-                "tag": "Мясо и рыба",
-                "tagEn": "Meat & Fish",
-                "tagHy": "Միս և ձուկ",
-                "region": "По всей Армении",
-                "regionEn": "Across Armenia",
-                "regionHy": "Ամբողջ Հայաստանով",
-                "feature": "Готовится на углях, часто подаётся с запечёнными овощами и лавашом",
-                "featureEn": "Charcoal-grilled over embers, often served with roasted vegetables and lavash",
-                "featureHy": "Պատրաստվում է կրակի վրա, հաճախ մատուցվում է խորոված բանջարեղենով և լավաշով",
-                "description": "Армянский шашлык на углях из свинины, баранины, говядины или птицы, часто с запечёнными овощами.",
-                "descriptionEn": "Armenian charcoal-grilled barbecue made with pork, lamb, beef, or poultry, often accompanied by grilled vegetables.",
-                "descriptionHy": "Հայկական խորոված կրակի վրա՝ խոզի, գառան, տավարի կամ թռչնի մսից, հաճախ՝ խորոված բանջարեղենով։",
-                "images": [
-                        "assets/armenia/dish-khorovats.jpg"
-                ],
-                "active": true
-        },
-        {
-                "id": "dish-dolma",
-                "name": "Толма (долма)",
-                "nameEn": "Tolma (Dolma)",
-                "nameHy": "Տոլմա",
-                "tag": "Мясо и рыба",
-                "tagEn": "Meat & Fish",
-                "tagHy": "Միս և ձուկ",
-                "region": "По всей Армении",
-                "regionEn": "Across Armenia",
-                "regionHy": "Ամբողջ Հայաստանով",
-                "feature": "Классическая с мясом или постная (пасуц толма) с крупами и бобовыми",
-                "featureEn": "Classic minced meat version or Lenten pasuts tolma with grains and legumes",
-                "featureHy": "Դասական մսով կամ պասուց տոլմա՝ հատիկեղենով և ընդեղենով",
-                "description": "Начинка из рубленого мяса и риса в виноградных или капустных листьях; бывает и постной (пасуц толма) с крупами и бобовыми.",
-                "descriptionEn": "Minced meat and rice wrapped in grape or cabbage leaves; also prepared as Lenten pasuts tolma with grains and beans.",
-                "descriptionHy": "Աղացած մսով և բրնձով լցոն՝ խաղողի կամ կաղամբի տերևների մեջ. լինում է նաև պասուց տոլմա՝ ձավարեղենով և լոբազգիներով։",
-                "images": [
-                        "assets/armenia/dish-dolma.jpg"
-                ],
-                "active": true
-        },
-        {
-                "id": "dish-kufta",
-                "name": "Кюфта",
-                "nameEn": "Kufta",
-                "nameHy": "Քյուֆթա",
-                "tag": "Мясо и рыба",
-                "tagEn": "Meat & Fish",
-                "tagHy": "Միս և ձուկ",
-                "region": "Эчмиадзин и Гавар",
-                "regionEn": "Ejmiatsin & Gavar",
-                "regionHy": "Էջմիածին և Գավառ",
-                "feature": "Особо отбитый нежный фарш, отваренный в бульоне",
-                "featureEn": "Finely hand-beaten tender meat poached gently in broth",
-                "featureHy": "Հատուկ ծեծված նուրբ մսային զանգված՝ եփված արգանակի մեջ",
-                "description": "Нежные фрикадельки или крупные шары из особо отбитого мясного фарша, отваренные в бульоне.",
-                "descriptionEn": "Tender meatballs or large spheres made from specially beaten minced meat, simmered in broth.",
-                "descriptionHy": "Հատուկ ծեծված մսի խճողակից պատրաստված նուրբ գնդիկներ կամ մեծ գնդեր՝ եփված արգանակում։",
-                "images": [
-                        "assets/armenia/dish-kufta.jpg"
-                ],
-                "active": true
-        },
-        {
-                "id": "dish-khashlama",
-                "name": "Хашлама",
-                "nameEn": "Khashlama",
-                "nameHy": "Խաշլամա",
-                "tag": "Мясо и рыба",
-                "tagEn": "Meat & Fish",
-                "tagHy": "Միս և ձուկ",
-                "region": "По всей Армении",
-                "regionEn": "Across Armenia",
-                "regionHy": "Ամբողջ Հայաստանով",
-                "feature": "Томлёное мясо с картофелем, перцем, томатами и свежей зеленью",
-                "featureEn": "Slow-simmered meat with potatoes, peppers, tomatoes, and fresh herbs",
-                "featureHy": "Դանդաղ եփված միս՝ կարտոֆիլով, պղպեղով, լոլիկով և թարմ կանաչիով",
-                "description": "Сытное тушёное мясо с овощами и зеленью.",
-                "descriptionEn": "Hearty slow-braised meat dish cooked with vegetables and aromatic herbs.",
-                "descriptionHy": "Հագեցնող շոգեխաշած միս՝ բանջարեղենով և կանաչեղենով։",
-                "images": [
-                        "assets/armenia/dish-khashlama.jpg"
-                ],
-                "active": true
-        },
-        {
-                "id": "dish-tjvjik",
-                "name": "Тжвжик",
-                "nameEn": "Tjvjik",
-                "nameHy": "Տժվժիկ",
-                "tag": "Мясо и рыба",
-                "tagEn": "Meat & Fish",
-                "tagHy": "Միս և ձուկ",
-                "region": "Ереван и регионы",
-                "regionEn": "Yerevan & Regions",
-                "regionHy": "Երևան և մարզեր",
-                "feature": "Обжаренные на сковороде субпродукты с луком и томатами",
-                "featureEn": "Pan-fried offal sautéed with onions, tomatoes, and spices",
-                "featureHy": "Թավայում տապակված ենթամթերք՝ սոխով, լոլիկով և համեմունքներով",
-                "description": "Обжаренные с луком, специями и томатами субпродукты (обычно говяжья печень, сердце и лёгкие).",
-                "descriptionEn": "Sautéed offal (traditionally beef liver, heart, and lungs) cooked with onions, spices, and tomatoes.",
-                "descriptionHy": "Սոխով, համեմունքներով և լոլիկով տապակված ենթամթերք (սովորաբար՝ տավարի լյարդ, սիրտ և թոք)։",
-                "images": [
-                        "assets/armenia/dish-tjvjik.jpg"
-                ],
-                "active": true
-        },
-        {
-                "id": "dish-harissa",
-                "name": "Ариса (хариса)",
-                "nameEn": "Harissa (Arisa)",
-                "nameHy": "Հարիսա",
-                "tag": "Мясо и рыба",
-                "tagEn": "Meat & Fish",
-                "tagHy": "Միս և ձուկ",
-                "region": "По всей Армении",
-                "regionEn": "Across Armenia",
-                "regionHy": "Ամբողջ Հայաստանով",
-                "feature": "Длительное томление цельной пшеницы с мясом и сливочным маслом",
-                "featureEn": "Long-simmered wheat and meat porridge topped with melted butter",
-                "featureHy": "Երկար եփված ցորեն և միս՝ մատուցված հալած կարագով",
-                "description": "Густая каша из пшеницы и разваренного мяса (чаще курицы или говядины).",
-                "descriptionEn": "Thick, velvety porridge made from cracked wheat and slow-cooked chicken or beef.",
-                "descriptionHy": "Ցորենից և երկար եփված մսից (հիմնականում՝ հավի կամ տավարի) պատրաստված խիտ շիլա։",
-                "images": [
-                        "assets/armenia/dish-harissa.jpg"
-                ],
-                "active": true
-        },
-        {
-                "id": "dish-basturma",
-                "name": "Бастурма и суджух",
-                "nameEn": "Basturma & Sujukh",
-                "nameHy": "Բաստուրմա և սուջուխ",
-                "tag": "Мясо и рыба",
-                "tagEn": "Meat & Fish",
-                "tagHy": "Միս և ձուկ",
-                "region": "По всей Армении",
-                "regionEn": "Across Armenia",
-                "regionHy": "Ամբողջ Հայաստանով",
-                "feature": "Тонкая нарезка в корочке из чамана и острых специй",
-                "featureEn": "Thinly sliced cured meats coated in fenugreek and aromatic spices",
-                "featureHy": "Բարակ կտրատված ապխտած միս՝ չամանով և կծու համեմունքներով",
-                "description": "Пряное вяленое мясо и острая сыровяленая колбаса со специями.",
-                "descriptionEn": "Spiced air-cured beef (basturma) and savory dry-cured sausage (sujukh).",
-                "descriptionHy": "Համեմված ապխտած միս և կծու հում ապխտած երշիկ՝ համեմունքներով։",
-                "images": [
-                        "assets/armenia/dish-basturma.jpg"
-                ],
-                "active": true
-        },
-        {
-                "id": "dish-ishkhan",
-                "name": "Ишхан",
-                "nameEn": "Ishkhan (Sevan Trout)",
-                "nameHy": "Իշխան",
-                "tag": "Мясо и рыба",
-                "tagEn": "Meat & Fish",
-                "tagHy": "Միս և ձուկ",
-                "region": "Озеро Севан",
-                "regionEn": "Lake Sevan",
-                "regionHy": "Սևանա լիճ",
-                "feature": "Запечённая, жареная на углях или фаршированная севанская форель",
-                "featureEn": "Baked, charcoal-grilled, or stuffed Lake Sevan trout",
-                "featureHy": "Ջեռոցում թխված, կրակի վրա խորոված կամ լցոնված Սևանի իշխան",
-                "description": "Севанская форель, которую запекают, жарят на углях или фаршируют.",
-                "descriptionEn": "Lake Sevan trout prepared baked, grilled over embers, or stuffed with herbs.",
-                "descriptionHy": "Սևանի իշխան ձուկ, որը թխում են, խորովում են կրակի վրա կամ լցոնում։",
-                "images": [
-                        "assets/armenia/dish-ishkhan.jpg"
-                ],
-                "active": true
-        },
-        {
-                "id": "dish-spas",
-                "name": "Спас",
-                "nameEn": "Spas",
-                "nameHy": "Սպաս",
-                "tag": "Супы и горячие каши",
-                "tagEn": "Soups & Hot Dishes",
-                "tagHy": "Ապուրներ և տաք ուտեստներ",
-                "region": "По всей Армении",
-                "regionEn": "Across Armenia",
-                "regionHy": "Ամբողջ Հայաստանով",
-                "feature": "Подаётся как горячим, так и освежающим холодным со свежей кинзой",
-                "featureEn": "Served warm or chilled with fresh cilantro and wheat berries",
-                "featureHy": "Մատուցվում է թե տաք, թե սառը՝ թարմ համեմով",
-                "description": "Тёплый или холодный суп на основе мацуна с крупой, зеленью и яйцом.",
-                "descriptionEn": "Warm or chilled yogurt-based soup made with matsun, hulled wheat, herbs, and egg.",
-                "descriptionHy": "Մածունի հիմքով տաք կամ սառը ապուր՝ ձավարով, կանաչիով և ձվով։",
-                "images": [
-                        "assets/armenia/dish-spas.jpg"
-                ],
-                "active": true
-        },
-        {
-                "id": "dish-bozbash",
-                "name": "Бозбаш",
-                "nameEn": "Bozbash",
-                "nameHy": "Բոզբաշ",
-                "tag": "Супы и горячие каши",
-                "tagEn": "Soups & Hot Dishes",
-                "tagHy": "Ապուրներ և տաք ուտեստներ",
-                "region": "По всей Армении",
-                "regionEn": "Across Armenia",
-                "regionHy": "Ամբողջ Հայաստանով",
-                "feature": "Богатый бульон с нутом, овощами, алычой или каштанами",
-                "featureEn": "Rich broth with chickpeas, vegetables, cherry plums, or chestnuts",
-                "featureHy": "Հարուստ արգանակ՝ սիսեռով, բանջարեղենով, ալուչայով կամ շագանակով",
-                "description": "Наваристый суп с мясом, овощами, нутом или фруктами (например, алычой или каштанами).",
-                "descriptionEn": "Rich, hearty soup with meat, vegetables, chickpeas, and fruit such as sour plums or chestnuts.",
-                "descriptionHy": "Հագեցած ապուր՝ մսով, բանջարեղենով, սիսեռով կամ մրգերով (ալուչայով կամ շագանակով)։",
-                "images": [
-                        "assets/armenia/dish-bozbash.jpg"
-                ],
-                "active": true
-        },
-        {
-                "id": "dish-kololak",
-                "name": "Кололак",
-                "nameEn": "Kololak",
-                "nameHy": "Կոլոլակ",
-                "tag": "Супы и горячие каши",
-                "tagEn": "Soups & Hot Dishes",
-                "tagHy": "Ապուրներ և տաք ուտեստներ",
-                "region": "По всей Армении",
-                "regionEn": "Across Armenia",
-                "regionHy": "Ամբողջ Հայաստանով",
-                "feature": "Лёгкий мясной бульон с нежными фрикадельками, рисом и тархуном",
-                "featureEn": "Savory meat broth with tender meatballs, rice, and herbs",
-                "featureHy": "Մսի արգանակ՝ նուրբ մսագնդիկներով, բրնձով և կանաչիով",
-                "description": "Суп на мясном бульоне с небольшими фрикадельками, рисом или крупой.",
-                "descriptionEn": "Traditional meat-broth soup featuring delicate meatballs with rice or grains.",
-                "descriptionHy": "Մսի արգանակի վրա պատրաստված ապուր՝ փոքր մսագնդիկներով, բրնձով կամ ձավարով։",
-                "images": [
-                        "assets/armenia/dish-kololak.jpg"
-                ],
-                "active": true
-        },
-        {
-                "id": "dish-khash",
-                "name": "Хаш",
-                "nameEn": "Khash",
-                "nameHy": "Խաշ",
-                "tag": "Супы и горячие каши",
-                "tagEn": "Soups & Hot Dishes",
-                "tagHy": "Ապուրներ և տաք ուտեստներ",
-                "region": "Зимняя традиция по всей Армении",
-                "regionEn": "Winter tradition across Armenia",
-                "regionHy": "Ձմեռային ավանդույթ ամբողջ Հայաստանում",
-                "feature": "Утренняя подача с сухим лавашем, тёртым чесноком, редькой и зеленью",
-                "featureEn": "Served early morning with crispy dry lavash, crushed garlic, radish, and greens",
-                "featureHy": "Մատուցվում է վաղ առավոտյան՝ չոր լավաշով, սխտորով, բողկով և կանաչիով",
-                "description": "Традиционный зимний наваристый суп из говяжьих ног, который едят рано утром с чесноком, редькой, зеленью и сухим лавашем.",
-                "descriptionEn": "Traditional rich winter soup made from beef trotters, eaten early in the morning with garlic, radish, greens, and dry lavash.",
-                "descriptionHy": "Ավանդական ձմեռային խիտ ապուր տավարի տոտիկներից, որն ուտում են վաղ առավոտյան՝ սխտորով, բողկով, կանաչիով և չոր լավաշով։",
-                "images": [
-                        "assets/armenia/dish-khash.jpg"
-                ],
-                "active": true
-        },
-        {
-                "id": "dish-lavash",
-                "name": "Лаваш",
-                "nameEn": "Lavash",
-                "nameHy": "Լավաշ",
-                "tag": "Выпечка, лепёшки и закуски",
-                "tagEn": "Bakery & Appetizers",
-                "tagHy": "Թխվածքներ և խորտիկներ",
-                "region": "Гарни и регионы",
-                "regionEn": "Garni & Regions",
-                "regionHy": "Գառնի և մարզեր",
-                "feature": "Традиционная выпечка в глиняном тонире, наследие ЮНЕСКО",
-                "featureEn": "Baked on clay walls of an underground tonir oven, UNESCO heritage",
-                "featureHy": "Թխվում է կավե թոնրում, ընդգրկված է ՅՈՒՆԵՍԿՕ-ի ցանկում",
-                "description": "Тонкий мягкий хлеб, выпеченный в тонире.",
-                "descriptionEn": "Thin, soft traditional flatbread baked inside an underground clay tonir.",
-                "descriptionHy": "Թոնրում թխված բարակ, փափուկ ավանդական հաց։",
-                "images": [
-                        "assets/armenia/dish-lavash.jpg"
-                ],
-                "active": true
-        },
-        {
-                "id": "dish-zhengyalov",
-                "name": "Женгялов хац",
-                "nameEn": "Zhengyalov Hats",
-                "nameHy": "Ժենգյալով հաց",
-                "tag": "Выпечка, лепёшки и закуски",
-                "tagEn": "Bakery & Appetizers",
-                "tagHy": "Թխվածքներ և խորտիկներ",
-                "region": "Сюник и регионы",
-                "regionEn": "Syunik & Regions",
-                "regionHy": "Սյունիք և մարզեր",
-                "feature": "До 20 видов мелко нарезанной зелени в тонком тесте на садже",
-                "featureEn": "Filled with up to 20 types of finely chopped wild and garden herbs",
-                "featureHy": "Մինչև 20 տեսակի մանր կտրատված կանաչի՝ բարակ խմորի մեջ",
-                "description": "Тонкая лепёшка с щедрой начинкой из мелко нарезанной дикой и садовой зелени.",
-                "descriptionEn": "Thin flatbread generously stuffed with finely chopped wild and garden herbs.",
-                "descriptionHy": "Բարակ հաց՝ վայրի և այգու մանր կտրատված կանաչիների առատ լցոնով։",
-                "images": [
-                        "assets/armenia/dish-zhengyalov.jpg"
-                ],
-                "active": true
-        },
-        {
-                "id": "dish-lahmajun",
-                "name": "Ламаджо (лахмаджун)",
-                "nameEn": "Lahmajun",
-                "nameHy": "Լահմաջո",
-                "tag": "Выпечка, лепёшки и закуски",
-                "tagEn": "Bakery & Appetizers",
-                "tagHy": "Թխվածքներ և խորտիկներ",
-                "region": "Ереван и Гюмри",
-                "regionEn": "Yerevan & Gyumri",
-                "regionHy": "Երևան և Գյումրի",
-                "feature": "Хрустящее тонкое тесто, подаётся со свежим лимоном и таном",
-                "featureEn": "Crispy thin crust served with fresh lemon wedges and tan drink",
-                "featureHy": "Բարակ խրթխրթան խմոր՝ մատուցված թարմ կիտրոնով և թանով",
-                "description": "Тонкое тесто с начинкой из рубленого мяса, томатов и зелени.",
-                "descriptionEn": "Thin flatbread topped with seasoned minced meat, tomatoes, and fresh herbs.",
-                "descriptionHy": "Բարակ խմոր՝ աղացած մսի, լոլիկի և կանաչու լցոնով։",
-                "images": [
-                        "assets/armenia/dish-lahmajun.jpg"
-                ],
-                "active": true
-        },
-        {
-                "id": "dish-brtuch",
-                "name": "Бртуч",
-                "nameEn": "Brtuch",
-                "nameHy": "Բրդուճ",
-                "tag": "Выпечка, лепёшки и закуски",
-                "tagEn": "Bakery & Appetizers",
-                "tagHy": "Թխվածքներ և խորտիկներ",
-                "region": "По всей Армении",
-                "regionEn": "Across Armenia",
-                "regionHy": "Ամբողջ Հայաստանով",
-                "feature": "Свежий лаваш с рассольным сыром, тархуном, овощами или мясом",
-                "featureEn": "Fresh lavash rolled with Armenian cheese, herbs, vegetables, or meat",
-                "featureHy": "Թարմ լավաշ՝ պանրով, կանաչիով, բանջարեղենով կամ մսով",
-                "description": "Рулет из лаваша с сыром, зеленью, овощами или мясом.",
-                "descriptionEn": "Traditional lavash wrap rolled with cheese, fresh herbs, vegetables, or meat.",
-                "descriptionHy": "Լավաշով փաթաթված ռուլետ՝ պանրով, կանաչիով, բանջարեղենով կամ մսով։",
-                "images": [
-                        "assets/armenia/dish-brtuch.jpg"
-                ],
-                "active": true
-        },
-        {
-                "id": "dish-manti",
-                "name": "Манты",
-                "nameEn": "Armenian Manti",
-                "nameHy": "Հայկական մանթի",
-                "tag": "Выпечка, лепёшки и закуски",
-                "tagEn": "Bakery & Appetizers",
-                "tagHy": "Թխվածքներ և խորտիկներ",
-                "region": "Ереван и Гюмри",
-                "regionEn": "Yerevan & Gyumri",
-                "regionHy": "Երևան և Գյումրի",
-                "feature": "Запечённые лодочки из теста, подаются с мацуном и чесноком",
-                "featureEn": "Oven-baked meat-filled pastry boats topped with garlic yogurt",
-                "featureHy": "Ջեռոցում թխված մանր նավակներ՝ մածունով և սխտորով",
-                "description": "Крошечные конвертики или лодочки из теста с мясным фаршем, которые запекают и подают с мацуном и чесноком.",
-                "descriptionEn": "Tiny open-topped pastry boats filled with spiced minced meat, baked crisp and served with garlic matsun.",
-                "descriptionHy": "Մսի խճողակով փոքրիկ խմորե նավակներ, որոնք թխվում են և մատուցվում մածունով ու սխտորով։",
-                "images": [
-                        "assets/armenia/dish-manti.jpg"
-                ],
-                "active": true
-        },
-        {
-                "id": "dish-ghapama",
-                "name": "Гапама",
-                "nameEn": "Ghapama",
-                "nameHy": "Ղափամա",
-                "tag": "Выпечка, лепёшки и закуски",
-                "tagEn": "Bakery & Appetizers",
-                "tagHy": "Թխվածքներ և խորտիկներ",
-                "region": "По всей Армении",
-                "regionEn": "Across Armenia",
-                "regionHy": "Ամբողջ Հայաստանով",
-                "feature": "Запечённая целиком тыква с рисом, сухофруктами, орехами и мёдом",
-                "featureEn": "Whole baked pumpkin stuffed with rice, dried fruits, walnuts, and honey",
-                "featureHy": "Ամբողջությամբ թխված դդում՝ բրնձով, չրերով, ընկույզով և մեղրով",
-                "description": "Праздничное блюдо из тыквы, фаршированной рисом, сухофруктами, орехами и мёдом, запечённой целиком.",
-                "descriptionEn": "Festive whole-baked pumpkin stuffed with sweet rice, dried fruits, nuts, and honey.",
-                "descriptionHy": "Տոնական ուտեստ՝ բրնձով, չրերով, ընկույզով և մեղրով լցոնված ու ամբողջությամբ թխված դդումից։",
-                "images": [
-                        "assets/armenia/dish-ghapama.jpg"
-                ],
-                "active": true
-        },
-        {
-                "id": "dish-gata",
-                "name": "Гата",
-                "nameEn": "Gata",
-                "nameHy": "Գաթա",
-                "tag": "Десерты и сладости",
-                "tagEn": "Desserts & Sweets",
-                "tagHy": "Աղանդեր և քաղցրավենիք",
-                "region": "Гарни и Гегард",
-                "regionEn": "Garni & Geghard",
-                "regionHy": "Գառնի և Գեղարդ",
-                "feature": "Рассыпчатая масляно-мучная начинка хориз и золотистая корочка",
-                "featureEn": "Flaky pastry filled with sweet butter-flour khoriz crumb",
-                "featureHy": "Փխրուն կարագով ու ալյուրով խորիզ և ոսկեգույն կեղև",
-                "description": "Сдобная выпечка с рассыпчатой масляно-мучной крошкой (хориз) внутри.",
-                "descriptionEn": "Rich traditional pastry filled with sweet, crumbly butter-and-flour khoriz.",
-                "descriptionHy": "Անուշաբույր թխվածք՝ ներսում փխրուն կարագաալրային խորիզով։",
-                "images": [
-                        "assets/armenia/dish-gata.jpg"
-                ],
-                "active": true
-        },
-        {
-                "id": "dish-nazuk",
-                "name": "Назук",
-                "nameEn": "Nazuk",
-                "nameHy": "Նազուկ",
-                "tag": "Десерты и сладости",
-                "tagEn": "Desserts & Sweets",
-                "tagHy": "Աղանդեր և քաղցրավենիք",
-                "region": "Ереван и регионы",
-                "regionEn": "Yerevan & Regions",
-                "regionHy": "Երևան և մարզեր",
-                "feature": "Ароматный слоёный рулет с корицей, кардамоном и орехами",
-                "featureEn": "Fragrant sweet roll with spiced butter-crumb filling and walnuts",
-                "featureHy": "Համեմունքներով և ընկույզով անուշաբույր քաղցր գլանափաթեթ",
-                "description": "Ароматный сладкий рулет или лепёшка с пряной начинкой.",
-                "descriptionEn": "Aromatic sweet rolled pastry or flatbread layered with spiced filling.",
-                "descriptionHy": "Համեմված քաղցր լցոնով անուշաբույր ռուլետ կամ բլիթ։",
-                "images": [
-                        "assets/armenia/dish-nazuk.jpg"
-                ],
-                "active": true
-        },
-        {
-                "id": "dish-alani",
-                "name": "Алани",
-                "nameEn": "Alani",
-                "nameHy": "Ալանի",
-                "tag": "Десерты и сладости",
-                "tagEn": "Desserts & Sweets",
-                "tagHy": "Աղանդեր և քաղցրավենիք",
-                "region": "Араратская долина и Мегри",
-                "regionEn": "Ararat Valley & Meghri",
-                "regionHy": "Արարատյան դաշտ և Մեղրի",
-                "feature": "Вяленые персики или абрикосы с начинкой из грецкого ореха и корицы",
-                "featureEn": "Sun-dried peaches or apricots stuffed with crushed walnuts, sugar, and spices",
-                "featureHy": "Չորացրած դեղձ կամ ծիրան՝ լցոնված ընկույզով, շաքարով և դարչինով",
-                "description": "Сушёные персики или абрикосы, фаршированные измельчёнными орехами с сахаром и специями.",
-                "descriptionEn": "Sun-dried peaches or apricots stuffed with crushed walnuts, sugar, and warm spices.",
-                "descriptionHy": "Չորացրած դեղձեր կամ ծիրաններ՝ լցոնված մանրացված ընկույզով, շաքարով և համեմունքներով։",
-                "images": [
-                        "assets/armenia/dish-alani.jpg"
-                ],
-                "active": true
-        },
-        {
-                "id": "dish-sujukh",
-                "name": "Сладкий суджух",
-                "nameEn": "Sweet Sujukh",
-                "nameHy": "Քաղցր սուջուխ",
-                "tag": "Десерты и сладости",
-                "tagEn": "Desserts & Sweets",
-                "tagHy": "Աղանդեր և քաղցրավենիք",
-                "region": "Аштарак и Вайоц Дзор",
-                "regionEn": "Ashtarak & Vayots Dzor",
-                "regionHy": "Աշտարակ և Վայոց Ձոր",
-                "feature": "Натуральный загущённый виноградный сок (дошаб) с цельными орехами",
-                "featureEn": "Whole walnuts threaded on a string and dipped in thickened grape juice",
-                "featureHy": "Թելի վրա շարված ընկույզներ՝ խտացված խաղողի հյութի մեջ",
-                "description": "Грецкие орехи на нитке в загущённом виноградном соке.",
-                "descriptionEn": "Threaded walnuts coated in thickened, spiced grape juice.",
-                "descriptionHy": "Թելի վրա շարված ընկույզներ՝ խտացված խաղողի հյութի շերտով։",
-                "images": [
-                        "assets/armenia/dish-sujukh.jpg"
-                ],
-                "active": true
-        }
-];
+      const DISHES_CATALOG_VERSION = "v3_132";
+      let activeDishCat = "all";
 
       function getDishesList() {
+        const base = Array.isArray(window.AMARAS_DISHES_132) ? window.AMARAS_DISHES_132 : [];
         try {
-          const ver = localStorage.getItem('amaras_admin_dishes_ver');
-          const raw = localStorage.getItem('amaras_admin_dishes');
+          const ver = localStorage.getItem("amaras_admin_dishes_ver");
+          const raw = localStorage.getItem("amaras_admin_dishes");
           if (ver === DISHES_CATALOG_VERSION && raw) {
             const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length > 0) {
-              return parsed;
-            }
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
           }
-          localStorage.setItem('amaras_admin_dishes', JSON.stringify(DEFAULT_DISHES_CATALOG));
-          localStorage.setItem('amaras_admin_dishes_ver', DISHES_CATALOG_VERSION);
+          if (base.length) {
+            localStorage.setItem("amaras_admin_dishes", JSON.stringify(base));
+            localStorage.setItem("amaras_admin_dishes_ver", DISHES_CATALOG_VERSION);
+          }
         } catch (e) {}
-        return DEFAULT_DISHES_CATALOG;
+        return base;
+      }
+
+      function renderCategoryPills(all, lang) {
+        const bar = document.getElementById("amarasDishesCatPills");
+        if (!bar) return;
+        const cats = Array.isArray(window.AMARAS_DISH_CATEGORIES) ? window.AMARAS_DISH_CATEGORIES : [];
+        const allLbl = lang === "ENG" ? "All" : (lang === "HY" ? "Բոլորը" : "Все");
+        const counts = {};
+        all.forEach(d => { const c = d.category || "other"; counts[c] = (counts[c] || 0) + 1; });
+        const pills = [{ id: "all", label: allLbl + " (" + all.length + ")" }].concat(
+          cats.map(c => {
+            const lbl = lang === "ENG" ? c.ENG : (lang === "HY" ? c.HY : c.RU);
+            return { id: c.id, label: lbl + " (" + (counts[c.id] || 0) + ")" };
+          })
+        );
+        bar.innerHTML = pills.map(p => {
+          const act = p.id === activeDishCat ? " is-active" : "";
+          return '<button type="button" class="amaras-winter-pill' + act + '" data-dcat="' + p.id + '">' + p.label + '</button>';
+        }).join("");
+        bar.querySelectorAll("[data-dcat]").forEach(btn => {
+          btn.addEventListener("click", function () {
+            activeDishCat = btn.getAttribute("data-dcat") || "all";
+            renderDishesPage();
+          });
+        });
       }
 
       function renderDishesPage() {
-        const grid = document.getElementById('amarasDishesGrid');
-        const countEl = document.getElementById('dishesGridCount');
+        const grid = document.getElementById("amarasDishesGrid");
+        const countEl = document.getElementById("dishesGridCount");
         if (!grid) return;
 
-        const lang = (window.currentLang || localStorage.getItem('amaras_preferred_lang') || 'RU').toUpperCase();
+        const lang = (window.currentLang || localStorage.getItem("amaras_preferred_lang") || "RU").toUpperCase();
         const all = getDishesList().filter(d => d.active !== false);
+        renderCategoryPills(all, lang);
+
+        const filtered = activeDishCat === "all" ? all : all.filter(d => d.category === activeDishCat);
 
         if (countEl) {
-          if (lang === 'ENG') countEl.textContent = all.length + ' Armenian dishes';
-          else if (lang === 'HY') countEl.textContent = 'Գտնվել է ' + all.length + ' ուտեստ';
-          else countEl.textContent = 'Найдено ' + all.length + ' блюд';
+          if (lang === "ENG") countEl.textContent = filtered.length + " Armenian dishes";
+          else if (lang === "HY") countEl.textContent = "Գտնվել է " + filtered.length + " ուտեստ";
+          else countEl.textContent = "Найдено " + filtered.length + " блюд";
         }
 
-        grid.innerHTML = all.map(d => {
-          const title = (lang === 'ENG' && d.nameEn) ? d.nameEn : (lang === 'HY' && d.nameHy) ? d.nameHy : (d.name || '');
-          const desc = (lang === 'ENG' && d.descriptionEn) ? d.descriptionEn : (lang === 'HY' && d.descriptionHy) ? d.descriptionHy : (d.description || '');
-          const region = (lang === 'ENG' && d.regionEn) ? d.regionEn : (lang === 'HY' && d.regionHy) ? d.regionHy : (d.region || '');
-          const feat = (lang === 'ENG' && d.featureEn) ? d.featureEn : (lang === 'HY' && d.featureHy) ? d.featureHy : (d.feature || '');
-          const tag = (lang === 'ENG' && d.tagEn) ? d.tagEn : (lang === 'HY' && d.tagHy) ? d.tagHy : (d.tag || '');
-          const img = (Array.isArray(d.images) && d.images[0]) ? d.images[0] : 'assets/armenia/card-dishes.jpg';
+        grid.innerHTML = filtered.map(d => {
+          const title = (lang === "HY" && d.nameHy) ? d.nameHy : (d.name || d.nameRu || "");
+          const desc = d.description || "";
+          const tag = (lang === "ENG" && d.tagEn) ? d.tagEn : (lang === "HY" && d.tagHy) ? d.tagHy : (d.tag || "");
+          const img = (Array.isArray(d.images) && d.images[0]) ? d.images[0] : "assets/armenia/card-dishes.jpg";
 
-          return `
-            <div class="amaras-cat-tour-card">
-              <div class="amaras-cat-card-thumb">
-                <img src="${img}" alt="${title.replace(/"/g, '&quot;')}" class="amaras-cat-card-img" loading="lazy" width="600" height="400" decoding="async" />
-                ${tag ? '<span class="amaras-cat-card-badge">' + tag + '</span>' : ''}
-              </div>
-              <div class="amaras-cat-card-body">
-                <h3 class="amaras-cat-card-title">${title}</h3>
-                <p class="amaras-cat-card-desc">${desc}</p>
-                ${region ? `
-                <div class="amaras-cat-card-route">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                  <span>${region}</span>
-                </div>` : ''}
-                ${feat ? `
-                <ul class="amaras-cat-card-features">
-                  <li>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#586EFF" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span>${feat}</span>
-                  </li>
-                </ul>` : ''}
-              </div>
-            </div>
-          `;
-        }).join('');
+          return '<div class="amaras-cat-tour-card">' +
+            '<div class="amaras-cat-card-thumb">' +
+              '<img src="' + img + '" alt="' + title.replace(/"/g, "&quot;") + '" class="amaras-cat-card-img" loading="lazy" width="600" height="400" decoding="async" />' +
+              (tag ? '<span class="amaras-cat-card-badge">' + tag + '</span>' : '') +
+            '</div>' +
+            '<div class="amaras-cat-card-body">' +
+              '<h3 class="amaras-cat-card-title">' + title + '</h3>' +
+              '<p class="amaras-cat-card-desc">' + desc + '</p>' +
+            '</div>' +
+          '</div>';
+        }).join("");
       }
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', renderDishesPage);
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", renderDishesPage);
       } else {
         renderDishesPage();
       }
-      window.addEventListener('storage', function (e) {
-        if (e.key === 'amaras_admin_dishes') renderDishesPage();
+      window.addEventListener("storage", function (e) {
+        if (e.key === "amaras_admin_dishes") renderDishesPage();
       });
-      document.addEventListener('click', function (e) {
-        if (e.target.closest('.amaras-lang-btn, .amaras-mobile-lang-item, .amaras-drawer-lang-tab')) {
+      window.addEventListener("amarasLangChanged", function () { setTimeout(renderDishesPage, 40); });
+      document.addEventListener("click", function (e) {
+        if (e.target.closest(".amaras-lang-btn, .amaras-mobile-lang-item, .amaras-drawer-lang-tab")) {
           setTimeout(renderDishesPage, 40);
         }
       });
