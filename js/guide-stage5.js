@@ -205,7 +205,7 @@
       return { href: ATTRACTION_LINKS[idx] || 'tours-group.html', label: t.ctaTour };
     }
     if (page === 'armenia-dishes.html') {
-      return { href: 'tours-gastro.html', label: t.ctaGastro };
+      return null;
     }
     if (page === 'armenia-cafes.html') {
       return { href: 'tours-gastro.html', label: t.ctaCafe };
