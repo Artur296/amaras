@@ -125,7 +125,7 @@
       },
       {
         id: 'promos',
-        label: 'Промокоды и тарифы',
+        label: 'Промокоды',
         icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>'
       },
       {
@@ -206,7 +206,7 @@
       '</div>' +
       '<div class="amaras-admin-card" style="padding:20px;">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">' +
-          '<h3 style="margin:0;color:#FFF;font-size:16px;">Тарифы почасовой аренды (AMD)</h3>' +
+          '<h3 style="margin:0;color:#FFF;font-size:16px;display:none;">Тарифы почасовой аренды (AMD)</h3>' +
           '<button type="button" class="amaras-admin-btn-lime" onclick="AmarasAdminCMS.saveHourlyTariffs()">Сохранить тарифы</button>' +
         '</div>' +
         '<div id="cmsHourlyEditor" style="overflow-x:auto;"></div>' +

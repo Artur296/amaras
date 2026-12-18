@@ -158,7 +158,6 @@
 <div class="amaras-nav-dropdown-menu">
 <a class="amaras-dropdown-item is-active" data-i18n="nav_fleet" href="fleet.html">Наш автопарк</a>
 <a class="amaras-dropdown-item" data-i18n="nav_transfers" href="transfers.html">Трансферы</a>
-<a class="amaras-dropdown-item" href="transfers.html#hourly" data-i18n="nav_hourly">Почасовая аренда</a>
 </div>
 </div>
 <a class="amaras-nav-link" data-i18n="nav_guests" href="index.html#reviews">Гости</a>
@@ -380,7 +379,6 @@
 <div class="amaras-mobile-submenu">
 <a class="amaras-mobile-sublink" data-i18n="nav_fleet" href="fleet.html">Наш автопарк</a>
 <a class="amaras-mobile-sublink" data-i18n="nav_transfers" href="transfers.html">Трансферы</a>
-<a class="amaras-mobile-sublink" href="transfers.html#hourly" data-i18n="nav_hourly">Почасовая аренда</a>
 </div>
 </div>
 <a class="amaras-mobile-link" data-i18n="nav_guests" href="index.html#reviews">Гости</a>
@@ -401,10 +399,10 @@
 </div>
 </div>
 </div>
-<script src="js/translations.js?v=42"></script>
+<script src="js/translations.js?v=43"></script>
 <script src="js/currency.js?v=95"></script>
 <script src="js/auth.js?v=1"></script>
-<script src="js/global-search.js?v=6"></script>
+<script src="js/global-search.js?v=7"></script>
 <div class="w-dyn-list">
 <div class="w-dyn-items" role="list">
 <div class="w-dyn-item" role="listitem">
@@ -479,10 +477,6 @@
         <a href="transfers.html" class="amaras-fleet-quick-link">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 5h18"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 19H3"></path></svg>
           <span data-i18n="fleet_cta_transfers">Калькулятор трансферов</span>
-        </a>
-        <a href="transfers.html#hourly" class="amaras-fleet-quick-link is-accent">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-          <span data-i18n="fleet_cta_hourly">Почасовая аренда с водителем</span>
         </a>
       </div>
       <div class="amaras-share-bar" aria-label="Поделиться страницей">
@@ -3478,7 +3472,7 @@ function addFleetToCart() {
 
   const item = {
     id: `fleet_${Date.now()}`,
-    title: `Аренда авто: ${activeFleetBooking.title}`,
+    title: `Трансфер / Авто: ${activeFleetBooking.title}`,
     price: activeFleetBooking.price,
     date: document.getElementById('fleetModalDate') ? document.getElementById('fleetModalDate').value : '',
     quantity: 1,
