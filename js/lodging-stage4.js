@@ -980,6 +980,91 @@
     } catch (e) { }
   }
 
+  function applyStaffLodgingSync() {
+    if (typeof localStorage === 'undefined' || typeof document === 'undefined') return;
+    try {
+      var grid = document.getElementById('lodgingGrid');
+      if (!grid) return;
+      var targetArr = state.type === 'apartment' ? APARTMENTS : HOTELS;
+      var custom = JSON.parse(localStorage.getItem('amaras_lodging_custom_v1') || '{}');
+      var ops = JSON.parse(localStorage.getItem('amaras_lodging_ops_v1') || '{}');
+      var deletedSet = {};
+      (Array.isArray(custom.deletedIds) ? custom.deletedIds : []).forEach(function (id) { deletedSet[id] = true; });
+
+      // Remove deleted or hidden items from array & DOM
+      for (var i = targetArr.length - 1; i >= 0; i--) {
+        var cur = targetArr[i];
+        var st = (ops[cur.id] && ops[cur.id].status) || 'available';
+        if (deletedSet[cur.id] || st === 'hidden') {
+          var rmCard = grid.querySelector('[data-ldg-id="' + cur.id + '"]');
+          if (rmCard) rmCard.remove();
+          targetArr.splice(i, 1);
+        }
+      }
+
+      // Append custom staff-added items of matching type
+      var addedList = Array.isArray(custom.added) ? custom.added : [];
+      addedList.forEach(function (it) {
+        if (!it || it.type !== state.type) return;
+        var st = (ops[it.id] && ops[it.id].status) || 'available';
+        if (st === 'hidden') return;
+        if (!targetArr.some(function (x) { return x.id === it.id; })) {
+          targetArr.unshift(it);
+        }
+        if (!grid.querySelector('[data-ldg-id="' + it.id + '"]')) {
+          var badge = state.type === 'apartment' ? ((it.rooms || 2) + '-комн.') : ((it.stars || 4) + ' ★');
+          var card = document.createElement('div');
+          card.className = 'amaras-cat-tour-card amaras-ldg-card';
+          card.setAttribute('data-ldg-id', it.id);
+          card.innerHTML =
+            '<div class="amaras-cat-card-thumb">' +
+              '<img src="' + esc(it.image || 'assets/lodging/hotel-1.jpg') + '" alt="' + esc(it.title) + '" class="amaras-cat-card-img" loading="lazy" width="600" height="400" />' +
+              '<span class="amaras-cat-card-badge">' + esc(badge) + '</span>' +
+              '<span class="amaras-ldg-score">★ 5.0</span>' +
+            '</div>' +
+            '<div class="amaras-cat-card-body">' +
+              '<h3 class="amaras-cat-card-title">' + esc(it.title) + '</h3>' +
+              '<p class="amaras-cat-card-desc">' + esc(it.desc || '') + '</p>' +
+              '<div class="amaras-cat-card-route"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>' + esc(it.loc || '') + '</span></div>' +
+              '<ul class="amaras-cat-card-features"><li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#586EFF" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>' + esc(it.feat || '') + '</span></li></ul>' +
+              '<div class="amaras-ldg-card-pricing">' +
+                '<div class="amaras-ldg-night-row"><strong class="amaras-ldg-night-price" data-base-price="' + (it.pricePerNightAmd || 35000) + '">' + formatMoney(it.pricePerNightAmd || 35000) + '</strong><span class="amaras-ldg-per-night">/ ночь</span></div>' +
+                '<div class="amaras-ldg-total-row"><span class="amaras-ldg-nights-label"></span><strong class="amaras-ldg-total-price"></strong></div>' +
+              '</div>' +
+              '<div class="amaras-ldg-card-actions">' +
+                '<button type="button" class="amaras-ldg-btn-cart" onclick="addLodgingToCart(\'' + esc(it.id) + '\')" data-i18n="ldg_btn_cart">В корзину</button>' +
+                '<a href="https://wa.me/37499250525" target="_blank" rel="noopener" class="amaras-ldg-wa-btn" data-i18n="ldg_btn_wa">WhatsApp</a>' +
+              '</div>' +
+            '</div>';
+          grid.insertBefore(card, grid.firstChild);
+        }
+      });
+
+      // Mark busy items
+      targetArr.forEach(function (it) {
+        var st = (ops[it.id] && ops[it.id].status) || 'available';
+        var card = grid.querySelector('[data-ldg-id="' + it.id + '"]');
+        if (!card) return;
+        var thumb = card.querySelector('.amaras-cat-card-thumb');
+        var oldBadge = card.querySelector('.amaras-ops-busy-badge');
+        var cartBtn = card.querySelector('.amaras-ldg-btn-cart');
+        if (st === 'busy') {
+          if (thumb && !oldBadge) {
+            var b = document.createElement('span');
+            b.className = 'amaras-ops-busy-badge';
+            b.textContent = 'Нет мест / Занято';
+            b.style.cssText = 'position:absolute;top:12px;left:12px;z-index:4;background:#DC2626;color:#fff;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;';
+            thumb.appendChild(b);
+          }
+          if (cartBtn) { cartBtn.disabled = true; cartBtn.style.opacity = '0.45'; cartBtn.style.pointerEvents = 'none'; }
+        } else {
+          if (oldBadge) oldBadge.remove();
+          if (cartBtn) { cartBtn.disabled = false; cartBtn.style.opacity = ''; cartBtn.style.pointerEvents = ''; }
+        }
+      });
+    } catch (e) {}
+  }
+
   function init() {
     if (typeof document === 'undefined') return;
     var grid = document.getElementById('lodgingGrid');
@@ -987,6 +1072,7 @@
 
     state.type = grid.getAttribute('data-lodging-type') || 'hotel';
     applyCmsLodgingOverrides();
+    applyStaffLodgingSync();
     state.checkIn = isoOffset(1);
     state.checkOut = isoOffset(4);
     state.adults = 2;

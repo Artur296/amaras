@@ -329,6 +329,60 @@
     }
     .stf-save-btn:active { transform: scale(0.98); }
 
+    .stf-toolbar-btn {
+      min-height: 44px;
+      padding: 0 18px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .stf-add-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+      display: none;
+    }
+    .stf-add-panel.is-open { display: block; }
+    .stf-add-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .stf-del-btn {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.12);
+      color: #FCA5A5;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .stf-del-btn:hover { background: rgba(239, 68, 68, 0.24); }
+    .stf-card-head-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .stf-card-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 6px 0 0;
+    }
+
     /* Orders list */
     .stf-order-card {
       background: var(--surface);
@@ -428,7 +482,9 @@
       <div class="stf-tabs" role="tablist">
         <button class="stf-tab is-active" data-tab="tours" onclick="StaffApp.setTab('tours')">Туры, даты и наличие</button>
         <button class="stf-tab" data-tab="orders" onclick="StaffApp.setTab('orders')">Заявки клиентов</button>
-        <button class="stf-tab" data-tab="lodging" onclick="StaffApp.setTab('lodging')">Отели и квартиры (наличие)</button>
+        <button class="stf-tab" data-tab="lodging" onclick="StaffApp.setTab('lodging')">Отели и квартиры</button>
+        <button class="stf-tab" data-tab="cafes" onclick="StaffApp.setTab('cafes')">Рестораны и кафе</button>
+        <button class="stf-tab" data-tab="dishes" onclick="StaffApp.setTab('dishes')">Блюда</button>
       </div>
 
       <!-- TAB 1: TOURS SCHEDULE & AVAILABILITY -->
@@ -450,17 +506,131 @@
         <div class="stf-grid" id="stfOrdersGrid"></div>
       </section>
 
-      <!-- TAB 3: LODGING AVAILABILITY -->
+      <!-- TAB 3: LODGING AVAILABILITY & CRUD -->
       <section id="stfPaneLodging" style="display:none;">
-        <p style="margin:0 0 16px;font-size:13.5px;color:var(--muted);">Быстрое переключение доступности отелей и квартир (без изменения цен и описаний).</p>
+        <div class="stf-toolbar">
+          <input class="stf-input" id="stfLodgingSearch" type="search" placeholder="Поиск отеля или квартиры..." oninput="StaffApp.renderLodging()" />
+          <button type="button" class="stf-toolbar-btn" onclick="StaffApp.toggleAddPanel('stfAddLodgingPanel')">+ Добавить отель / квартиру</button>
+        </div>
+        <form class="stf-add-panel" id="stfAddLodgingPanel" onsubmit="StaffApp.addLodging(event)">
+          <div class="stf-add-grid">
+            <div>
+              <label class="stf-label">Тип</label>
+              <select class="stf-input" id="stfLdgType">
+                <option value="hotel">Отель</option>
+                <option value="apartment">Квартира</option>
+              </select>
+            </div>
+            <div>
+              <label class="stf-label">Название *</label>
+              <input class="stf-input" id="stfLdgTitle" type="text" required placeholder="Напр. Yerevan Boutique 4★" />
+            </div>
+            <div>
+              <label class="stf-label">Локация / адрес</label>
+              <input class="stf-input" id="stfLdgLoc" type="text" placeholder="Напр. Ереван, Центр" />
+            </div>
+            <div>
+              <label class="stf-label">Цена за ночь (AMD)</label>
+              <input class="stf-input" id="stfLdgPrice" type="number" min="1000" value="45000" />
+            </div>
+            <div>
+              <label class="stf-label">Звёзды / Комнаты</label>
+              <input class="stf-input" id="stfLdgRank" type="number" min="1" max="5" value="4" />
+            </div>
+            <div>
+              <label class="stf-label">Фото (URL или assets/...)</label>
+              <input class="stf-input" id="stfLdgImg" type="text" placeholder="assets/lodging/hotel-1.jpg" />
+            </div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <label class="stf-label">Краткое описание</label>
+            <input class="stf-input" id="stfLdgDesc" type="text" placeholder="Уютный отель в центре города, завтрак включён" />
+          </div>
+          <button type="submit" class="stf-save-btn" style="padding:0 22px;">Сохранить объект</button>
+        </form>
         <div class="stf-grid" id="stfLodgingGrid"></div>
+      </section>
+
+      <!-- TAB 4: CAFES & RESTAURANTS -->
+      <section id="stfPaneCafes" style="display:none;">
+        <div class="stf-toolbar">
+          <input class="stf-input" id="stfCafeSearch" type="search" placeholder="Поиск ресторана или кофейни..." oninput="StaffApp.renderCafes()" />
+          <button type="button" class="stf-toolbar-btn" onclick="StaffApp.toggleAddPanel('stfAddCafePanel')">+ Добавить ресторан / кафе</button>
+        </div>
+        <form class="stf-add-panel" id="stfAddCafePanel" onsubmit="StaffApp.addCafe(event)">
+          <div class="stf-add-grid">
+            <div>
+              <label class="stf-label">Название *</label>
+              <input class="stf-input" id="stfCafeTitle" type="text" required placeholder="Напр. Lavash Restaurant" />
+            </div>
+            <div>
+              <label class="stf-label">Тип / Тег</label>
+              <input class="stf-input" id="stfCafeTag" type="text" value="Ресторан" placeholder="Ресторан / Кофейня / Винный бар" />
+            </div>
+            <div>
+              <label class="stf-label">Локация</label>
+              <input class="stf-input" id="stfCafeLoc" type="text" value="Ереван, Центр" placeholder="Ереван, ул. Туманяна" />
+            </div>
+            <div>
+              <label class="stf-label">Особенность</label>
+              <input class="stf-input" id="stfCafeFeat" type="text" placeholder="Армянская кухня, летняя терраса" />
+            </div>
+            <div>
+              <label class="stf-label">Фото (URL или assets/...)</label>
+              <input class="stf-input" id="stfCafeImg" type="text" placeholder="assets/armenia/cafe-tavern.jpg" />
+            </div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <label class="stf-label">Описание</label>
+            <input class="stf-input" id="stfCafeDesc" type="text" placeholder="Атмосферный ресторан национальной кухни в центре Еревана" />
+          </div>
+          <button type="submit" class="stf-save-btn" style="padding:0 22px;">Добавить заведение</button>
+        </form>
+        <div class="stf-grid" id="stfCafesGrid"></div>
+      </section>
+
+      <!-- TAB 5: DISHES -->
+      <section id="stfPaneDishes" style="display:none;">
+        <div class="stf-toolbar">
+          <input class="stf-input" id="stfDishSearch" type="search" placeholder="Поиск блюда..." oninput="StaffApp.renderDishes()" />
+          <div style="font-size:13px;color:var(--muted);font-weight:600;" id="stfDishCount"></div>
+          <button type="button" class="stf-toolbar-btn" onclick="StaffApp.toggleAddPanel('stfAddDishPanel')">+ Добавить блюдо</button>
+        </div>
+        <div class="stf-chips" id="stfDishCatChips"></div>
+        <form class="stf-add-panel" id="stfAddDishPanel" onsubmit="StaffApp.addDish(event)">
+          <div class="stf-add-grid">
+            <div>
+              <label class="stf-label">Название (RU) *</label>
+              <input class="stf-input" id="stfDishName" type="text" required placeholder="Напр. Кюфта по-эчмиадзински" />
+            </div>
+            <div>
+              <label class="stf-label">Название (HY)</label>
+              <input class="stf-input" id="stfDishNameHy" type="text" placeholder="Քյուֆթա" />
+            </div>
+            <div>
+              <label class="stf-label">Категория</label>
+              <select class="stf-input" id="stfDishCat"></select>
+            </div>
+            <div>
+              <label class="stf-label">Фото (URL или assets/...)</label>
+              <input class="stf-input" id="stfDishImg" type="text" placeholder="assets/armenia/card-dishes.jpg" />
+            </div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <label class="stf-label">Описание</label>
+            <input class="stf-input" id="stfDishDesc" type="text" placeholder="Традиционное армянское блюдо" />
+          </div>
+          <button type="submit" class="stf-save-btn" style="padding:0 22px;">Добавить блюдо</button>
+        </form>
+        <div class="stf-grid" id="stfDishesGrid"></div>
       </section>
     </main>
   </div>
 
   <div class="stf-toast" id="stfToast" role="status" aria-live="polite"></div>
 
-  <script src="js/staff-sync.js?v=1"></script>
+  <script src="js/dishes-catalog-132.js?v=4"></script>
+  <script src="js/staff-sync.js?v=2"></script>
   <script>
     (function () {
       'use strict';
@@ -473,7 +643,8 @@
       var state = {
         user: null,
         tab: 'tours',
-        cat: 'Все'
+        cat: 'Все',
+        dishCat: 'all'
       };
 
       function toast(msg) {
@@ -543,9 +714,13 @@
         document.getElementById('stfPaneTours').style.display = tab === 'tours' ? 'block' : 'none';
         document.getElementById('stfPaneOrders').style.display = tab === 'orders' ? 'block' : 'none';
         document.getElementById('stfPaneLodging').style.display = tab === 'lodging' ? 'block' : 'none';
+        document.getElementById('stfPaneCafes').style.display = tab === 'cafes' ? 'block' : 'none';
+        document.getElementById('stfPaneDishes').style.display = tab === 'dishes' ? 'block' : 'none';
         if (tab === 'tours') renderTours();
         if (tab === 'orders') renderOrders();
         if (tab === 'lodging') renderLodging();
+        if (tab === 'cafes') renderCafes();
+        if (tab === 'dishes') { renderDishCatControls(); renderDishes(); }
       }
 
       function renderCatChips() {
@@ -721,43 +896,40 @@
         } catch (e) {}
       }
 
+      function toggleAddPanel(id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.toggle('is-open');
+      }
+
       function renderLodging() {
-        var ops = window.AmarasStaffSync.getLodgingOps();
-        var items = [
-          { id: 'htl_1', kind: 'Отель', title: 'Grand Tuff Palace Yerevan 5★' },
-          { id: 'htl_2', kind: 'Отель', title: 'Ararat View Boutique Hotel 4★' },
-          { id: 'htl_3', kind: 'Отель', title: 'Dilijan Pine Forest Spa Resort 5★' },
-          { id: 'htl_4', kind: 'Отель', title: 'Tsaghkadzor Alpine Ski & Spa 4★' },
-          { id: 'htl_5', kind: 'Отель', title: 'Sevan Azure Beach Resort 4★' },
-          { id: 'htl_6', kind: 'Отель', title: 'Jermuk Thermal Mineral Wellness 4★' },
-          { id: 'apt_1', kind: 'Квартира', title: 'Cascade Designer Residence (2-комн.)' },
-          { id: 'apt_2', kind: 'Квартира', title: 'Republic Square Boutique Studio' },
-          { id: 'apt_3', kind: 'Квартира', title: 'Northern Avenue Family Suite (3-комн.)' },
-          { id: 'apt_4', kind: 'Квартира', title: 'Saryan Wine Street Loft' },
-          { id: 'apt_5', kind: 'Квартира', title: 'Panoramic Ararat Penthouse (3-комн.)' },
-          { id: 'apt_6', kind: 'Квартира', title: 'Abovyan Heritage Balcony (2-комн.)' }
-        ];
-        try {
-          var cms = JSON.parse(localStorage.getItem('amaras_cms_overrides_v1') || '{}');
-          if (cms.lodging && (cms.lodging.hotels || cms.lodging.apartments)) {
-            items = []
-              .concat((cms.lodging.hotels || []).map(function (x) { return { id: x.id, kind: 'Отель', title: x.title }; }))
-              .concat((cms.lodging.apartments || []).map(function (x) { return { id: x.id, kind: 'Квартира', title: x.title }; }));
-          }
-        } catch (e) {}
+        var q = ((document.getElementById('stfLodgingSearch') && document.getElementById('stfLodgingSearch').value) || '').trim().toLowerCase();
+        var items = window.AmarasStaffSync.getLodgingCatalog().filter(function (it) {
+          if (!q) return true;
+          return (it.title || '').toLowerCase().indexOf(q) !== -1 || (it.kind || '').toLowerCase().indexOf(q) !== -1 || (it.loc || '').toLowerCase().indexOf(q) !== -1;
+        });
 
         var grid = document.getElementById('stfLodgingGrid');
+        if (!items.length) {
+          grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:36px;color:var(--muted);">Объекты не найдены.</div>';
+          return;
+        }
         grid.innerHTML = items.map(function (it) {
-          var st = (ops[it.id] && ops[it.id].status) || 'available';
+          var st = it.status || 'available';
+          var priceTxt = it.pricePerNightAmd ? (Number(it.pricePerNightAmd).toLocaleString('ru-RU') + ' ֏/ночь') : '';
           return (
             '<div class="stf-card">' +
-              '<div>' +
-                '<span class="stf-cat-badge">' + esc(it.kind) + '</span>' +
-                '<h3 class="stf-card-title">' + esc(it.title) + '</h3>' +
+              '<div class="stf-card-head-row">' +
+                '<div style="min-width:0;">' +
+                  '<span class="stf-cat-badge">' + esc(it.kind || 'Отель') + '</span>' +
+                  '<h3 class="stf-card-title">' + esc(it.title) + '</h3>' +
+                  ((it.loc || priceTxt) ? '<p class="stf-card-meta">' + esc([it.loc, priceTxt].filter(Boolean).join(' • ')) + '</p>' : '') +
+                '</div>' +
+                '<button type="button" class="stf-del-btn" onclick="StaffApp.deleteLodging(\'' + esc(it.id) + '\')">Удалить</button>' +
               '</div>' +
-              '<div class="stf-status-seg" style="grid-template-columns:repeat(2,minmax(0,1fr));">' +
+              '<div class="stf-status-seg">' +
                 '<button type="button" class="stf-st-btn' + (st === 'available' ? ' is-on' : '') + '" data-st="active" onclick="StaffApp.setLodging(\'' + esc(it.id) + '\', \'available\')">Свободно</button>' +
                 '<button type="button" class="stf-st-btn' + (st === 'busy' ? ' is-on' : '') + '" data-st="sold_out" onclick="StaffApp.setLodging(\'' + esc(it.id) + '\', \'busy\')">Занято</button>' +
+                '<button type="button" class="stf-st-btn' + (st === 'hidden' ? ' is-on' : '') + '" data-st="paused" onclick="StaffApp.setLodging(\'' + esc(it.id) + '\', \'hidden\')">Скрыт</button>' +
               '</div>' +
             '</div>'
           );
@@ -767,7 +939,182 @@
       function setLodging(id, status) {
         window.AmarasStaffSync.setLodgingStatus(id, status, state.user ? state.user.name : 'staff');
         renderLodging();
-        toast(status === 'available' ? 'Отмечено: Свободно' : 'Отмечено: Занято');
+        toast(status === 'available' ? 'Отмечено: Свободно' : (status === 'busy' ? 'Отмечено: Занято' : 'Объект скрыт'));
+      }
+
+      function addLodging(e) {
+        e.preventDefault();
+        var type = document.getElementById('stfLdgType').value;
+        var rank = Number(document.getElementById('stfLdgRank').value) || 4;
+        window.AmarasStaffSync.addCustomLodging({
+          type: type,
+          title: document.getElementById('stfLdgTitle').value,
+          loc: document.getElementById('stfLdgLoc').value,
+          pricePerNightAmd: document.getElementById('stfLdgPrice').value,
+          stars: type === 'hotel' ? rank : 4,
+          rooms: type === 'apartment' ? rank : 2,
+          image: document.getElementById('stfLdgImg').value.trim(),
+          desc: document.getElementById('stfLdgDesc').value
+        });
+        e.target.reset();
+        document.getElementById('stfAddLodgingPanel').classList.remove('is-open');
+        renderLodging();
+        toast('Объект добавлен на сайт');
+      }
+
+      function deleteLodging(id) {
+        if (!confirm('Удалить этот отель / квартиру с сайта?')) return;
+        window.AmarasStaffSync.deleteLodgingItem(id);
+        renderLodging();
+        toast('Объект удалён');
+      }
+
+      function renderCafes() {
+        var q = ((document.getElementById('stfCafeSearch') && document.getElementById('stfCafeSearch').value) || '').trim().toLowerCase();
+        var items = window.AmarasStaffSync.getCafesCatalog().filter(function (c) {
+          if (!q) return true;
+          return (c.title || '').toLowerCase().indexOf(q) !== -1 || (c.tag || '').toLowerCase().indexOf(q) !== -1 || (c.loc || '').toLowerCase().indexOf(q) !== -1;
+        });
+        var grid = document.getElementById('stfCafesGrid');
+        if (!items.length) {
+          grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:36px;color:var(--muted);">Рестораны и кафе не найдены.</div>';
+          return;
+        }
+        grid.innerHTML = items.map(function (c) {
+          var act = c.active !== false;
+          return (
+            '<div class="stf-card">' +
+              '<div class="stf-card-head-row">' +
+                '<div style="min-width:0;">' +
+                  '<span class="stf-cat-badge">' + esc(c.tag || 'Ресторан') + '</span>' +
+                  '<h3 class="stf-card-title">' + esc(c.title) + '</h3>' +
+                  '<p class="stf-card-meta">' + esc([c.loc, c.feat].filter(Boolean).join(' • ')) + '</p>' +
+                '</div>' +
+                '<button type="button" class="stf-del-btn" onclick="StaffApp.deleteCafe(\'' + esc(c.id) + '\')">Удалить</button>' +
+              '</div>' +
+              (c.desc ? '<p class="stf-card-meta" style="margin:0;">' + esc(c.desc) + '</p>' : '') +
+              '<div class="stf-status-seg" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:auto;">' +
+                '<button type="button" class="stf-st-btn' + (act ? ' is-on' : '') + '" data-st="active" onclick="if(!' + act + ')StaffApp.toggleCafe(\'' + esc(c.id) + '\')">Активен</button>' +
+                '<button type="button" class="stf-st-btn' + (!act ? ' is-on' : '') + '" data-st="paused" onclick="if(' + act + ')StaffApp.toggleCafe(\'' + esc(c.id) + '\')">Скрыт</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function addCafe(e) {
+        e.preventDefault();
+        window.AmarasStaffSync.addCafeItem({
+          title: document.getElementById('stfCafeTitle').value,
+          tag: document.getElementById('stfCafeTag').value,
+          loc: document.getElementById('stfCafeLoc').value,
+          feat: document.getElementById('stfCafeFeat').value,
+          image: document.getElementById('stfCafeImg').value.trim(),
+          desc: document.getElementById('stfCafeDesc').value
+        });
+        e.target.reset();
+        document.getElementById('stfAddCafePanel').classList.remove('is-open');
+        renderCafes();
+        toast('Ресторан / кафе добавлено');
+      }
+
+      function deleteCafe(id) {
+        if (!confirm('Удалить это заведение с сайта?')) return;
+        window.AmarasStaffSync.deleteCafeItem(id);
+        renderCafes();
+        toast('Заведение удалено');
+      }
+
+      function toggleCafe(id) {
+        var nowActive = window.AmarasStaffSync.toggleCafeVisibility(id);
+        renderCafes();
+        toast(nowActive ? 'Заведение показано на сайте' : 'Заведение скрыто');
+      }
+
+      function renderDishCatControls() {
+        var cats = Array.isArray(window.AMARAS_DISH_CATEGORIES) ? window.AMARAS_DISH_CATEGORIES : [];
+        var chips = document.getElementById('stfDishCatChips');
+        if (chips) {
+          var list = [{ id: 'all', RU: 'Все' }].concat(cats);
+          chips.innerHTML = list.map(function (c) {
+            return '<button type="button" class="stf-chip' + (state.dishCat === c.id ? ' is-active' : '') + '" onclick="StaffApp.setDishCat(\'' + esc(c.id) + '\')">' + esc(c.RU) + '</button>';
+          }).join('');
+        }
+        var sel = document.getElementById('stfDishCat');
+        if (sel && !sel.options.length) {
+          sel.innerHTML = cats.map(function (c) {
+            return '<option value="' + esc(c.id) + '">' + esc(c.RU) + '</option>';
+          }).join('');
+        }
+      }
+
+      function setDishCat(catId) {
+        state.dishCat = catId || 'all';
+        renderDishCatControls();
+        renderDishes();
+      }
+
+      function renderDishes() {
+        var q = ((document.getElementById('stfDishSearch') && document.getElementById('stfDishSearch').value) || '').trim().toLowerCase();
+        var list = window.AmarasStaffSync.getDishesCatalog().filter(function (d) {
+          if (state.dishCat !== 'all' && d.category !== state.dishCat) return false;
+          if (q && (d.name || '').toLowerCase().indexOf(q) === -1 && (d.description || '').toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+        var cnt = document.getElementById('stfDishCount');
+        if (cnt) cnt.textContent = 'Показано блюд: ' + list.length;
+        var grid = document.getElementById('stfDishesGrid');
+        if (!list.length) {
+          grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:36px;color:var(--muted);">Блюда не найдены.</div>';
+          return;
+        }
+        grid.innerHTML = list.map(function (d) {
+          var act = d.active !== false;
+          return (
+            '<div class="stf-card">' +
+              '<div class="stf-card-head-row">' +
+                '<div style="min-width:0;">' +
+                  '<span class="stf-cat-badge">' + esc(d.tag || d.category || 'Блюдо') + '</span>' +
+                  '<h3 class="stf-card-title">' + esc(d.name || d.nameRu) + (d.nameHy ? ' <span style="color:var(--muted);font-weight:500;">(' + esc(d.nameHy) + ')</span>' : '') + '</h3>' +
+                '</div>' +
+                '<button type="button" class="stf-del-btn" onclick="StaffApp.deleteDish(\'' + esc(d.id) + '\')">Удалить</button>' +
+              '</div>' +
+              (d.description ? '<p class="stf-card-meta" style="margin:0;">' + esc(d.description) + '</p>' : '') +
+              '<div class="stf-status-seg" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:auto;">' +
+                '<button type="button" class="stf-st-btn' + (act ? ' is-on' : '') + '" data-st="active" onclick="if(!' + act + ')StaffApp.toggleDish(\'' + esc(d.id) + '\')">Активен</button>' +
+                '<button type="button" class="stf-st-btn' + (!act ? ' is-on' : '') + '" data-st="paused" onclick="if(' + act + ')StaffApp.toggleDish(\'' + esc(d.id) + '\')">Скрыт</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function addDish(e) {
+        e.preventDefault();
+        window.AmarasStaffSync.addDishItem({
+          name: document.getElementById('stfDishName').value,
+          nameHy: document.getElementById('stfDishNameHy').value,
+          category: document.getElementById('stfDishCat').value,
+          image: document.getElementById('stfDishImg').value.trim(),
+          description: document.getElementById('stfDishDesc').value
+        });
+        e.target.reset();
+        document.getElementById('stfAddDishPanel').classList.remove('is-open');
+        renderDishes();
+        toast('Блюдо добавлено в каталог');
+      }
+
+      function deleteDish(id) {
+        if (!confirm('Удалить это блюдо из каталога?')) return;
+        window.AmarasStaffSync.deleteDishItem(id);
+        renderDishes();
+        toast('Блюдо удалено');
+      }
+
+      function toggleDish(id) {
+        var nowActive = window.AmarasStaffSync.toggleDishActive(id);
+        renderDishes();
+        toast(nowActive ? 'Блюдо показано на сайте' : 'Блюдо скрыто');
       }
 
       window.StaffApp = {
@@ -780,7 +1127,20 @@
         saveTourCard: saveTourCard,
         renderOrders: renderOrders,
         updateOrderStatus: updateOrderStatus,
-        setLodging: setLodging
+        toggleAddPanel: toggleAddPanel,
+        renderLodging: renderLodging,
+        setLodging: setLodging,
+        addLodging: addLodging,
+        deleteLodging: deleteLodging,
+        renderCafes: renderCafes,
+        addCafe: addCafe,
+        deleteCafe: deleteCafe,
+        toggleCafe: toggleCafe,
+        setDishCat: setDishCat,
+        renderDishes: renderDishes,
+        addDish: addDish,
+        deleteDish: deleteDish,
+        toggleDish: toggleDish
       };
 
       checkSession();
