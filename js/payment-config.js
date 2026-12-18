@@ -36,7 +36,7 @@
     operator: {
       whatsappPhone: '37499250525',
       telegramUsername: 'amarastour',
-      email: 'info@amaras.am'
+      email: 'info@amarastour.com'
     }
   };
 

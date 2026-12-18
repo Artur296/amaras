@@ -15,10 +15,10 @@
     phone: '+374 99 250 525',
     whatsapp: '37499250525',
     telegram: 'amarastour',
-    instagram: 'amarastour',
-    email: 'info@amaras.am',
+    instagram: 'amarastourarmenia',
+    email: 'info@amarastour.com',
     address: 'ул. Верин Антараин 144/3, Ереван',
-    hours: 'Ежедневно, 09:00 – 21:00 (AMT)'
+    hours: 'Офис: Пн–Пт 10:00–19:00, Сб–Вс 11:00–16:00 • Онлайн 24/7'
   };
 
   var DEFAULT_HOTELS = [

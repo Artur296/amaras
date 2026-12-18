@@ -322,7 +322,7 @@
       endpointUrl: '',
       paymentProvider: 'arca',
       methods: { apple_pay: true, google_pay: true, card: true },
-      operator: { whatsappPhone: '37499250525', telegramUsername: 'amarastour', email: 'info@amaras.am' }
+      operator: { whatsappPhone: '37499250525', telegramUsername: 'amarastour', email: 'info@amarastour.com' }
     };
   }
 
@@ -786,7 +786,7 @@
       '<div><strong>Date:</strong> ' + String(order.travelDate || '—') + '<br><strong>Method:</strong> ' + getMethodLabel(order.paymentMethod, getLang()) + '</div></div>' +
       '<table><thead><tr><th>#</th><th>Service</th><th>Qty</th><th style="text-align:right;">Amount</th></tr></thead><tbody>' + rows + '</tbody></table>' +
       '<div class="tot">Total (100%): ' + formatMoney(order.totalAmd) + '</div>' +
-      '<div class="ft"><strong>Amaras Travel Agency</strong><br>Office: Verin Antarayin St 144/3, Yerevan, Armenia<br>24/7 Support / WhatsApp: +374 99 250 525 • Telegram: @amarastour • Email: info@amaras.am</div>' +
+      '<div class="ft"><strong>Amaras Travel Agency</strong><br>Office: Verin Antarayin St 144/3, Yerevan, Armenia<br>24/7 Support / WhatsApp: +374 99 250 525 • Telegram: @amarastour • Email: info@amarastour.com</div>' +
       '<script>window.onload=function(){window.print();};</script></body></html>';
     win.document.open();
     win.document.write(html);
