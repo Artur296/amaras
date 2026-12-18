@@ -16412,7 +16412,8 @@ a[href*="tawk.to"],
 .amaras-home-sec-title {
   margin: 0 0 10px 0;
   font-size: clamp(26px, 3.2vw, 38px);
-  font-weight: 900;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   line-height: 1.18;
   color: #312F2F;
 }
@@ -16631,7 +16632,7 @@ a[href*="tawk.to"],
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #1E1E24;
+  background: #EEF0F4;
 }
 
 .amaras-blog-thumb img {
@@ -16676,7 +16677,7 @@ a[href*="tawk.to"],
 .amaras-blog-title {
   margin: 0 0 10px 0;
   font-size: 17px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.35;
   color: #312F2F;
 }
