@@ -19358,6 +19358,46 @@ textarea[aria-invalid="true"],
   border-radius: 999px;
 }
 
+.amaras-winter-ski-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #586EFF;
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(88, 110, 255, 0.35);
+}
+
+.amaras-winter-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.amaras-winter-pill {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(49, 47, 47, 0.14);
+  background: #FFFFFF;
+  color: #312F2F;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.amaras-winter-pill.is-active {
+  background: #586EFF;
+  border-color: #586EFF;
+  color: #FFFFFF;
+}
+
 .amaras-winter-body {
   padding: 18px;
   display: flex;

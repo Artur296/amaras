@@ -73,7 +73,7 @@
   <link href="https://cdn.plyr.io/3.8.4/plyr.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" />
-  <link href="css/custom.css?v=122" rel="stylesheet" />
+  <link href="css/custom.css?v=123" rel="stylesheet" />
   <link rel="canonical" href="https://amarastour.com/" />
   <meta property="og:url" content="https://amarastour.com/" />
   <link rel="dns-prefetch" href="https://embed.tawk.to" />
@@ -523,7 +523,7 @@
       </div>
     </div>
   </div>
-  <script src="js/translations.js?v=47"></script>
+  <script src="js/translations.js?v=48"></script>
   <script src="js/currency.js?v=95"></script>
   <script src="js/auth.js?v=1"></script>
   <script src="js/global-search.js?v=7"></script>
@@ -1400,10 +1400,16 @@
               </button>
             </div>
           </div>
+          <div class="amaras-winter-filters" id="amarasWinterFilters" role="tablist">
+            <button type="button" class="amaras-winter-pill is-active" data-wfilter="all" onclick="filterWinterTours('all', this)" data-i18n="winter_flt_all">Все зимние туры (10)</button>
+            <button type="button" class="amaras-winter-pill" data-wfilter="ski" onclick="filterWinterTours('ski', this)" data-i18n="winter_flt_ski">Горнолыжные курорты (3)</button>
+            <button type="button" class="amaras-winter-pill" data-wfilter="excursion" onclick="filterWinterTours('excursion', this)" data-i18n="winter_flt_exc">Экскурсии и термы (7)</button>
+          </div>
           <div class="amaras-winter-track" id="amarasWinterTrack">
-            <article class="amaras-winter-card">
+            <article class="amaras-winter-card" data-winter-cat="ski">
               <div class="amaras-winter-thumb">
                 <img src="assets/lodging/hotel-4.jpg" alt="Цахкадзор: горнолыжный курорт и канатка" loading="lazy" decoding="async" />
+                <span class="amaras-winter-ski-badge" data-i18n="winter_badge_ski">Горнолыжный курорт</span>
                 <span class="amaras-winter-dur">6–7 ч.</span>
               </div>
               <div class="amaras-winter-body">
@@ -1422,7 +1428,7 @@
                 </div>
               </div>
             </article>
-            <article class="amaras-winter-card">
+            <article class="amaras-winter-card" data-winter-cat="excursion">
               <div class="amaras-winter-thumb">
                 <img src="assets/hero/tour-2-sevan.jpg?v=5" alt="Зимний Севан и заснеженный Дилижан" loading="lazy" decoding="async" />
                 <span class="amaras-winter-dur">8 ч.</span>
@@ -1443,7 +1449,7 @@
                 </div>
               </div>
             </article>
-            <article class="amaras-winter-card">
+            <article class="amaras-winter-card" data-winter-cat="excursion">
               <div class="amaras-winter-thumb">
                 <img src="assets/hero/noravank.jpg" alt="Хор Вирап, Арени и зимний Нораванк" loading="lazy" decoding="async" />
                 <span class="amaras-winter-dur">8–9 ч.</span>
@@ -1464,7 +1470,7 @@
                 </div>
               </div>
             </article>
-            <article class="amaras-winter-card">
+            <article class="amaras-winter-card" data-winter-cat="excursion">
               <div class="amaras-winter-thumb">
                 <img src="assets/armenia/attr-garni.jpg?v=2" alt="Гарни, Гегард и Симфония камней зимой" loading="lazy" decoding="async" />
                 <span class="amaras-winter-dur">5–6 ч.</span>
@@ -1485,9 +1491,10 @@
                 </div>
               </div>
             </article>
-            <article class="amaras-winter-card">
+            <article class="amaras-winter-card" data-winter-cat="ski">
               <div class="amaras-winter-thumb">
                 <img src="assets/lodging/hotel-6.jpg" alt="Термальные источники Джермука и водопад" loading="lazy" decoding="async" />
+                <span class="amaras-winter-ski-badge" data-i18n="winter_badge_ski">Горнолыжный курорт</span>
                 <span class="amaras-winter-dur">10–11 ч.</span>
               </div>
               <div class="amaras-winter-body">
@@ -1506,7 +1513,7 @@
                 </div>
               </div>
             </article>
-            <article class="amaras-winter-card">
+            <article class="amaras-winter-card" data-winter-cat="excursion">
               <div class="amaras-winter-thumb">
                 <img src="assets/hero/echmiadzin.jpg" alt="Зимний Гюмри и Чёрная крепость" loading="lazy" decoding="async" />
                 <span class="amaras-winter-dur">9 ч.</span>
@@ -1527,9 +1534,10 @@
                 </div>
               </div>
             </article>
-            <article class="amaras-winter-card">
+            <article class="amaras-winter-card" data-winter-cat="ski">
               <div class="amaras-winter-thumb">
                 <img src="assets/hero/azhdahak.jpg" alt="Лыжи и сноуборд в Myler Mountain Resort" loading="lazy" decoding="async" />
+                <span class="amaras-winter-ski-badge" data-i18n="winter_badge_ski">Горнолыжный курорт</span>
                 <span class="amaras-winter-dur">7–8 ч.</span>
               </div>
               <div class="amaras-winter-body">
@@ -1548,7 +1556,7 @@
                 </div>
               </div>
             </article>
-            <article class="amaras-winter-card">
+            <article class="amaras-winter-card" data-winter-cat="excursion">
               <div class="amaras-winter-thumb">
                 <img src="assets/hero/tatev.jpg" alt="Крылья Татева и зимнее ущелье Воротан" loading="lazy" decoding="async" />
                 <span class="amaras-winter-dur">12 ч.</span>
@@ -1569,7 +1577,7 @@
                 </div>
               </div>
             </article>
-            <article class="amaras-winter-card">
+            <article class="amaras-winter-card" data-winter-cat="excursion">
               <div class="amaras-winter-thumb">
                 <img src="assets/hero/republic-square.jpg" alt="Новогодний Ереван, Каскад и коньячный завод" loading="lazy" decoding="async" />
                 <span class="amaras-winter-dur">4–5 ч.</span>
@@ -1590,7 +1598,7 @@
                 </div>
               </div>
             </article>
-            <article class="amaras-winter-card">
+            <article class="amaras-winter-card" data-winter-cat="excursion">
               <div class="amaras-winter-thumb">
                 <img src="assets/hero/azat-reservoir.jpg" alt="Зимний джип-тур: заснеженные горы и Азат" loading="lazy" decoding="async" />
                 <span class="amaras-winter-dur">7 ч.</span>
@@ -1615,6 +1623,17 @@
         </div>
       </section>
       <script>
+        function filterWinterTours(cat, btn) {
+          document.querySelectorAll("#amarasWinterFilters .amaras-winter-pill").forEach(function (b) {
+            b.classList.toggle("is-active", b === btn);
+          });
+          document.querySelectorAll("#amarasWinterTrack .amaras-winter-card").forEach(function (c) {
+            var show = cat === "all" || c.getAttribute("data-winter-cat") === cat;
+            c.style.display = show ? "" : "none";
+          });
+          var el = document.getElementById("amarasWinterTrack");
+          if (el) el.scrollTo({ left: 0, behavior: "smooth" });
+        }
         function scrollWinterTours(dir) {
           var el = document.getElementById("amarasWinterTrack");
           if (!el) return;

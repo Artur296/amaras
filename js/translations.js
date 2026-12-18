@@ -8102,3 +8102,10 @@ document.addEventListener('click', (e) => {
     if (AMARAS_I18N[lang]) Object.assign(AMARAS_I18N[lang], winterDict[lang]);
   });
 })();
+
+// === WINTER SKI RESORT FILTER LABELS (7 LANGUAGES) ===
+(function () {
+  if (typeof AMARAS_I18N === "undefined") return;
+  const d = {"RU":{"winter_flt_all":"Все зимние туры (10)","winter_flt_ski":"Горнолыжные курорты (3)","winter_flt_exc":"Экскурсии и термы (7)","winter_badge_ski":"Горнолыжный курорт"},"ENG":{"winter_flt_all":"All Winter Tours (10)","winter_flt_ski":"Ski Resorts (3)","winter_flt_exc":"Excursions & Thermal (7)","winter_badge_ski":"Ski Resort"},"HY":{"winter_flt_all":"Բոլոր ձմեռային տուրերը (10)","winter_flt_ski":"Լեռնադահուկային հանգիստ (3)","winter_flt_exc":"Էքսկուրսիաներ և տաք աղբյուրներ (7)","winter_badge_ski":"Լեռնադահուկային հանգիստ"},"FR":{"winter_flt_all":"Tous les tours d’hiver (10)","winter_flt_ski":"Stations de ski (3)","winter_flt_exc":"Excursions et thermes (7)","winter_badge_ski":"Station de ski"},"DE":{"winter_flt_all":"Alle Wintertouren (10)","winter_flt_ski":"Skigebiete (3)","winter_flt_exc":"Ausflüge & Thermen (7)","winter_badge_ski":"Skigebiet"},"IT":{"winter_flt_all":"Tutti i tour invernali (10)","winter_flt_ski":"Stazioni sciistiche (3)","winter_flt_exc":"Escursioni e terme (7)","winter_badge_ski":"Stazione sciistica"},"ES":{"winter_flt_all":"Todos los tours de invierno (10)","winter_flt_ski":"Estaciones de esquí (3)","winter_flt_exc":"Excursiones y termas (7)","winter_badge_ski":"Estación de esquí"}};
+  Object.keys(d).forEach(function (l) { if (AMARAS_I18N[l]) Object.assign(AMARAS_I18N[l], d[l]); });
+})();
