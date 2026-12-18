@@ -75,7 +75,7 @@
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Noto+Sans+Armenian:wght@400;500;600;700;800;900&display=swap"
     rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" />
-  <link href="css/custom.css?v=120" rel="stylesheet" />
+  <link href="css/custom.css?v=121" rel="stylesheet" />
   <link rel="canonical" href="https://amarastour.com/" />
   <meta property="og:url" content="https://amarastour.com/" />
   <link rel="dns-prefetch" href="https://embed.tawk.to" />
@@ -525,7 +525,7 @@
       </div>
     </div>
   </div>
-  <script src="js/translations.js?v=45"></script>
+  <script src="js/translations.js?v=47"></script>
   <script src="js/currency.js?v=95"></script>
   <script src="js/auth.js?v=1"></script>
   <script src="js/global-search.js?v=7"></script>
@@ -1382,6 +1382,259 @@
         </div>
       </section>
 
+      
+      <!-- ==========================================================================
+             WINTER TOURS IN ARMENIA (Зимние туры — 10 маршрутов)
+             ========================================================================== -->
+      <section class="amaras-winter-section" id="winter-tours">
+        <div class="amaras-home-wrap">
+          <div class="amaras-winter-head">
+            <div>
+              <h2 class="amaras-home-sec-title" data-i18n="winter_sec_title">Зимние туры по Армении</h2>
+              <p class="amaras-home-sec-sub" data-i18n="winter_sec_sub">Горнолыжные курорты, термальные источники, заснеженные монастыри и тёплый приём — 10 зимних маршрутов.</p>
+            </div>
+            <div class="amaras-winter-nav">
+              <button type="button" class="amaras-winter-nav-btn" aria-label="Предыдущие зимние туры" onclick="scrollWinterTours(-1)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <button type="button" class="amaras-winter-nav-btn" aria-label="Следующие зимние туры" onclick="scrollWinterTours(1)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </div>
+          <div class="amaras-winter-track" id="amarasWinterTrack">
+            <article class="amaras-winter-card">
+              <div class="amaras-winter-thumb">
+                <img src="assets/lodging/hotel-4.jpg" alt="Цахкадзор: горнолыжный курорт и канатка" loading="lazy" decoding="async" />
+                <span class="amaras-winter-dur">6–7 ч.</span>
+              </div>
+              <div class="amaras-winter-body">
+                <div class="amaras-winter-rating"><span>★★★★★</span> <strong>5.0</strong></div>
+                <h3 class="amaras-winter-title" data-i18n="winter_t1_title">Цахкадзор: горнолыжный курорт и канатка</h3>
+                <p class="amaras-winter-desc" data-i18n="winter_t1_desc">Снежные склоны горы Тегенис, канатная дорога, монастырь Кечарис и горячий глинтвейн.</p>
+                <div class="amaras-winter-footer">
+                  <div class="amaras-winter-price-wrap">
+                    <span class="amaras-winter-price-from" data-i18n="pop_price_from">от</span>
+                    <strong class="amaras-winter-price" data-base-price="12000">12 000 ֏</strong>
+                  </div>
+                  <div class="amaras-winter-actions">
+                    <button type="button" class="amaras-winter-cart-btn" data-i18n="btn_add_to_cart" onclick="addWinterTourToCart('winter-1', 'Цахкадзор: горнолыжный курорт и канатка', 12000, 'assets/lodging/hotel-4.jpg')">В корзину</button>
+                    <a class="amaras-winter-book-btn" data-i18n="btn_book_tour" href="https://wa.me/37499250525?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9%20%D1%82%D1%83%D1%80%3A%20%C2%AB%D0%A6%D0%B0%D1%85%D0%BA%D0%B0%D0%B4%D0%B7%D0%BE%D1%80%3A%20%D0%B3%D0%BE%D1%80%D0%BD%D0%BE%D0%BB%D1%8B%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D1%80%D0%BE%D1%80%D1%82%20%D0%B8%20%D0%BA%D0%B0%D0%BD%D0%B0%D1%82%D0%BA%D0%B0%C2%BB.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B0%D1%82%D1%8B%20%D0%B8%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B8." target="_blank" rel="noopener">Забронировать</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="amaras-winter-card">
+              <div class="amaras-winter-thumb">
+                <img src="assets/hero/tour-2-sevan.jpg?v=5" alt="Зимний Севан и заснеженный Дилижан" loading="lazy" decoding="async" />
+                <span class="amaras-winter-dur">8 ч.</span>
+              </div>
+              <div class="amaras-winter-body">
+                <div class="amaras-winter-rating"><span>★★★★★</span> <strong>5.0</strong></div>
+                <h3 class="amaras-winter-title" data-i18n="winter_t2_title">Зимний Севан и заснеженный Дилижан</h3>
+                <p class="amaras-winter-desc" data-i18n="winter_t2_desc">Хрустальное высокогорное озеро, монастырь Севанаванк и сосновые леса Дилижана в снегу.</p>
+                <div class="amaras-winter-footer">
+                  <div class="amaras-winter-price-wrap">
+                    <span class="amaras-winter-price-from" data-i18n="pop_price_from">от</span>
+                    <strong class="amaras-winter-price" data-base-price="13000">13 000 ֏</strong>
+                  </div>
+                  <div class="amaras-winter-actions">
+                    <button type="button" class="amaras-winter-cart-btn" data-i18n="btn_add_to_cart" onclick="addWinterTourToCart('winter-2', 'Зимний Севан и заснеженный Дилижан', 13000, 'assets/hero/tour-2-sevan.jpg?v=5')">В корзину</button>
+                    <a class="amaras-winter-book-btn" data-i18n="btn_book_tour" href="https://wa.me/37499250525?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9%20%D1%82%D1%83%D1%80%3A%20%C2%AB%D0%97%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9%20%D0%A1%D0%B5%D0%B2%D0%B0%D0%BD%20%D0%B8%20%D0%B7%D0%B0%D1%81%D0%BD%D0%B5%D0%B6%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%94%D0%B8%D0%BB%D0%B8%D0%B6%D0%B0%D0%BD%C2%BB.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B0%D1%82%D1%8B%20%D0%B8%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B8." target="_blank" rel="noopener">Забронировать</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="amaras-winter-card">
+              <div class="amaras-winter-thumb">
+                <img src="assets/hero/noravank.jpg" alt="Хор Вирап, Арени и зимний Нораванк" loading="lazy" decoding="async" />
+                <span class="amaras-winter-dur">8–9 ч.</span>
+              </div>
+              <div class="amaras-winter-body">
+                <div class="amaras-winter-rating"><span>★★★★★</span> <strong>5.0</strong></div>
+                <h3 class="amaras-winter-title" data-i18n="winter_t3_title">Хор Вирап, Арени и зимний Нораванк</h3>
+                <p class="amaras-winter-desc" data-i18n="winter_t3_desc">Кристально чистый вид на Арарат, дегустация красного вина Арени и красные скалы под снегом.</p>
+                <div class="amaras-winter-footer">
+                  <div class="amaras-winter-price-wrap">
+                    <span class="amaras-winter-price-from" data-i18n="pop_price_from">от</span>
+                    <strong class="amaras-winter-price" data-base-price="14000">14 000 ֏</strong>
+                  </div>
+                  <div class="amaras-winter-actions">
+                    <button type="button" class="amaras-winter-cart-btn" data-i18n="btn_add_to_cart" onclick="addWinterTourToCart('winter-3', 'Хор Вирап, Арени и зимний Нораванк', 14000, 'assets/hero/noravank.jpg')">В корзину</button>
+                    <a class="amaras-winter-book-btn" data-i18n="btn_book_tour" href="https://wa.me/37499250525?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9%20%D1%82%D1%83%D1%80%3A%20%C2%AB%D0%A5%D0%BE%D1%80%20%D0%92%D0%B8%D1%80%D0%B0%D0%BF%2C%20%D0%90%D1%80%D0%B5%D0%BD%D0%B8%20%D0%B8%20%D0%B7%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9%20%D0%9D%D0%BE%D1%80%D0%B0%D0%B2%D0%B0%D0%BD%D0%BA%C2%BB.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B0%D1%82%D1%8B%20%D0%B8%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B8." target="_blank" rel="noopener">Забронировать</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="amaras-winter-card">
+              <div class="amaras-winter-thumb">
+                <img src="assets/armenia/attr-garni.jpg?v=2" alt="Гарни, Гегард и Симфония камней зимой" loading="lazy" decoding="async" />
+                <span class="amaras-winter-dur">5–6 ч.</span>
+              </div>
+              <div class="amaras-winter-body">
+                <div class="amaras-winter-rating"><span>★★★★★</span> <strong>5.0</strong></div>
+                <h3 class="amaras-winter-title" data-i18n="winter_t4_title">Гарни, Гегард и Симфония камней зимой</h3>
+                <p class="amaras-winter-desc" data-i18n="winter_t4_desc">Античный храм в снежном ущелье, скальный монастырь ЮНЕСКО и замерзшие водопады.</p>
+                <div class="amaras-winter-footer">
+                  <div class="amaras-winter-price-wrap">
+                    <span class="amaras-winter-price-from" data-i18n="pop_price_from">от</span>
+                    <strong class="amaras-winter-price" data-base-price="11000">11 000 ֏</strong>
+                  </div>
+                  <div class="amaras-winter-actions">
+                    <button type="button" class="amaras-winter-cart-btn" data-i18n="btn_add_to_cart" onclick="addWinterTourToCart('winter-4', 'Гарни, Гегард и Симфония камней зимой', 11000, 'assets/armenia/attr-garni.jpg?v=2')">В корзину</button>
+                    <a class="amaras-winter-book-btn" data-i18n="btn_book_tour" href="https://wa.me/37499250525?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9%20%D1%82%D1%83%D1%80%3A%20%C2%AB%D0%93%D0%B0%D1%80%D0%BD%D0%B8%2C%20%D0%93%D0%B5%D0%B3%D0%B0%D1%80%D0%B4%20%D0%B8%20%D0%A1%D0%B8%D0%BC%D1%84%D0%BE%D0%BD%D0%B8%D1%8F%20%D0%BA%D0%B0%D0%BC%D0%BD%D0%B5%D0%B9%20%D0%B7%D0%B8%D0%BC%D0%BE%D0%B9%C2%BB.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B0%D1%82%D1%8B%20%D0%B8%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B8." target="_blank" rel="noopener">Забронировать</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="amaras-winter-card">
+              <div class="amaras-winter-thumb">
+                <img src="assets/lodging/hotel-6.jpg" alt="Термальные источники Джермука и водопад" loading="lazy" decoding="async" />
+                <span class="amaras-winter-dur">10–11 ч.</span>
+              </div>
+              <div class="amaras-winter-body">
+                <div class="amaras-winter-rating"><span>★★★★★</span> <strong>5.0</strong></div>
+                <h3 class="amaras-winter-title" data-i18n="winter_t5_title">Термальные источники Джермука и водопад</h3>
+                <p class="amaras-winter-desc" data-i18n="winter_t5_desc">Галерея горячих минеральных вод, зимний водопад «Волосы русалки» и горный курорт.</p>
+                <div class="amaras-winter-footer">
+                  <div class="amaras-winter-price-wrap">
+                    <span class="amaras-winter-price-from" data-i18n="pop_price_from">от</span>
+                    <strong class="amaras-winter-price" data-base-price="19000">19 000 ֏</strong>
+                  </div>
+                  <div class="amaras-winter-actions">
+                    <button type="button" class="amaras-winter-cart-btn" data-i18n="btn_add_to_cart" onclick="addWinterTourToCart('winter-5', 'Термальные источники Джермука и водопад', 19000, 'assets/lodging/hotel-6.jpg')">В корзину</button>
+                    <a class="amaras-winter-book-btn" data-i18n="btn_book_tour" href="https://wa.me/37499250525?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9%20%D1%82%D1%83%D1%80%3A%20%C2%AB%D0%A2%D0%B5%D1%80%D0%BC%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B8%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%D0%B8%20%D0%94%D0%B6%D0%B5%D1%80%D0%BC%D1%83%D0%BA%D0%B0%20%D0%B8%20%D0%B2%D0%BE%D0%B4%D0%BE%D0%BF%D0%B0%D0%B4%C2%BB.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B0%D1%82%D1%8B%20%D0%B8%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B8." target="_blank" rel="noopener">Забронировать</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="amaras-winter-card">
+              <div class="amaras-winter-thumb">
+                <img src="assets/hero/echmiadzin.jpg" alt="Зимний Гюмри и Чёрная крепость" loading="lazy" decoding="async" />
+                <span class="amaras-winter-dur">9 ч.</span>
+              </div>
+              <div class="amaras-winter-body">
+                <div class="amaras-winter-rating"><span>★★★★★</span> <strong>5.0</strong></div>
+                <h3 class="amaras-winter-title" data-i18n="winter_t6_title">Зимний Гюмри и Чёрная крепость</h3>
+                <p class="amaras-winter-desc" data-i18n="winter_t6_desc">Атмосферные улочки из чёрного туфа, старинные особняки, музеи и знаменитая гюмрийская кухня.</p>
+                <div class="amaras-winter-footer">
+                  <div class="amaras-winter-price-wrap">
+                    <span class="amaras-winter-price-from" data-i18n="pop_price_from">от</span>
+                    <strong class="amaras-winter-price" data-base-price="16000">16 000 ֏</strong>
+                  </div>
+                  <div class="amaras-winter-actions">
+                    <button type="button" class="amaras-winter-cart-btn" data-i18n="btn_add_to_cart" onclick="addWinterTourToCart('winter-6', 'Зимний Гюмри и Чёрная крепость', 16000, 'assets/hero/echmiadzin.jpg')">В корзину</button>
+                    <a class="amaras-winter-book-btn" data-i18n="btn_book_tour" href="https://wa.me/37499250525?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9%20%D1%82%D1%83%D1%80%3A%20%C2%AB%D0%97%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9%20%D0%93%D1%8E%D0%BC%D1%80%D0%B8%20%D0%B8%20%D0%A7%D1%91%D1%80%D0%BD%D0%B0%D1%8F%20%D0%BA%D1%80%D0%B5%D0%BF%D0%BE%D1%81%D1%82%D1%8C%C2%BB.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B0%D1%82%D1%8B%20%D0%B8%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B8." target="_blank" rel="noopener">Забронировать</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="amaras-winter-card">
+              <div class="amaras-winter-thumb">
+                <img src="assets/hero/azhdahak.jpg" alt="Лыжи и сноуборд в Myler Mountain Resort" loading="lazy" decoding="async" />
+                <span class="amaras-winter-dur">7–8 ч.</span>
+              </div>
+              <div class="amaras-winter-body">
+                <div class="amaras-winter-rating"><span>★★★★★</span> <strong>5.0</strong></div>
+                <h3 class="amaras-winter-title" data-i18n="winter_t7_title">Лыжи и сноуборд в Myler Mountain Resort</h3>
+                <p class="amaras-winter-desc" data-i18n="winter_t7_desc">Новый горнолыжный курорт в Апаране: современные подъёмники, широкие трассы и прокат.</p>
+                <div class="amaras-winter-footer">
+                  <div class="amaras-winter-price-wrap">
+                    <span class="amaras-winter-price-from" data-i18n="pop_price_from">от</span>
+                    <strong class="amaras-winter-price" data-base-price="15000">15 000 ֏</strong>
+                  </div>
+                  <div class="amaras-winter-actions">
+                    <button type="button" class="amaras-winter-cart-btn" data-i18n="btn_add_to_cart" onclick="addWinterTourToCart('winter-7', 'Лыжи и сноуборд в Myler Mountain Resort', 15000, 'assets/hero/azhdahak.jpg')">В корзину</button>
+                    <a class="amaras-winter-book-btn" data-i18n="btn_book_tour" href="https://wa.me/37499250525?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9%20%D1%82%D1%83%D1%80%3A%20%C2%AB%D0%9B%D1%8B%D0%B6%D0%B8%20%D0%B8%20%D1%81%D0%BD%D0%BE%D1%83%D0%B1%D0%BE%D1%80%D0%B4%20%D0%B2%20Myler%20Mountain%20Resort%C2%BB.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B0%D1%82%D1%8B%20%D0%B8%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B8." target="_blank" rel="noopener">Забронировать</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="amaras-winter-card">
+              <div class="amaras-winter-thumb">
+                <img src="assets/hero/tatev.jpg" alt="Крылья Татева и зимнее ущелье Воротан" loading="lazy" decoding="async" />
+                <span class="amaras-winter-dur">12 ч.</span>
+              </div>
+              <div class="amaras-winter-body">
+                <div class="amaras-winter-rating"><span>★★★★★</span> <strong>5.0</strong></div>
+                <h3 class="amaras-winter-title" data-i18n="winter_t8_title">Крылья Татева и зимнее ущелье Воротан</h3>
+                <p class="amaras-winter-desc" data-i18n="winter_t8_desc">Полёт над заснеженным каньоном на самой длинной канатной дороге мира и древний монастырь.</p>
+                <div class="amaras-winter-footer">
+                  <div class="amaras-winter-price-wrap">
+                    <span class="amaras-winter-price-from" data-i18n="pop_price_from">от</span>
+                    <strong class="amaras-winter-price" data-base-price="22000">22 000 ֏</strong>
+                  </div>
+                  <div class="amaras-winter-actions">
+                    <button type="button" class="amaras-winter-cart-btn" data-i18n="btn_add_to_cart" onclick="addWinterTourToCart('winter-8', 'Крылья Татева и зимнее ущелье Воротан', 22000, 'assets/hero/tatev.jpg')">В корзину</button>
+                    <a class="amaras-winter-book-btn" data-i18n="btn_book_tour" href="https://wa.me/37499250525?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9%20%D1%82%D1%83%D1%80%3A%20%C2%AB%D0%9A%D1%80%D1%8B%D0%BB%D1%8C%D1%8F%20%D0%A2%D0%B0%D1%82%D0%B5%D0%B2%D0%B0%20%D0%B8%20%D0%B7%D0%B8%D0%BC%D0%BD%D0%B5%D0%B5%20%D1%83%D1%89%D0%B5%D0%BB%D1%8C%D0%B5%20%D0%92%D0%BE%D1%80%D0%BE%D1%82%D0%B0%D0%BD%C2%BB.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B0%D1%82%D1%8B%20%D0%B8%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B8." target="_blank" rel="noopener">Забронировать</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="amaras-winter-card">
+              <div class="amaras-winter-thumb">
+                <img src="assets/hero/republic-square.jpg" alt="Новогодний Ереван, Каскад и коньячный завод" loading="lazy" decoding="async" />
+                <span class="amaras-winter-dur">4–5 ч.</span>
+              </div>
+              <div class="amaras-winter-body">
+                <div class="amaras-winter-rating"><span>★★★★★</span> <strong>5.0</strong></div>
+                <h3 class="amaras-winter-title" data-i18n="winter_t9_title">Новогодний Ереван, Каскад и коньячный завод</h3>
+                <p class="amaras-winter-desc" data-i18n="winter_t9_desc">Огни Площади Республики, панорама Каскада и согревающая дегустация армянского коньяка.</p>
+                <div class="amaras-winter-footer">
+                  <div class="amaras-winter-price-wrap">
+                    <span class="amaras-winter-price-from" data-i18n="pop_price_from">от</span>
+                    <strong class="amaras-winter-price" data-base-price="12500">12 500 ֏</strong>
+                  </div>
+                  <div class="amaras-winter-actions">
+                    <button type="button" class="amaras-winter-cart-btn" data-i18n="btn_add_to_cart" onclick="addWinterTourToCart('winter-9', 'Новогодний Ереван, Каскад и коньячный завод', 12500, 'assets/hero/republic-square.jpg')">В корзину</button>
+                    <a class="amaras-winter-book-btn" data-i18n="btn_book_tour" href="https://wa.me/37499250525?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9%20%D1%82%D1%83%D1%80%3A%20%C2%AB%D0%9D%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B8%D0%B9%20%D0%95%D1%80%D0%B5%D0%B2%D0%B0%D0%BD%2C%20%D0%9A%D0%B0%D1%81%D0%BA%D0%B0%D0%B4%20%D0%B8%20%D0%BA%D0%BE%D0%BD%D1%8C%D1%8F%D1%87%D0%BD%D1%8B%D0%B9%20%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%C2%BB.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B0%D1%82%D1%8B%20%D0%B8%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B8." target="_blank" rel="noopener">Забронировать</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="amaras-winter-card">
+              <div class="amaras-winter-thumb">
+                <img src="assets/hero/azat-reservoir.jpg" alt="Зимний джип-тур: заснеженные горы и Азат" loading="lazy" decoding="async" />
+                <span class="amaras-winter-dur">7 ч.</span>
+              </div>
+              <div class="amaras-winter-body">
+                <div class="amaras-winter-rating"><span>★★★★★</span> <strong>5.0</strong></div>
+                <h3 class="amaras-winter-title" data-i18n="winter_t10_title">Зимний джип-тур: заснеженные горы и Азат</h3>
+                <p class="amaras-winter-desc" data-i18n="winter_t10_desc">Внедорожный маршрут 4×4 по зимним горным перевалам, Азатскому водохранилищу и каньонам.</p>
+                <div class="amaras-winter-footer">
+                  <div class="amaras-winter-price-wrap">
+                    <span class="amaras-winter-price-from" data-i18n="pop_price_from">от</span>
+                    <strong class="amaras-winter-price" data-base-price="24000">24 000 ֏</strong>
+                  </div>
+                  <div class="amaras-winter-actions">
+                    <button type="button" class="amaras-winter-cart-btn" data-i18n="btn_add_to_cart" onclick="addWinterTourToCart('winter-10', 'Зимний джип-тур: заснеженные горы и Азат', 24000, 'assets/hero/azat-reservoir.jpg')">В корзину</button>
+                    <a class="amaras-winter-book-btn" data-i18n="btn_book_tour" href="https://wa.me/37499250525?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9%20%D1%82%D1%83%D1%80%3A%20%C2%AB%D0%97%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%B6%D0%B8%D0%BF-%D1%82%D1%83%D1%80%3A%20%D0%B7%D0%B0%D1%81%D0%BD%D0%B5%D0%B6%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%B3%D0%BE%D1%80%D1%8B%20%D0%B8%20%D0%90%D0%B7%D0%B0%D1%82%C2%BB.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B0%D1%82%D1%8B%20%D0%B8%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B8." target="_blank" rel="noopener">Забронировать</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <script>
+        function scrollWinterTours(dir) {
+          var el = document.getElementById("amarasWinterTrack");
+          if (!el) return;
+          el.scrollBy({ left: dir * Math.max(300, el.clientWidth * 0.8), behavior: "smooth" });
+        }
+        function addWinterTourToCart(id, title, price, image) {
+          try {
+            var items = JSON.parse(localStorage.getItem("amaras_cart_items") || "[]");
+            var ex = items.find(function (x) { return x.id === id; });
+            if (ex) { ex.quantity = (ex.quantity || 1) + 1; }
+            else { items.push({ id: id, tourId: id, title: title, price: price, basePriceAmd: price, quantity: 1, image: image, category: "winter" }); }
+            localStorage.setItem("amaras_cart_items", JSON.stringify(items));
+            if (typeof updateCartBadge === "function") updateCartBadge();
+            if (window.AmarasToast && typeof window.AmarasToast.show === "function") window.AmarasToast.show("Тур добавлен в корзину!", "success");
+            else if (typeof window.showToast === "function") window.showToast("Тур добавлен в корзину!");
+          } catch (e) {}
+        }
+      </script>
       <!-- ==========================================================================
              ARMENIA TRAVEL BLOG SECTION (Блог о путешествиях в Армению)
              ========================================================================== -->
