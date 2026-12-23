@@ -7358,36 +7358,52 @@ ${itemsText}
   }
 }
 
-// Intercept Add to Cart click and save item to cart storage
+function extractTourFromCard(card) {
+  if (!card) return null;
+  const titleEl = card.querySelector('.amaras-cat-card-title') || card.querySelector('.amaras-winter-title') || card.querySelector('.amaras-pop-tour-name') || card.querySelector('h3');
+  const priceEl = card.querySelector('.amaras-cat-card-price-val') || card.querySelector('.amaras-winter-price-val') || card.querySelector('[data-base-price]') || card.querySelector('.amaras-pop-price-val');
+  const imgEl = card.querySelector('img');
+  const routeEl = card.querySelector('.amaras-cat-card-features') || card.querySelector('.amaras-winter-meta') || card.querySelector('.amaras-pop-tour-route');
+
+  const title = titleEl ? titleEl.textContent.trim() : 'Экскурсионный тур';
+  let price = 12000;
+  if (priceEl) {
+    const baseAttr = priceEl.getAttribute('data-base-price');
+    if (baseAttr) {
+      price = parseInt(baseAttr, 10) || 12000;
+    } else {
+      const raw = priceEl.textContent.replace(/[^\d]/g, '');
+      price = parseInt(raw, 10) || 12000;
+    }
+  }
+  const image = imgEl ? (imgEl.getAttribute('src') || 'assets/hero/tour-1-khorvirap.jpg') : 'assets/hero/tour-1-khorvirap.jpg';
+  const route = routeEl ? routeEl.textContent.trim() : '';
+  const id = title.toLowerCase().replace(/[^a-zа-яё0-9]/gi, '_');
+  const prefDate = card.getAttribute('data-preferred-date') || '';
+  const prefGuide = card.getAttribute('data-preferred-guide') || '';
+  const metaNote = card.getAttribute('data-stage2-meta') || '';
+  return { id, title, price, image, route, quantity: 1, date: prefDate, guideLang: prefGuide, metaNote };
+}
+
+// Intercept Add to Cart & Book Now clicks (route "Забронировать" to online cart/checkout instead of WhatsApp)
 document.addEventListener('click', (e) => {
   const btn = e.target.closest('.amaras-btn-cart');
   if (btn) {
-    const card = btn.closest('.amaras-cat-tour-card') || btn.closest('.amaras-pop-tour-card') || btn.closest('.w-dyn-item') || btn.closest('.amaras-card-actions').parentElement;
-    if (card) {
-      const titleEl = card.querySelector('.amaras-cat-card-title') || card.querySelector('.amaras-pop-tour-name') || card.querySelector('h3');
-      const priceEl = card.querySelector('.amaras-cat-card-price-val') || card.querySelector('.amaras-pop-price-val');
-      const imgEl = card.querySelector('img');
-      const routeEl = card.querySelector('.amaras-cat-card-features') || card.querySelector('.amaras-pop-tour-route');
+    const card = btn.closest('.amaras-cat-tour-card') || btn.closest('.amaras-winter-card') || btn.closest('.amaras-pop-tour-card') || btn.closest('.w-dyn-item') || (btn.closest('.amaras-card-actions') && btn.closest('.amaras-card-actions').parentElement);
+    const item = extractTourFromCard(card);
+    if (item) addToCart(item);
+    return;
+  }
 
-      const title = titleEl ? titleEl.textContent.trim() : 'Экскурсионный тур';
-      let price = 12000;
-      if (priceEl) {
-        const baseAttr = priceEl.getAttribute('data-base-price');
-        if (baseAttr) {
-          price = parseInt(baseAttr, 10) || 12000;
-        } else {
-          const raw = priceEl.textContent.replace(/[^\d]/g, '');
-          price = parseInt(raw, 10) || 12000;
-        }
-      }
-      const image = imgEl ? (imgEl.getAttribute('src') || 'assets/hero/tour-1-khorvirap.jpg') : 'assets/hero/tour-1-khorvirap.jpg';
-      const route = routeEl ? routeEl.textContent.trim() : '';
-      const id = title.toLowerCase().replace(/[^a-zа-яё0-9]/gi, '_');
-      const prefDate = card.getAttribute('data-preferred-date') || '';
-      const prefGuide = card.getAttribute('data-preferred-guide') || '';
-      const metaNote = card.getAttribute('data-stage2-meta') || '';
-
-      addToCart({ id, title, price, image, route, quantity: 1, date: prefDate, guideLang: prefGuide, metaNote });
+  const bookBtn = e.target.closest('.amaras-cat-card-btn, .amaras-winter-book-btn');
+  if (bookBtn && !bookBtn.hasAttribute('data-keep-wa')) {
+    const card = bookBtn.closest('.amaras-cat-tour-card') || bookBtn.closest('.amaras-winter-card') || bookBtn.closest('.amaras-pop-tour-card') || bookBtn.closest('.w-dyn-item');
+    const item = extractTourFromCard(card);
+    if (item) {
+      e.preventDefault();
+      e.stopPropagation();
+      addToCart(item);
+      window.location.href = 'cart.html';
     }
   }
 });

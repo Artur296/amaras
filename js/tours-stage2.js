@@ -952,14 +952,9 @@
         card.setAttribute('data-preferred-guide', state.guide === 'none' ? '' : state.guide);
 
         if (waBtn) {
-          var tourTitle = titleEl ? titleEl.textContent.trim() : 'Индивидуальный тур';
-          var waText = 'Здравствуйте! Хочу забронировать индивидуальный тур: «' + tourTitle + '».' +
-            '\n• Участников: ' + res.pax + ' чел.' +
-            '\n• Тип авто: ' + ((res.tier && res.tier.typeNames && res.tier.typeNames.RU) || 'Седан') +
-            '\n• Класс авто: ' + res.vehicleClass.names.RU +
-            '\n• Гид: ' + (state.guide === 'none' ? 'Без гида' : getGuideDisplay(state.guide, 'RU')) +
-            '\n• Стоимость за тур: ' + formatMoney(res.totalAmd) + ' (≈ ' + formatMoney(res.perPersonAmd) + ' / чел.)';
-          waBtn.href = 'https://wa.me/37499250525?text=' + encodeURIComponent(waText);
+          waBtn.href = 'cart.html';
+          waBtn.removeAttribute('target');
+          waBtn.removeAttribute('rel');
         }
       });
     }

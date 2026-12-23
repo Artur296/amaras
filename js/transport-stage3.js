@@ -1187,6 +1187,29 @@
     }
     if (notes) lines.push(txt.waNotes + ': ' + notes);
 
+    if (!b.isCustom && Number(b.price) > 0) {
+      var cartTitle = b.mode === 'hourly'
+        ? (b.classTitle + ' (' + b.durLabel + ')')
+        : (b.from + ' → ' + b.to + ' (' + b.name + ')');
+      var metaParts = [];
+      if (b.mode === 'transfer' && b.tripType === 'roundtrip') metaParts.push('Туда-обратно');
+      if (b.childSeat) metaParts.push('Детское кресло');
+      if (b.meetGreet) metaParts.push('Встреча с табличкой');
+      if (addr) metaParts.push(addr);
+      pushItemToUnifiedCart({
+        id: (b.mode === 'hourly' ? 'hourly_' : 'transfer_') + Date.now(),
+        title: cartTitle,
+        price: Math.round(b.price),
+        image: 'assets/fleet/mercedes_benz_s_class_w223.jpg',
+        date: dt || ((b.date || '') + (b.time ? (' ' + b.time) : '')).trim(),
+        metaNote: metaParts.join(' • '),
+        quantity: 1
+      });
+      closeTransferBookingModal();
+      global.location.href = 'cart.html';
+      return;
+    }
+
     var waUrl = 'https://wa.me/37499250525?text=' + encodeURIComponent(lines.join('\n'));
     global.open(waUrl, '_blank');
     closeTransferBookingModal();
