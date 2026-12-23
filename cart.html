@@ -463,6 +463,38 @@
       <!-- Cart Container managed by JS -->
       <div id="cartPageContainer">
         
+        <!-- 4-Step Checkout Stepper (Hyur-style clarity) -->
+        <nav class="amaras-cart-stepper" aria-label="Этапы оформления заказа">
+          <div class="amaras-step-item is-active" data-step="1">
+            <div class="amaras-step-num">1</div>
+            <div class="amaras-step-body">
+              <div class="amaras-step-title">Шаг 1 / 4 • Корзина</div>
+              <div class="amaras-step-sub">Проверьте туры и даты</div>
+            </div>
+          </div>
+          <div class="amaras-step-item is-active" data-step="2">
+            <div class="amaras-step-num">2</div>
+            <div class="amaras-step-body">
+              <div class="amaras-step-title">Данные клиента</div>
+              <div class="amaras-step-sub">Контакты для ваучера</div>
+            </div>
+          </div>
+          <div class="amaras-step-item" data-step="3">
+            <div class="amaras-step-num">3</div>
+            <div class="amaras-step-body">
+              <div class="amaras-step-title">Оплата 100%</div>
+              <div class="amaras-step-sub">IDBank или ВТБ (МИР)</div>
+            </div>
+          </div>
+          <div class="amaras-step-item" data-step="4">
+            <div class="amaras-step-num">4</div>
+            <div class="amaras-step-body">
+              <div class="amaras-step-title">Подтверждение</div>
+              <div class="amaras-step-sub">Ваучер и квитанция</div>
+            </div>
+          </div>
+        </nav>
+
         <!-- Empty State -->
         <div id="cartEmptyState" class="amaras-cart-empty" style="display: none;">
           <div class="amaras-cart-empty-icon">
@@ -483,28 +515,93 @@
         <!-- Filled State -->
         <div id="cartFilledState" class="amaras-cart-layout" style="display: none;">
           
-          <!-- Left: Items List -->
-          <div class="amaras-cart-items-card">
-            <div id="cartItemsList" class="amaras-cart-items-list">
-              <!-- Dynamically rendered by renderCartPage() -->
-            </div>
-            <!-- Cross-sell: 1-click Zvartnots Airport Transfer -->
-            <div class="amaras-cart-upsell" id="cartAirportUpsell" style="display: none;">
-              <div class="amaras-cart-upsell-info">
-                <strong data-i18n="cart_upsell_title">Добавить трансфер из аэропорта Звартноц?</strong>
-                <span data-i18n="cart_upsell_sub">Встреча с табличкой в зале прилёта + доставка до вашего отеля в Ереване (класс Стандарт).</span>
+          <!-- Left Column: Step 1 (Items) + Step 2 (Customer Details) -->
+          <div class="amaras-cart-main-col">
+            <div class="amaras-cart-items-card">
+              <div class="amaras-cart-section-head">
+                <span class="amaras-cart-step-badge">1</span>
+                <div>
+                  <h2 class="amaras-cart-section-title">Выбранные туры и услуги</h2>
+                  <p class="amaras-cart-section-sub">Проверьте маршрут, даты и количество участников</p>
+                </div>
               </div>
-              <button type="button" class="amaras-cart-upsell-btn" onclick="addCartAirportTransfer()" data-i18n="cart_upsell_btn">+ Добавить за 7 000 ֏</button>
+              <div id="cartItemsList" class="amaras-cart-items-list">
+                <!-- Dynamically rendered by renderCartPage() -->
+              </div>
+              <!-- Cross-sell: 1-click Zvartnots Airport Transfer -->
+              <div class="amaras-cart-upsell" id="cartAirportUpsell" style="display: none;">
+                <div class="amaras-cart-upsell-info">
+                  <strong data-i18n="cart_upsell_title">Добавить трансфер из аэропорта Звартноц?</strong>
+                  <span data-i18n="cart_upsell_sub">Встреча с табличкой в зале прилёта + доставка до вашего отеля в Ереване (класс Стандарт).</span>
+                </div>
+                <button type="button" class="amaras-cart-upsell-btn" onclick="addCartAirportTransfer()" data-i18n="cart_upsell_btn">+ Добавить за 7 000 ֏</button>
+              </div>
+              <div class="amaras-cart-items-footer">
+                <a href="tours-group.html" class="amaras-cart-btn-back" data-i18n="cart_btn_continue">← Продолжить выбор туров</a>
+                <button type="button" class="amaras-cart-btn-clear" onclick="clearCart()" data-i18n="cart_btn_clear">Очистить корзину</button>
+              </div>
             </div>
-            <div class="amaras-cart-items-footer">
-              <a href="tours-group.html" class="amaras-cart-btn-back" data-i18n="cart_btn_continue">← Продолжить выбор туров</a>
-              <button type="button" class="amaras-cart-btn-clear" onclick="clearCart()" data-i18n="cart_btn_clear">Очистить корзину</button>
+
+            <!-- Step 2: Customer Details Card -->
+            <div class="amaras-cart-customer-card">
+              <div class="amaras-cart-section-head">
+                <span class="amaras-cart-step-badge">2</span>
+                <div>
+                  <h2 class="amaras-cart-section-title">Данные клиента</h2>
+                  <p class="amaras-cart-section-sub">Введите реальные контакты для получения ваучера и связи с гидом</p>
+                </div>
+              </div>
+
+              <div class="amaras-cart-form-grid">
+                <div class="amaras-cart-form-group">
+                  <label for="cartInputName" class="amaras-cart-form-label" data-i18n="cart_form_name">Ваше имя *</label>
+                  <input type="text" id="cartInputName" class="amaras-cart-input" placeholder="Как к вам обращаться" data-i18n-placeholder="cart_form_name_placeholder" required />
+                </div>
+                <div class="amaras-cart-form-group">
+                  <label for="cartInputPhone" class="amaras-cart-form-label" data-i18n="cart_form_phone">Телефон / WhatsApp *</label>
+                  <div class="amaras-phone-field" id="cartPhoneField">
+                    <select id="cartPhoneCountry" class="amaras-phone-country" aria-label="Код страны">
+                      <option value="+374" data-min="8" data-max="8" data-ph="77 123456" selected>🇦🇲 +374</option>
+                      <option value="+7" data-min="10" data-max="10" data-ph="999 123-45-67">🇷🇺 +7</option>
+                      <option value="+995" data-min="9" data-max="9" data-ph="555 12 34 56">🇬🇪 +995</option>
+                      <option value="+1" data-min="10" data-max="10" data-ph="202 555 0143">🇺🇸 +1</option>
+                      <option value="+33" data-min="9" data-max="9" data-ph="6 12 34 56 78">🇫🇷 +33</option>
+                      <option value="+49" data-min="10" data-max="11" data-ph="151 23456789">🇩🇪 +49</option>
+                      <option value="+39" data-min="9" data-max="10" data-ph="312 345 6789">🇮🇹 +39</option>
+                      <option value="+34" data-min="9" data-max="9" data-ph="612 34 56 78">🇪🇸 +34</option>
+                      <option value="+44" data-min="10" data-max="10" data-ph="7700 900123">🇬🇧 +44</option>
+                      <option value="+971" data-min="9" data-max="9" data-ph="50 123 4567">🇦🇪 +971</option>
+                      <option value="other" data-min="7" data-max="15" data-ph="+374 77 123456">🌍 +...</option>
+                    </select>
+                    <input type="tel" id="cartInputPhone" class="amaras-phone-number" inputmode="tel" autocomplete="tel-national" placeholder="77 123456" required />
+                  </div>
+                  <div id="cartPhoneError" class="amaras-field-error" style="display:none;"></div>
+                </div>
+                <div class="amaras-cart-form-group">
+                  <label for="cartInputEmail" class="amaras-cart-form-label" data-i18n="cart_form_email">Email для ваучера *</label>
+                  <input type="email" id="cartInputEmail" class="amaras-cart-input" placeholder="you@gmail.com" autocomplete="email" required />
+                  <div id="cartEmailError" class="amaras-field-error" style="display:none;"></div>
+                </div>
+                <div class="amaras-cart-form-group">
+                  <label for="cartInputDate" class="amaras-cart-form-label" data-i18n="cart_form_date">Желаемая дата первой поездки</label>
+                  <input type="date" id="cartInputDate" class="amaras-cart-input" />
+                </div>
+                <div class="amaras-cart-form-group is-full">
+                  <label for="cartInputComment" class="amaras-cart-form-label" data-i18n="cart_form_comment">Комментарий или пожелания</label>
+                  <textarea id="cartInputComment" class="amaras-cart-textarea" rows="2" placeholder="Детские кресла, отель для трансфера, пожелания по времени..." data-i18n-placeholder="cart_form_comment_placeholder"></textarea>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- Right: Summary & WhatsApp Booking Form -->
+          <!-- Right Column (Sticky): Step 3 Summary & Online Payment -->
           <div class="amaras-cart-summary-card">
-            <h3 class="amaras-cart-summary-title" data-i18n="cart_order_summary">Детали бронирования</h3>
+            <div class="amaras-cart-section-head is-compact">
+              <span class="amaras-cart-step-badge">3</span>
+              <div>
+                <h3 class="amaras-cart-summary-title" data-i18n="cart_order_summary" style="margin:0;">Детали бронирования</h3>
+              </div>
+            </div>
             
             <div class="amaras-cart-summary-rows">
               <div class="amaras-cart-summary-row">
@@ -525,47 +622,6 @@
               <div class="amaras-cart-summary-row is-total">
                 <span data-i18n="cart_total_price">Итого к оплате:</span>
                 <strong id="cartSumTotalPrice">0 ֏</strong>
-              </div>
-            </div>
-
-            <!-- Booking Form -->
-            <div class="amaras-cart-form">
-              <div class="amaras-cart-form-group">
-                <label for="cartInputName" class="amaras-cart-form-label" data-i18n="cart_form_name">Ваше имя *</label>
-                <input type="text" id="cartInputName" class="amaras-cart-input" placeholder="Как к вам обращаться" data-i18n-placeholder="cart_form_name_placeholder" required />
-              </div>
-              <div class="amaras-cart-form-group">
-                <label for="cartInputPhone" class="amaras-cart-form-label" data-i18n="cart_form_phone">Телефон / WhatsApp *</label>
-                <div class="amaras-phone-field" id="cartPhoneField">
-                  <select id="cartPhoneCountry" class="amaras-phone-country" aria-label="Код страны">
-                    <option value="+374" data-min="8" data-max="8" data-ph="77 123456" selected>🇦🇲 +374</option>
-                    <option value="+7" data-min="10" data-max="10" data-ph="999 123-45-67">🇷🇺 +7</option>
-                    <option value="+995" data-min="9" data-max="9" data-ph="555 12 34 56">🇬🇪 +995</option>
-                    <option value="+1" data-min="10" data-max="10" data-ph="202 555 0143">🇺🇸 +1</option>
-                    <option value="+33" data-min="9" data-max="9" data-ph="6 12 34 56 78">🇫🇷 +33</option>
-                    <option value="+49" data-min="10" data-max="11" data-ph="151 23456789">🇩🇪 +49</option>
-                    <option value="+39" data-min="9" data-max="10" data-ph="312 345 6789">🇮🇹 +39</option>
-                    <option value="+34" data-min="9" data-max="9" data-ph="612 34 56 78">🇪🇸 +34</option>
-                    <option value="+44" data-min="10" data-max="10" data-ph="7700 900123">🇬🇧 +44</option>
-                    <option value="+971" data-min="9" data-max="9" data-ph="50 123 4567">🇦🇪 +971</option>
-                    <option value="other" data-min="7" data-max="15" data-ph="+374 77 123456">🌍 +...</option>
-                  </select>
-                  <input type="tel" id="cartInputPhone" class="amaras-phone-number" inputmode="tel" autocomplete="tel-national" placeholder="77 123456" required />
-                </div>
-                <div id="cartPhoneError" class="amaras-field-error" style="display:none;"></div>
-              </div>
-              <div class="amaras-cart-form-group">
-                <label for="cartInputEmail" class="amaras-cart-form-label" data-i18n="cart_form_email">Email для ваучера *</label>
-                <input type="email" id="cartInputEmail" class="amaras-cart-input" placeholder="you@gmail.com" autocomplete="email" required />
-                <div id="cartEmailError" class="amaras-field-error" style="display:none;"></div>
-              </div>
-              <div class="amaras-cart-form-group">
-                <label for="cartInputDate" class="amaras-cart-form-label" data-i18n="cart_form_date">Желаемая дата первой поездки</label>
-                <input type="date" id="cartInputDate" class="amaras-cart-input" />
-              </div>
-              <div class="amaras-cart-form-group">
-                <label for="cartInputComment" class="amaras-cart-form-label" data-i18n="cart_form_comment">Комментарий или пожелания</label>
-                <textarea id="cartInputComment" class="amaras-cart-textarea" rows="2" placeholder="Детские кресла, отель для трансфера, пожелания по времени..." data-i18n-placeholder="cart_form_comment_placeholder"></textarea>
               </div>
             </div>
 
