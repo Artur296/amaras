@@ -121,11 +121,23 @@ module.exports = async function handler(req, res) {
   const paymentMethod = String((body && body.paymentMethod) || 'card');
   const prepaymentPercent = Number(body && body.prepaymentPercent);
 
-  if (!customer.name || !String(customer.name).trim()) {
-    return sendJson(res, 400, { ok: false, error: 'Customer name is required' });
+  const customerName = String(customer.name || '').trim();
+  const customerPhone = String(customer.phone || '').trim();
+  const customerEmail = String(customer.email || '').trim().toLowerCase();
+  const phoneDigits = customerPhone.replace(/\D/g, '');
+  const blockedDomains = ['example.com', 'example.org', 'test.com', 'test.ru', 'domain.com', 'mailinator.com', 'tempmail.com', '10minutemail.com', 'guerrillamail.com', 'yopmail.com', 'trashmail.com', 'fakeinbox.com', 'asd.com', 'qwe.com', 'aaa.ru'];
+
+  if (!customerName || customerName.replace(/[^a-zA-Zа-яА-ЯёЁ\u0531-\u058F]/g, '').length < 2) {
+    return sendJson(res, 400, { ok: false, error: 'Valid customer name is required' });
   }
-  if (!customer.phone || !String(customer.phone).trim()) {
-    return sendJson(res, 400, { ok: false, error: 'Customer phone is required' });
+  if (!phoneDigits || phoneDigits.length < 8 || phoneDigits.length > 15 || /^(\d)\1+$/.test(phoneDigits)) {
+    return sendJson(res, 400, { ok: false, error: 'Valid customer phone is required' });
+  }
+  if (customerEmail) {
+    const emailDomain = customerEmail.split('@')[1] || '';
+    if (!/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/.test(customerEmail) || blockedDomains.includes(emailDomain)) {
+      return sendJson(res, 400, { ok: false, error: 'Valid customer email is required' });
+    }
   }
   if (items.length === 0) {
     return sendJson(res, 400, { ok: false, error: 'Order items cannot be empty' });

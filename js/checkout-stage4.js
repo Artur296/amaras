@@ -175,25 +175,8 @@
     }
   };
 
-  var PROMO_CODES = {
-    AMARAS5: 5,
-    WELCOME10: 10,
-    AMARAS10: 10
-  };
-  try {
-    if (typeof localStorage !== 'undefined') {
-      var _cmsRaw = localStorage.getItem('amaras_cms_overrides_v1');
-      var _cms = _cmsRaw ? JSON.parse(_cmsRaw) : null;
-      if (_cms && _cms.promos && typeof _cms.promos === 'object') {
-        PROMO_CODES = Object.assign({}, _cms.promos);
-      }
-    }
-  } catch (e) { }
-
   var state = {
-    paymentMethod: 'card', // 'apple_pay' | 'google_pay' | 'card'
-    promoCode: '',
-    promoPercent: 0,
+    paymentMethod: 'card', // 'apple_pay' | 'google_pay' | 'card' | 'mir'
     lastOrder: null,
     isSubmitting: false
   };
@@ -249,17 +232,15 @@
       totalAmd += itemSubtotal(list[i]);
     }
     totalAmd = Math.round(totalAmd);
-    var discountAmd = state.promoPercent > 0 ? Math.round(totalAmd * state.promoPercent / 100) : 0;
-    var payable = Math.max(0, totalAmd - discountAmd);
     return {
       itemCount: list.length,
       totalGuests: totalGuests,
       subtotalAmd: totalAmd,
-      discountAmd: discountAmd,
-      promoCode: state.promoCode || '',
-      totalAmd: payable,
+      discountAmd: 0,
+      promoCode: '',
+      totalAmd: totalAmd,
       prepaymentPercent: 100,
-      payableNowAmd: payable
+      payableNowAmd: totalAmd
     };
   }
 
@@ -600,6 +581,121 @@
     }
   }
 
+  var BLOCKED_EMAIL_DOMAINS = [
+    'example.com', 'example.org', 'example.net', 'test.com', 'test.ru', 'domain.com',
+    'mailinator.com', 'tempmail.com', '10minutemail.com', 'guerrillamail.com',
+    'yopmail.com', 'trashmail.com', 'fakeinbox.com', 'nomail.com', 'sharklasers.com',
+    'asd.com', 'qwe.com', 'aaa.ru', 'zzz.com', 'fake.com'
+  ];
+
+  function isRepeatedOrSequentialDigits(digits) {
+    if (!digits || digits.length < 6) return true;
+    if (/^(\d)\1+$/.test(digits)) return true;
+    var asc = '01234567890123456789';
+    var desc = '98765432109876543210';
+    if (asc.indexOf(digits) !== -1 || desc.indexOf(digits) !== -1) return true;
+    if (/^(\d{2})\1{2,}$/.test(digits)) return true;
+    return false;
+  }
+
+  function validateCustomerPhone(rawPhone, countrySelect) {
+    var digits = String(rawPhone || '').replace(/\D/g, '');
+    var code = countrySelect ? countrySelect.value : '+374';
+    var opt = (countrySelect && countrySelect.selectedIndex >= 0) ? countrySelect.options[countrySelect.selectedIndex] : null;
+    var minLen = opt ? (parseInt(opt.getAttribute('data-min'), 10) || 7) : 7;
+    var maxLen = opt ? (parseInt(opt.getAttribute('data-max'), 10) || 15) : 15;
+
+    if (!digits || digits.length < minLen || digits.length > maxLen) {
+      return { ok: false, error: 'Введите корректный номер телефона (' + (minLen === maxLen ? minLen : (minLen + '–' + maxLen)) + ' цифр).' };
+    }
+    if (isRepeatedOrSequentialDigits(digits)) {
+      return { ok: false, error: 'Пожалуйста, укажите реальный номер телефона.' };
+    }
+    if (code === '+374' && /^0/.test(digits)) {
+      return { ok: false, error: 'Для Армении (+374) вводите номер без начального 0 (например, 77 123456).' };
+    }
+    var full = code === 'other' ? ('+' + digits) : (code + ' ' + String(rawPhone || '').trim());
+    return { ok: true, formatted: full };
+  }
+
+  function validateCustomerEmail(rawEmail) {
+    var email = String(rawEmail || '').trim().toLowerCase();
+    var re = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/;
+    if (!re.test(email) || email.indexOf('..') !== -1) {
+      return { ok: false, error: 'Введите корректный Email (например, name@gmail.com).' };
+    }
+    var parts = email.split('@');
+    var local = parts[0] || '';
+    var domain = parts[1] || '';
+    var tld = domain.split('.').pop() || '';
+    if (local.length < 2 || tld.length < 2 || /^\d+$/.test(tld)) {
+      return { ok: false, error: 'Проверьте домен Email адреса.' };
+    }
+    if (BLOCKED_EMAIL_DOMAINS.indexOf(domain) !== -1 || (/^(test|fake|asdf|qwer|1234)+$/.test(local) && domain.indexOf('mail') === -1)) {
+      return { ok: false, error: 'Укажите ваш реальный Email для получения ваучера.' };
+    }
+    return { ok: true, email: email };
+  }
+
+  function initPhoneFieldBehavior() {
+    var countryEl = document.getElementById('cartPhoneCountry');
+    var phoneEl = document.getElementById('cartInputPhone');
+    if (!countryEl || !phoneEl || phoneEl.getAttribute('data-phone-init')) return;
+    phoneEl.setAttribute('data-phone-init', '1');
+
+    function syncPlaceholder() {
+      var opt = countryEl.options[countryEl.selectedIndex];
+      var ph = opt ? opt.getAttribute('data-ph') : '77 123456';
+      if (ph) phoneEl.placeholder = ph;
+    }
+    syncPlaceholder();
+
+    countryEl.addEventListener('change', function () {
+      syncPlaceholder();
+      var errEl = document.getElementById('cartPhoneError');
+      var wrap = document.getElementById('cartPhoneField');
+      if (errEl) errEl.style.display = 'none';
+      if (wrap) wrap.classList.remove('is-invalid');
+    });
+
+    phoneEl.addEventListener('input', function () {
+      var val = phoneEl.value;
+      if (val.charAt(0) === '+') {
+        var digits = val.replace(/\D/g, '');
+        var matched = false;
+        for (var i = 0; i < countryEl.options.length; i++) {
+          var c = countryEl.options[i].value;
+          if (c !== 'other') {
+            var cDigits = c.replace('+', '');
+            if (digits.indexOf(cDigits) === 0 && digits.length > cDigits.length) {
+              countryEl.value = c;
+              syncPlaceholder();
+              phoneEl.value = digits.slice(cDigits.length);
+              matched = true;
+              break;
+            }
+          }
+        }
+        if (!matched) phoneEl.value = val.replace(/[^\d\s()-]/g, '');
+      } else {
+        phoneEl.value = val.replace(/[^\d\s()-]/g, '');
+      }
+      var errEl = document.getElementById('cartPhoneError');
+      var wrap = document.getElementById('cartPhoneField');
+      if (errEl) errEl.style.display = 'none';
+      if (wrap) wrap.classList.remove('is-invalid');
+    });
+
+    var emailEl = document.getElementById('cartInputEmail');
+    if (emailEl) {
+      emailEl.addEventListener('input', function () {
+        var errEl = document.getElementById('cartEmailError');
+        if (errEl) errEl.style.display = 'none';
+        emailEl.classList.remove('is-invalid');
+      });
+    }
+  }
+
   async function processOnlineCheckout() {
     if (state.isSubmitting) return;
     var lang = getLang();
@@ -609,31 +705,63 @@
 
     var nameEl = document.getElementById('cartInputName');
     var phoneEl = document.getElementById('cartInputPhone');
+    var countryEl = document.getElementById('cartPhoneCountry');
+    var phoneWrap = document.getElementById('cartPhoneField');
+    var phoneErrEl = document.getElementById('cartPhoneError');
     var emailEl = document.getElementById('cartInputEmail');
+    var emailErrEl = document.getElementById('cartEmailError');
     var dateEl = document.getElementById('cartInputDate');
     var commentEl = document.getElementById('cartInputComment');
 
-    [nameEl, phoneEl, emailEl].forEach(function (el) {
+    [nameEl, phoneEl, phoneWrap, emailEl].forEach(function (el) {
       if (el) el.classList.remove('is-invalid');
     });
+    if (phoneErrEl) phoneErrEl.style.display = 'none';
+    if (emailErrEl) emailErrEl.style.display = 'none';
 
     var name = nameEl ? nameEl.value.trim() : '';
-    var phone = phoneEl ? phoneEl.value.trim() : '';
-    var email = emailEl ? emailEl.value.trim() : '';
+    var rawPhone = phoneEl ? phoneEl.value.trim() : '';
+    var rawEmail = emailEl ? emailEl.value.trim() : '';
     var valid = true;
 
-    if (!name) { valid = false; if (nameEl) nameEl.classList.add('is-invalid'); }
-    if (!phone) { valid = false; if (phoneEl) phoneEl.classList.add('is-invalid'); }
-    if (!email || email.indexOf('@') === -1) { valid = false; if (emailEl) emailEl.classList.add('is-invalid'); }
+    if (!name || name.replace(/[^a-zA-Zа-яА-ЯёЁ\u0531-\u058F]/g, '').length < 2) {
+      valid = false;
+      if (nameEl) nameEl.classList.add('is-invalid');
+    }
+
+    var phoneCheck = validateCustomerPhone(rawPhone, countryEl);
+    if (!phoneCheck.ok) {
+      valid = false;
+      if (phoneWrap) phoneWrap.classList.add('is-invalid');
+      else if (phoneEl) phoneEl.classList.add('is-invalid');
+      if (phoneErrEl) {
+        phoneErrEl.textContent = phoneCheck.error;
+        phoneErrEl.style.display = 'block';
+      }
+    }
+
+    var emailCheck = validateCustomerEmail(rawEmail);
+    if (!emailCheck.ok) {
+      valid = false;
+      if (emailEl) emailEl.classList.add('is-invalid');
+      if (emailErrEl) {
+        emailErrEl.textContent = emailCheck.error;
+        emailErrEl.style.display = 'block';
+      }
+    }
 
     if (!valid) {
+      var errText = (!phoneCheck.ok ? phoneCheck.error : (!emailCheck.ok ? emailCheck.error : t.errRequired));
       if (global.AmarasToast && global.AmarasToast.show) {
-        global.AmarasToast.show(t.errRequired, 'error');
+        global.AmarasToast.show(errText, 'error');
       } else if (typeof global.alert === 'function') {
-        global.alert(t.errRequired);
+        global.alert(errText);
       }
       return;
     }
+
+    var phone = phoneCheck.formatted;
+    var email = emailCheck.email;
 
     var consentCb = document.getElementById('cartConsentCheckbox');
     if (consentCb && !consentCb.checked) {
@@ -919,6 +1047,7 @@
     if (typeof document === 'undefined') return;
     if (!document.getElementById('cartPageContainer')) return;
     bindInputs();
+    initPhoneFieldBehavior();
     updateCheckoutUI();
     handlePaymentReturn();
   }
@@ -940,7 +1069,6 @@
   global.processAmarasOnlineCheckout = processOnlineCheckout;
   global.closeCartOrderSuccessModal = closeOrderSuccessModal;
   global.copyAmarasOrderDetails = copyOrderDetails;
-  global.applyCartPromoCode = applyPromoCode;
   global.addCartAirportTransfer = addAirportTransferUpsell;
   global.printAmarasVoucher = printVoucher;
 

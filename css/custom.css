@@ -19515,3 +19515,77 @@ textarea[aria-invalid="true"],
     gap: 14px;
   }
 }
+
+
+/* ==========================================================================
+   COUNTRY CODE PHONE INPUT & STRICT VALIDATION ERRORS
+   ========================================================================== */
+.amaras-phone-field {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: #FFFFFF;
+  border: 1.5px solid #E2E5EB;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.amaras-phone-field:focus-within {
+  border-color: #586EFF;
+  box-shadow: 0 0 0 3px rgba(88, 110, 255, 0.14);
+}
+
+.amaras-phone-field.is-invalid,
+.amaras-cart-input.is-invalid {
+  border-color: #EF4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12) !important;
+}
+
+.amaras-phone-country {
+  appearance: auto;
+  border: none;
+  border-right: 1px solid #E5E7EB;
+  background: #F9FAFB;
+  color: #1F242D;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 10px 11px 12px;
+  cursor: pointer;
+  outline: none;
+  flex-shrink: 0;
+}
+
+.amaras-phone-number {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: #1F242D;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 11px 14px;
+  outline: none;
+}
+
+.amaras-phone-number::placeholder {
+  color: #C4C9D4;
+  font-weight: 400;
+}
+
+.amaras-field-error {
+  margin-top: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #DC2626;
+  line-height: 1.35;
+}
+
+@media (max-width: 767px) {
+  .amaras-phone-country,
+  .amaras-phone-number {
+    font-size: 16px;
+  }
+}

@@ -515,10 +515,6 @@
                 <span data-i18n="cart_total_guests">Всего участников:</span>
                 <strong id="cartSumGuestsCount">0</strong>
               </div>
-              <div class="amaras-cart-summary-row is-discount" id="cartDiscountRow" style="display: none;">
-                <span data-i18n="cart_promo_discount">Скидка по промокоду:</span>
-                <strong id="cartDiscountAmount">−0 ֏</strong>
-              </div>
               <div class="amaras-cart-summary-row is-prepay" id="cartPrepayRow">
                 <span data-i18n="cart_prepay_label">Предоплата (100%):</span>
                 <strong id="cartPrepayAmount">0 ֏</strong>
@@ -532,15 +528,6 @@
               </div>
             </div>
 
-            <!-- Promo Code -->
-            <div class="amaras-cart-promo-wrap">
-              <div class="amaras-cart-promo-row">
-                <input type="text" id="cartPromoInput" class="amaras-cart-input" placeholder="Промокод (например AMARAS5)" data-i18n-placeholder="cart_promo_ph" autocomplete="off" />
-                <button type="button" class="amaras-cart-promo-btn" onclick="applyCartPromoCode()" data-i18n="cart_promo_apply">Применить</button>
-              </div>
-              <div id="cartPromoMsg" class="amaras-cart-promo-msg"></div>
-            </div>
-
             <!-- Booking Form -->
             <div class="amaras-cart-form">
               <div class="amaras-cart-form-group">
@@ -549,11 +536,28 @@
               </div>
               <div class="amaras-cart-form-group">
                 <label for="cartInputPhone" class="amaras-cart-form-label" data-i18n="cart_form_phone">Телефон / WhatsApp *</label>
-                <input type="tel" id="cartInputPhone" class="amaras-cart-input" placeholder="+7 (999) 000-00-00" data-i18n-placeholder="cart_form_phone_placeholder" required />
+                <div class="amaras-phone-field" id="cartPhoneField">
+                  <select id="cartPhoneCountry" class="amaras-phone-country" aria-label="Код страны">
+                    <option value="+374" data-min="8" data-max="8" data-ph="77 123456" selected>🇦🇲 +374</option>
+                    <option value="+7" data-min="10" data-max="10" data-ph="999 123-45-67">🇷🇺 +7</option>
+                    <option value="+995" data-min="9" data-max="9" data-ph="555 12 34 56">🇬🇪 +995</option>
+                    <option value="+1" data-min="10" data-max="10" data-ph="202 555 0143">🇺🇸 +1</option>
+                    <option value="+33" data-min="9" data-max="9" data-ph="6 12 34 56 78">🇫🇷 +33</option>
+                    <option value="+49" data-min="10" data-max="11" data-ph="151 23456789">🇩🇪 +49</option>
+                    <option value="+39" data-min="9" data-max="10" data-ph="312 345 6789">🇮🇹 +39</option>
+                    <option value="+34" data-min="9" data-max="9" data-ph="612 34 56 78">🇪🇸 +34</option>
+                    <option value="+44" data-min="10" data-max="10" data-ph="7700 900123">🇬🇧 +44</option>
+                    <option value="+971" data-min="9" data-max="9" data-ph="50 123 4567">🇦🇪 +971</option>
+                    <option value="other" data-min="7" data-max="15" data-ph="+374 77 123456">🌍 +...</option>
+                  </select>
+                  <input type="tel" id="cartInputPhone" class="amaras-phone-number" inputmode="tel" autocomplete="tel-national" placeholder="77 123456" required />
+                </div>
+                <div id="cartPhoneError" class="amaras-field-error" style="display:none;"></div>
               </div>
               <div class="amaras-cart-form-group">
                 <label for="cartInputEmail" class="amaras-cart-form-label" data-i18n="cart_form_email">Email для ваучера *</label>
-                <input type="email" id="cartInputEmail" class="amaras-cart-input" placeholder="email@domain.com" data-i18n-placeholder="cart_form_email_ph" required />
+                <input type="email" id="cartInputEmail" class="amaras-cart-input" placeholder="you@gmail.com" autocomplete="email" required />
+                <div id="cartEmailError" class="amaras-field-error" style="display:none;"></div>
               </div>
               <div class="amaras-cart-form-group">
                 <label for="cartInputDate" class="amaras-cart-form-label" data-i18n="cart_form_date">Желаемая дата первой поездки</label>
