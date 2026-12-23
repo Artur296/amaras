@@ -829,11 +829,15 @@
               </div>
             </div>
             <div class="amaras-admin-metric-card">
-              <h3 style="font-size: 16px; margin: 0 0 14px 0; color: #FFFFFF;" data-i18n="adm_pay_title">Онлайн-оплата (100%) и доставка заказов</h3>
-              <form id="adminPaymentConfigForm" onsubmit="handleAdminPaymentConfigSubmit(event)" style="display:flex; flex-direction:column; gap:10px; font-size:13px;">
+              <h3 style="font-size: 16px; margin: 0 0 14px 0; color: #FFFFFF;" data-i18n="adm_pay_title">Онлайн-оплата
+                (100%) и доставка заказов</h3>
+              <form id="adminPaymentConfigForm" onsubmit="handleAdminPaymentConfigSubmit(event)"
+                style="display:flex; flex-direction:column; gap:10px; font-size:13px;">
                 <div>
-                  <label class="amaras-admin-form-label" for="admPayEndpoint">API Endpoint URL (/api/create-order)</label>
-                  <input type="text" id="admPayEndpoint" class="amaras-admin-form-input" placeholder="/api/create-order" />
+                  <label class="amaras-admin-form-label" for="admPayEndpoint">API Endpoint URL
+                    (/api/create-order)</label>
+                  <input type="text" id="admPayEndpoint" class="amaras-admin-form-input"
+                    placeholder="/api/create-order" />
                 </div>
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
                   <div>
@@ -848,13 +852,17 @@
                   </div>
                   <div>
                     <label class="amaras-admin-form-label" for="admPayMerchantId">Merchant ID</label>
-                    <input type="text" id="admPayMerchantId" class="amaras-admin-form-input" placeholder="MERCHANT_ID" />
+                    <input type="text" id="admPayMerchantId" class="amaras-admin-form-input"
+                      placeholder="MERCHANT_ID" />
                   </div>
                 </div>
                 <div style="display:flex; flex-wrap:wrap; gap:12px; padding:4px 0;">
-                  <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="admPayApple" checked /> Apple Pay</label>
-                  <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="admPayGoogle" checked /> Google Pay</label>
-                  <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="admPayCard" checked /> Карты (100%)</label>
+                  <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><input
+                      type="checkbox" id="admPayApple" checked /> Apple Pay</label>
+                  <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><input
+                      type="checkbox" id="admPayGoogle" checked /> Google Pay</label>
+                  <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><input
+                      type="checkbox" id="admPayCard" checked /> Карты (100%)</label>
                 </div>
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
                   <div>
@@ -866,7 +874,8 @@
                     <input type="text" id="admPayTg" class="amaras-admin-form-input" placeholder="amarastour" />
                   </div>
                 </div>
-                <button type="submit" class="amaras-admin-btn-primary" style="justify-content:center; margin-top:4px;" data-i18n="adm_pay_save">Сохранить настройки оплаты</button>
+                <button type="submit" class="amaras-admin-btn-primary" style="justify-content:center; margin-top:4px;"
+                  data-i18n="adm_pay_save">Сохранить настройки оплаты</button>
               </form>
             </div>
           </div>
@@ -3227,14 +3236,33 @@
       const errEl = document.getElementById('adminLoginError');
 
       // Secure SHA-256 hash comparison (password is never stored in plaintext)
-      const ADMIN_HASH = '94fc6bf670c6dcbeef2476ab54cc8abbf1948a0afe358a14ad7d3cbd0867fe69';
+      const ADMIN_HASH = 'dc467255a4a8c80ab362d999e4883577f331d481ba9a30b8e5f531f91b2e8630';
+      let serverAuthenticated = false;
+      let serverUser = null;
+      try {
+        const resp = await fetch('/api/auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ scope: 'admin', login, password: pass })
+        });
+        if (resp.ok) {
+          const data = await resp.json();
+          if (data && data.authenticated) { serverAuthenticated = true; serverUser = data.user; }
+        } else if (resp.status === 401) {
+          errEl.style.display = 'block';
+          const passInp = document.getElementById('adminPassword');
+          passInp.classList.add('is-invalid');
+          passInp.focus();
+          return;
+        }
+      } catch (apiErr) { /* Static server fallback */ }
       const inputHash = await hashAdminSecret(pass);
 
       const isValidLogin = (login.toLowerCase() === 'admin' || login.toLowerCase() === 'admin@amaras.am');
       const isValidPass = (inputHash === ADMIN_HASH);
 
-      if (isValidLogin && isValidPass) {
-        const adminUser = {
+      if (serverAuthenticated || (isValidLogin && isValidPass)) {
+        const adminUser = serverUser || {
           id: 'usr_admin',
           name: 'Администратор Amaras',
           login: 'admin',
@@ -3254,7 +3282,8 @@
       }
     }
 
-    function adminLogout() {
+    async function adminLogout() {
+      try { await fetch('/api/auth?scope=admin', { method: 'DELETE' }); } catch (e) { }
       try {
         const u = JSON.parse(localStorage.getItem('amaras_user') || 'null');
         if (u && (u.role === 'admin' || u.login === 'admin' || (u.email && u.email.toLowerCase() === 'admin@amaras.am'))) {

@@ -49,7 +49,7 @@
   ];
 
   var DEFAULT_STAFF_ACCOUNTS = [
-    { id: 'stf_1', login: 'staff', pass: 'amaras-big-secret26$', name: 'Оператор Amaras', role: 'Расписание и заявки', active: true }
+    { id: 'stf_1', login: 'admin', pass: 'amaras-big-secret2026$', name: 'Главный оператор Amaras', role: 'Расписание, заявки и каталог', active: true }
   ];
 
   function readJson(key, fallback) {
@@ -130,6 +130,17 @@
     if (!Array.isArray(list) || !list.length) {
       return JSON.parse(JSON.stringify(DEFAULT_STAFF_ACCOUNTS));
     }
+    var migrated = false;
+    list.forEach(function (acc) {
+      if (acc && acc.id === 'stf_1' && acc.login === 'staff' && acc.pass === 'amaras-big-secret26$') {
+        acc.login = 'admin';
+        acc.pass = 'amaras-big-secret2026$';
+        acc.name = 'Главный оператор Amaras';
+        acc.role = 'Расписание, заявки и каталог';
+        migrated = true;
+      }
+    });
+    if (migrated) saveStaffAccounts(list);
     return list;
   }
 

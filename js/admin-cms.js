@@ -377,13 +377,19 @@
     if (accWrap) {
       var accs = sync.getStaffAccounts();
       accWrap.innerHTML = accs.map(function (a) {
+        var isActive = a.active !== false;
         return (
-          '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:#2C2A2A;border:1px solid rgba(255,255,255,0.08);">' +
+          '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:#2C2A2A;border:1px solid rgba(255,255,255,0.08);opacity:' + (isActive ? '1' : '0.65') + ';">' +
             '<div style="font-size:13.5px;color:#FFF;">' +
-              '<strong>' + esc(a.name) + '</strong> <span style="color:#C7FF32;">(' + esc(a.role || 'Оператор') + ')</span><br/>' +
-              '<span style="color:rgba(255,255,255,0.68);font-size:12.5px;">Логин: <code>' + esc(a.login) + '</code> • Пароль: <code>' + esc(a.pass) + '</code></span>' +
+              '<strong>' + esc(a.name) + '</strong> <span style="color:#C7FF32;">(' + esc(a.role || 'Оператор') + ')</span> ' +
+              (isActive ? '<span style="font-size:11px;color:#86EFAC;margin-left:6px;">● Активен</span>' : '<span style="font-size:11px;color:#FCA5A5;margin-left:6px;">● Отключён</span>') + '<br/>' +
+              '<span style="color:rgba(255,255,255,0.68);font-size:12.5px;">Логин: <code>' + esc(a.login) + '</code> • Пароль: <code data-masked-pass="' + esc(a.pass) + '" style="cursor:pointer;" title="Нажмите, чтобы показать/скрыть" onclick="this.textContent=this.textContent===\'••••••••\'?this.getAttribute(\'data-masked-pass\'):\'••••••••\'">••••••••</code></span>' +
             '</div>' +
-            '<button type="button" class="amaras-admin-btn-outline" style="color:#FCA5A5;border-color:rgba(239,68,68,0.4);" onclick="AmarasAdminCMS.deleteStaffAccount(\'' + esc(a.id) + '\')">Удалить</button>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+              '<button type="button" class="amaras-admin-btn-outline" onclick="AmarasAdminCMS.toggleStaffAccount(\'' + esc(a.id) + '\')">' + (isActive ? 'Отключить' : 'Включить') + '</button>' +
+              '<button type="button" class="amaras-admin-btn-outline" onclick="AmarasAdminCMS.changeStaffPassword(\'' + esc(a.id) + '\')">Сменить пароль</button>' +
+              '<button type="button" class="amaras-admin-btn-outline" style="color:#FCA5A5;border-color:rgba(239,68,68,0.4);" onclick="AmarasAdminCMS.deleteStaffAccount(\'' + esc(a.id) + '\')">Удалить</button>' +
+            '</div>' +
           '</div>'
         );
       }).join('');
@@ -434,6 +440,10 @@
       return;
     }
     var list = sync.getStaffAccounts();
+    if (list.some(function (a) { return String(a.login || '').toLowerCase() === login.toLowerCase(); })) {
+      alert('Сотрудник с таким логином уже существует. Выберите другой логин.');
+      return;
+    }
     list.push({ id: 'stf_' + Date.now(), name: name, login: login, pass: pass, role: role, active: true });
     sync.saveStaffAccounts(list);
     document.getElementById('cmsStaffName').value = '';
@@ -442,6 +452,37 @@
     document.getElementById('cmsStaffRole').value = '';
     renderStaffOpsTab();
     notify('Сотрудник добавлен! Теперь он может войти в /staff.');
+  }
+
+  function toggleStaffAccount(id) {
+    var sync = global.AmarasStaffSync;
+    if (!sync) return;
+    var list = sync.getStaffAccounts();
+    var target = list.find(function (a) { return a.id === id; });
+    if (!target) return;
+    var activeCount = list.filter(function (a) { return a.active !== false; }).length;
+    if (target.active !== false && activeCount <= 1) {
+      alert('Должен остаться хотя бы один активный сотрудник.');
+      return;
+    }
+    target.active = target.active === false;
+    sync.saveStaffAccounts(list);
+    renderStaffOpsTab();
+    notify(target.active ? 'Аккаунт сотрудника включён.' : 'Аккаунт сотрудника отключён.');
+  }
+
+  function changeStaffPassword(id) {
+    var sync = global.AmarasStaffSync;
+    if (!sync) return;
+    var list = sync.getStaffAccounts();
+    var target = list.find(function (a) { return a.id === id; });
+    if (!target) return;
+    var nextPass = prompt('Введите новый пароль для ' + target.name + ' (' + target.login + '):');
+    if (!nextPass || !nextPass.trim()) return;
+    target.pass = nextPass.trim();
+    sync.saveStaffAccounts(list);
+    renderStaffOpsTab();
+    notify('Пароль сотрудника обновлён.');
   }
 
   function deleteStaffAccount(id) {
@@ -867,6 +908,8 @@
   global.AmarasAdminCMS = {
     renderStaffOpsTab: renderStaffOpsTab,
     addStaffAccount: addStaffAccount,
+    toggleStaffAccount: toggleStaffAccount,
+    changeStaffPassword: changeStaffPassword,
     deleteStaffAccount: deleteStaffAccount,
     saveTourOpFromAdmin: saveTourOpFromAdmin,
     setLodgingKind: function (k) { cmsState.lodgingTab = k; renderLodgingTab(); },

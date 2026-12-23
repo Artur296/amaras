@@ -449,7 +449,7 @@
       </div>
       <div class="stf-field">
         <label class="stf-label" for="stfLoginInput">Логин сотрудника</label>
-        <input class="stf-input" id="stfLoginInput" type="text" autocomplete="username" required placeholder="staff" />
+        <input class="stf-input" id="stfLoginInput" type="text" autocomplete="username" required placeholder="admin" />
       </div>
       <div class="stf-field">
         <label class="stf-label" for="stfPassInput">Пароль</label>
@@ -467,7 +467,7 @@
         <div class="stf-brand" style="margin-bottom:0;">
           <img src="assets/favicon.svg?v=2" alt="Amaras" />
           <div>
-            <div class="stf-brand-title" style="font-size:16px;">AMARAS STAFF</div>
+            <h1 class="stf-brand-title" style="font-size:16px;margin:0;">AMARAS STAFF</h1>
             <div class="stf-brand-sub" id="stfUserSubtitle">Оператор</div>
           </div>
         </div>
@@ -673,26 +673,42 @@
         document.getElementById('stfApp').style.display = 'none';
       }
 
-      function login(e) {
+      async function login(e) {
         e.preventDefault();
         var l = document.getElementById('stfLoginInput').value.trim();
         var p = document.getElementById('stfPassInput').value;
+        var err = document.getElementById('stfLoginErr');
+
         var accounts = window.AmarasStaffSync.getStaffAccounts();
         var match = accounts.find(function (a) {
           return a.active !== false && a.login.toLowerCase() === l.toLowerCase() && a.pass === p;
         });
-        var err = document.getElementById('stfLoginErr');
-        if (!match) {
+
+        var serverUser = null;
+        try {
+          var resp = await fetch('/api/auth', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ scope: 'staff', login: l, password: p })
+          });
+          if (resp.ok) {
+            var data = await resp.json();
+            if (data && data.authenticated) serverUser = data.user;
+          }
+        } catch (apiErr) { /* Static server fallback */ }
+
+        if (!match && !serverUser) {
           err.style.display = 'block';
           return;
         }
         err.style.display = 'none';
-        state.user = { id: match.id, login: match.login, name: match.name, role: match.role };
+        state.user = serverUser || { id: match.id, login: match.login, name: match.name, role: match.role };
         localStorage.setItem(window.AmarasStaffSync.STAFF_SESSION_KEY, JSON.stringify(state.user));
         showApp();
       }
 
-      function logout() {
+      async function logout() {
+        try { await fetch('/api/auth?scope=staff', { method: 'DELETE' }); } catch (e) { }
         localStorage.removeItem(window.AmarasStaffSync.STAFF_SESSION_KEY);
         state.user = null;
         checkSession();

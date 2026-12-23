@@ -48,13 +48,22 @@ function parseJsonBody(req) {
   });
 }
 
+function getAllowedOrigin(req) {
+  const origin = (req && req.headers && req.headers.origin) || '';
+  if (/^https:\/\/(www\.)?amarastour\.com$/i.test(origin)) return origin;
+  if (/^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)) return origin;
+  if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)) return origin;
+  return 'https://amarastour.com';
+}
+
 module.exports = async function handler(req, res) {
+  if (typeof res.setHeader === 'function') {
+    res.setHeader('Access-Control-Allow-Origin', getAllowedOrigin(req));
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  }
   if (req.method === 'OPTIONS') {
-    if (typeof res.setHeader === 'function') {
-      res.setHeader('Access-Control-Allow-Origin', '*');
-      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-      res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-    }
     return sendJson(res, 200, { ok: true });
   }
 
@@ -82,26 +91,40 @@ module.exports = async function handler(req, res) {
     return sendJson(res, 400, { ok: false, error: 'orderId or orderNumber is required' });
   }
 
-  const epgRawUrl = process.env.IDBANK_API_URL || process.env.PAYMENT_GATEWAY_URL || '';
-  const epgUser = process.env.IDBANK_USERNAME || process.env.MERCHANT_ID || '';
-  const epgPassword = process.env.IDBANK_PASSWORD || process.env.MERCHANT_SECRET || '';
+  const provider = String(body.provider || query.provider || 'idbank').toLowerCase() === 'vtb' ? 'vtb' : 'idbank';
+  const epgRawUrl = provider === 'vtb'
+    ? (process.env.VTB_API_URL || '')
+    : (process.env.IDBANK_API_URL || process.env.PAYMENT_GATEWAY_URL || '');
+  const epgUser = provider === 'vtb'
+    ? (process.env.VTB_USERNAME || '')
+    : (process.env.IDBANK_USERNAME || process.env.MERCHANT_ID || '');
+  const epgPassword = provider === 'vtb'
+    ? (process.env.VTB_PASSWORD || '')
+    : (process.env.IDBANK_PASSWORD || process.env.MERCHANT_SECRET || '');
 
-  if (!epgRawUrl || !epgUser || !epgPassword || typeof fetch !== 'function') {
+  const vtbToken = provider === 'vtb' ? (process.env.VTB_TOKEN || '') : '';
+  const hasGatewayCreds = Boolean(epgRawUrl && ((epgUser && epgPassword) || vtbToken));
+
+  if (!hasGatewayCreds || typeof fetch !== 'function') {
     return sendJson(res, 200, {
       ok: true,
       configured: false,
       paid: false,
+      provider,
       orderId,
       orderNumber
     });
   }
 
   const epgBase = epgRawUrl.replace(/\/+$/, '').replace(/\/(register|getOrderStatusExtended)\.do$/i, '');
-  const formParams = new URLSearchParams({
-    userName: epgUser,
-    password: epgPassword,
-    language: epgLang
-  });
+  const statusParamsObj = { language: epgLang };
+  if (vtbToken) {
+    statusParamsObj.token = vtbToken;
+  } else {
+    statusParamsObj.userName = epgUser;
+    statusParamsObj.password = epgPassword;
+  }
+  const formParams = new URLSearchParams(statusParamsObj);
   if (orderId) formParams.set('orderId', orderId);
   else formParams.set('orderNumber', orderNumber);
 
@@ -121,8 +144,9 @@ module.exports = async function handler(req, res) {
     if (paid && process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
       const cardInfo = (gwJson && gwJson.cardAuthInfo) || {};
       const mask = cardInfo.pan ? ` (${cardInfo.pan})` : '';
+      const providerLabel = provider === 'vtb' ? 'VTB vPOS' : 'IDBank EPG';
       const text = [
-        `✅ PAYMENT CONFIRMED (IDBank EPG)`,
+        `✅ PAYMENT CONFIRMED (${providerLabel})`,
         `Order: ${gwJson.orderNumber || orderNumber || orderId}`,
         `Amount: ${amountAmd.toLocaleString('en-US')} AMD${mask}`,
         gwJson.approvalCode ? `Approval: ${gwJson.approvalCode}` : ''

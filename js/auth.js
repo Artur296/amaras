@@ -247,7 +247,7 @@
 
         let userToLogin = null;
         // Secure SHA-256 hash verification
-        const ADMIN_HASH = '94fc6bf670c6dcbeef2476ab54cc8abbf1948a0afe358a14ad7d3cbd0867fe69';
+        const ADMIN_HASH = 'dc467255a4a8c80ab362d999e4883577f331d481ba9a30b8e5f531f91b2e8630';
         let isPassValid = false;
         if (window.crypto && crypto.subtle) {
           const passBuf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(password));

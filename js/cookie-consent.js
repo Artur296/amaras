@@ -121,6 +121,7 @@
     el.id = 'amarasCookieBanner';
     el.className = 'amaras-cookie-banner';
     el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-label', 'Уведомление о cookie');
     el.setAttribute('aria-live', 'polite');
     el.innerHTML =
       '<div class="amaras-cookie-body">' +

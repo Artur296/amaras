@@ -24,7 +24,8 @@
     prepaymentPercent: 100,
     endpointUrl: detectDefaultEndpoint('/api/create-order'), // Auto-enables '/api/create-order' on amarastour.com & Vercel; empty on GitHub Pages
     orderStatusEndpointUrl: detectDefaultEndpoint('/api/order-status'),
-    paymentProvider: 'idbank', // 'idbank' (Visa/MC/ArCa/ApplePay/GooglePay) | 'vtb' (MIR, coming soon) | 'arca' | 'ameriabank' | 'stripe'
+    paymentProvider: 'idbank', // 'idbank' (ArCa/Visa/MC/ApplePay/GooglePay)
+    mirProvider: 'vtb', // 'vtb' (MIR cards via VTB Bank Armenia)
     merchantId: '',
     applePayMerchantId: '',
     googlePayMerchantId: '',
@@ -32,7 +33,8 @@
     methods: {
       apple_pay: true,
       google_pay: true,
-      card: true
+      card: true,
+      mir: true
     },
     operator: {
       whatsappPhone: '37499250525',

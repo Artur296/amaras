@@ -896,7 +896,7 @@
       if (paxMinus) paxMinus.disabled = state.pax <= 1;
       if (paxPlus) paxPlus.disabled = state.pax >= 18;
 
-      var curTier = getTierForPax(state.pax);
+      var curTier = getVehicleTier(state.pax);
       var curVehType = (curTier.typeNames && (curTier.typeNames[lang] || curTier.typeNames.ENG)) || 'Sedan';
       var curTierRange = (curTier.names && (curTier.names[lang] || curTier.names.ENG)) || (state.pax + ' ' + s.paxShort);
       if (autoVehBadge) {

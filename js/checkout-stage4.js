@@ -11,10 +11,12 @@
     RU: {
       applePayBtn: 'Оплатить 100% через Apple Pay',
       googlePayBtn: 'Оплатить 100% через Google Pay',
-      cardPayBtn: 'Оплатить 100% картой онлайн',
-      applePayLabel: 'Apple Pay (100%)',
-      googlePayLabel: 'Google Pay (100%)',
-      cardPayLabel: 'Карта (ArCa / Visa / MC / МИР)',
+      cardPayBtn: 'Оплатить 100% картой (IDBank)',
+      mirPayBtn: 'Оплатить 100% картой МИР (ВТБ)',
+      applePayLabel: 'Apple Pay (100% • IDBank)',
+      googlePayLabel: 'Google Pay (100% • IDBank)',
+      cardPayLabel: 'Карта (ArCa / Visa / MC • IDBank)',
+      mirPayLabel: 'Карта МИР (ВТБ Банк)',
       errRequired: 'Пожалуйста, укажите имя, телефон и Email для получения ваучера.',
       processing: 'Оформление заказа...',
       copied: 'Детали заказа скопированы!',
@@ -32,10 +34,12 @@
     ENG: {
       applePayBtn: 'Pay 100% with Apple Pay',
       googlePayBtn: 'Pay 100% with Google Pay',
-      cardPayBtn: 'Pay 100% by Card Online',
-      applePayLabel: 'Apple Pay (100%)',
-      googlePayLabel: 'Google Pay (100%)',
-      cardPayLabel: 'Card (ArCa / Visa / MC / MIR)',
+      cardPayBtn: 'Pay 100% by Card (IDBank)',
+      mirPayBtn: 'Pay 100% with MIR (VTB Bank)',
+      applePayLabel: 'Apple Pay (100% • IDBank)',
+      googlePayLabel: 'Google Pay (100% • IDBank)',
+      cardPayLabel: 'Card (ArCa / Visa / MC • IDBank)',
+      mirPayLabel: 'MIR Card (VTB Bank)',
       errRequired: 'Please enter your name, phone, and email to receive your booking voucher.',
       processing: 'Processing order...',
       copied: 'Order details copied!',
@@ -53,10 +57,12 @@
     HY: {
       applePayBtn: 'Վճարել 100% Apple Pay-ով',
       googlePayBtn: 'Վճարել 100% Google Pay-ով',
-      cardPayBtn: 'Վճարել 100% քարտով առցանց',
-      applePayLabel: 'Apple Pay (100%)',
-      googlePayLabel: 'Google Pay (100%)',
-      cardPayLabel: 'Քարտ (ArCa / Visa / MC / МИР)',
+      cardPayBtn: 'Վճարել 100% քարտով (IDBank)',
+      mirPayBtn: 'Վճարել 100% МИР քարտով (ՎՏԲ)',
+      applePayLabel: 'Apple Pay (100% • IDBank)',
+      googlePayLabel: 'Google Pay (100% • IDBank)',
+      cardPayLabel: 'Քարտ (ArCa / Visa / MC • IDBank)',
+      mirPayLabel: 'МИР քարտ (ՎՏԲ Բանկ)',
       errRequired: 'Խնդրում ենք լրացնել անունը, հեռախոսահամարը և Email-ը՝ վաուչերը ստանալու համար:',
       processing: 'Պատվերի ձևակերպում...',
       copied: 'Պատվերի տվյալները պատճենվեցին:',
@@ -74,10 +80,12 @@
     FR: {
       applePayBtn: 'Payer 100 % avec Apple Pay',
       googlePayBtn: 'Payer 100 % avec Google Pay',
-      cardPayBtn: 'Payer 100 % par carte en ligne',
-      applePayLabel: 'Apple Pay (100 %)',
-      googlePayLabel: 'Google Pay (100 %)',
-      cardPayLabel: 'Carte (ArCa / Visa / MC / MIR)',
+      cardPayBtn: 'Payer 100 % par carte (IDBank)',
+      mirPayBtn: 'Payer 100 % par carte MIR (VTB)',
+      applePayLabel: 'Apple Pay (100 % • IDBank)',
+      googlePayLabel: 'Google Pay (100 % • IDBank)',
+      cardPayLabel: 'Carte (ArCa / Visa / MC • IDBank)',
+      mirPayLabel: 'Carte MIR (VTB Bank)',
       errRequired: 'Veuillez indiquer votre nom, téléphone et e-mail pour recevoir le bon.',
       errConsent: 'Veuillez accepter les Conditions de réservation et la Politique de confidentialité.',
       processing: 'Traitement de la commande...',
@@ -96,10 +104,12 @@
     DE: {
       applePayBtn: '100 % mit Apple Pay zahlen',
       googlePayBtn: '100 % mit Google Pay zahlen',
-      cardPayBtn: '100 % online per Karte zahlen',
-      applePayLabel: 'Apple Pay (100 %)',
-      googlePayLabel: 'Google Pay (100 %)',
-      cardPayLabel: 'Karte (ArCa / Visa / MC / MIR)',
+      cardPayBtn: '100 % per Karte zahlen (IDBank)',
+      mirPayBtn: '100 % mit MIR-Karte zahlen (VTB)',
+      applePayLabel: 'Apple Pay (100 % • IDBank)',
+      googlePayLabel: 'Google Pay (100 % • IDBank)',
+      cardPayLabel: 'Karte (ArCa / Visa / MC • IDBank)',
+      mirPayLabel: 'MIR-Karte (VTB Bank)',
       errRequired: 'Bitte geben Sie Name, Telefon und E-Mail für den Voucher an.',
       errConsent: 'Bitte akzeptieren Sie die Buchungsbedingungen und Datenschutzerklärung.',
       processing: 'Bestellung wird verarbeitet...',
@@ -118,10 +128,12 @@
     IT: {
       applePayBtn: 'Paga 100% con Apple Pay',
       googlePayBtn: 'Paga 100% con Google Pay',
-      cardPayBtn: 'Paga 100% con carta online',
-      applePayLabel: 'Apple Pay (100%)',
-      googlePayLabel: 'Google Pay (100%)',
-      cardPayLabel: 'Carta (ArCa / Visa / MC / MIR)',
+      cardPayBtn: 'Paga 100% con carta (IDBank)',
+      mirPayBtn: 'Paga 100% con carta MIR (VTB)',
+      applePayLabel: 'Apple Pay (100% • IDBank)',
+      googlePayLabel: 'Google Pay (100% • IDBank)',
+      cardPayLabel: 'Carta (ArCa / Visa / MC • IDBank)',
+      mirPayLabel: 'Carta MIR (VTB Bank)',
       errRequired: 'Inserisci nome, telefono ed email per ricevere il voucher.',
       errConsent: 'Accetta le Condizioni di prenotazione e la Privacy Policy.',
       processing: 'Elaborazione ordine...',
@@ -140,10 +152,12 @@
     ES: {
       applePayBtn: 'Pagar 100 % con Apple Pay',
       googlePayBtn: 'Pagar 100 % con Google Pay',
-      cardPayBtn: 'Pagar 100 % con tarjeta online',
-      applePayLabel: 'Apple Pay (100 %)',
-      googlePayLabel: 'Google Pay (100 %)',
-      cardPayLabel: 'Tarjeta (ArCa / Visa / MC / MIR)',
+      cardPayBtn: 'Pagar 100 % con tarjeta (IDBank)',
+      mirPayBtn: 'Pagar 100 % con tarjeta MIR (VTB)',
+      applePayLabel: 'Apple Pay (100 % • IDBank)',
+      googlePayLabel: 'Google Pay (100 % • IDBank)',
+      cardPayLabel: 'Tarjeta (ArCa / Visa / MC • IDBank)',
+      mirPayLabel: 'Tarjeta MIR (VTB Bank)',
       errRequired: 'Indica nombre, teléfono y correo para recibir el comprobante.',
       errConsent: 'Acepta las Condiciones de reserva y la Política de privacidad.',
       processing: 'Procesando pedido...',
@@ -269,6 +283,7 @@
       orderId: o.orderId || ('AMR-' + Date.now().toString().slice(-6)),
       prepaymentPercent: 100,
       paymentMethod: o.paymentMethod || 'card',
+      provider: (o.paymentMethod === 'mir') ? 'vtb' : 'idbank',
       currency: o.currency || getCurrency(),
       totalAmd: Math.round(o.totalAmd || 0),
       travelDate: o.travelDate || '',
@@ -287,6 +302,7 @@
     var t = CHECKOUT_I18N[lang || getLang()] || CHECKOUT_I18N.RU;
     if (method === 'apple_pay') return t.applePayLabel;
     if (method === 'google_pay') return t.googlePayLabel;
+    if (method === 'mir') return t.mirPayLabel;
     return t.cardPayLabel;
   }
 
@@ -335,7 +351,7 @@
   }
 
   function selectPaymentMethod(method) {
-    if (method !== 'apple_pay' && method !== 'google_pay' && method !== 'card') {
+    if (method !== 'apple_pay' && method !== 'google_pay' && method !== 'card' && method !== 'mir') {
       method = 'card';
     }
     state.paymentMethod = method;
@@ -393,7 +409,7 @@
 
     var payBtn = document.getElementById('btnCartPayOnline');
     if (payBtn) {
-      payBtn.classList.remove('is-apple', 'is-google', 'is-card');
+      payBtn.classList.remove('is-apple', 'is-google', 'is-card', 'is-mir');
       if (state.paymentMethod === 'apple_pay') {
         payBtn.classList.add('is-apple');
         payBtn.innerHTML =
@@ -404,6 +420,11 @@
         payBtn.innerHTML =
           '<img src="assets/pay_method_logo/google-pay.svg" alt="Google Pay" class="amaras-pay-btn-logo" />' +
           '<span>' + t.googlePayBtn + ' — ' + totalStr + '</span>';
+      } else if (state.paymentMethod === 'mir') {
+        payBtn.classList.add('is-card', 'is-mir');
+        payBtn.innerHTML =
+          '<img src="assets/pay_method_logo/mir.svg" alt="МИР" class="amaras-pay-btn-logo" />' +
+          '<span>' + (t.mirPayBtn || t.cardPayBtn) + ' — ' + totalStr + '</span>';
       } else {
         payBtn.classList.add('is-card');
         payBtn.innerHTML =
@@ -857,6 +878,7 @@
         body: JSON.stringify({
           orderId: gatewayOrderId,
           orderNumber: orderNumber,
+          provider: params.get('provider') || (pendingOrder && pendingOrder.provider) || 'idbank',
           language: getLang()
         })
       });
