@@ -19757,9 +19757,29 @@ textarea[aria-invalid="true"],
 
 @media (max-width: 767px) {
   .amaras-cart-stepper {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
+  }
+
+  .amaras-step-item {
+    padding: 10px 11px;
+    gap: 8px;
+    border-radius: 12px;
+  }
+
+  .amaras-step-num {
+    width: 24px;
+    height: 24px;
+    font-size: 11.5px;
+  }
+
+  .amaras-step-title {
+    font-size: 12px;
+  }
+
+  .amaras-step-sub {
+    font-size: 10.5px;
   }
 
   .amaras-cart-customer-card {
@@ -19777,5 +19797,39 @@ textarea[aria-invalid="true"],
 
   .amaras-cart-secondary-actions {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 380px) {
+  .amaras-cart-items-card,
+  .amaras-cart-customer-card,
+  .amaras-cart-summary-card {
+    padding: 15px 12px;
+    border-radius: 14px;
+  }
+
+  .amaras-step-sub {
+    display: none;
+  }
+
+  .amaras-phone-country {
+    max-width: 96px;
+    padding: 10px 6px 10px 8px;
+    font-size: 14px;
+  }
+
+  .amaras-phone-number {
+    padding: 10px 10px;
+    font-size: 15px;
+  }
+
+  .amaras-pay-method-card {
+    padding: 9px 10px;
+    gap: 8px;
+  }
+
+  .amaras-btn-pay-online {
+    font-size: 14px;
+    padding: 12px 14px;
   }
 }
